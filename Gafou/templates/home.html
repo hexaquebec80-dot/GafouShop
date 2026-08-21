@@ -1,485 +1,1703 @@
 {% extends 'base.html' %}
+
+{% block title %}
+Nos produits | GafouShop
+{% endblock %}
+
 {% block content %}
 
 <style>
 :root{
-    --primary:#0071dc;
-    --primary-dark:#005bb5;
-    --danger:#e11d48;
-    --dark:#0f172a;
-    --muted:#64748b;
-    --bg:#f6f8fc;
-    --card:#ffffff;
-    --border:#e5e7eb;
+    --card-navy:#07162f;
+    --card-blue:#0866d9;
+    --card-light:#eaf3ff;
+    --card-gold:#d6a747;
+    --card-text:#13213a;
+    --card-muted:#68758a;
+    --card-border:#e5eaf1;
+    --card-red:#dc3545;
+    --card-green:#14835f;
 }
 
-body{
-    background:var(--bg);
-}
+/* =====================================
+   PRÉSENTATION DE LA BOUTIQUE
+===================================== */
 
-.shop-hero{
-    margin:20px;
-    padding:28px;
+.catalogue-hero{
+    position:relative;
+    overflow:hidden;
+
+    margin-bottom:34px;
+    padding:42px 45px;
+
     border-radius:28px;
-    background:linear-gradient(135deg,#071a3d,#0071dc,#00c6ff);
+
+    background:
+        linear-gradient(
+            125deg,
+            #07162f 0%,
+            #0d3470 60%,
+            #0866d9 100%
+        );
+
     color:white;
-    box-shadow:0 20px 50px rgba(0,113,220,.25);
+
+    box-shadow:
+        0 22px 50px rgba(7,22,47,0.18);
 }
 
-.shop-hero h1{
-    font-size:30px;
+.catalogue-hero::after{
+    content:"";
+
+    position:absolute;
+
+    width:280px;
+    height:280px;
+
+    right:-75px;
+    top:-100px;
+
+    border:
+        55px solid rgba(255,255,255,0.07);
+
+    border-radius:50%;
+}
+
+.hero-eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    margin-bottom:13px;
+    padding:7px 12px;
+
+    border:
+        1px solid rgba(255,255,255,0.22);
+
+    border-radius:999px;
+
+    background:
+        rgba(255,255,255,0.10);
+
+    font-size:11px;
     font-weight:800;
-    margin:0;
+
+    letter-spacing:1px;
+    text-transform:uppercase;
 }
 
-.shop-hero p{
-    margin-top:8px;
-    opacity:.9;
+.catalogue-hero h1{
+    position:relative;
+    z-index:1;
+
+    max-width:680px;
+    margin:0;
+
+    font-family:"Playfair Display", serif;
+    font-size:clamp(30px,4vw,46px);
+    font-weight:800;
 }
+
+.catalogue-hero p{
+    position:relative;
+    z-index:1;
+
+    max-width:650px;
+
+    margin:13px 0 0;
+
+    color:#d9e7f9;
+
+    font-size:16px;
+}
+
+/* =====================================
+   TITRE DE LA COLLECTION
+===================================== */
+
+.catalogue-heading{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:20px;
+
+    margin-bottom:20px;
+}
+
+.catalogue-heading h2{
+    margin:0 0 4px;
+
+    color:var(--card-navy);
+
+    font-family:"Playfair Display", serif;
+    font-size:28px;
+    font-weight:800;
+}
+
+.catalogue-heading p{
+    margin:0;
+
+    color:var(--card-muted);
+
+    font-size:14px;
+}
+
+.result-count{
+    padding:8px 13px;
+
+    border:1px solid var(--card-border);
+    border-radius:999px;
+
+    background:white;
+    color:var(--card-muted);
+
+    font-size:12px;
+    font-weight:700;
+}
+
+/* =====================================
+   GRILLE DES PRODUITS
+===================================== */
 
 .product-grid{
     display:grid;
-    grid-template-columns:repeat(4,1fr);
+
+    grid-template-columns:
+        repeat(4,minmax(0,1fr));
+
     gap:22px;
-    padding:20px;
 }
 
-.product-item{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:24px;
-    padding:14px;
-    min-height:360px;
+/* =====================================
+   CARTE PRODUIT
+===================================== */
+
+.product-card{
+    position:relative;
+
+    min-width:0;
+
     display:flex;
     flex-direction:column;
-    position:relative;
+
     overflow:hidden;
-    box-shadow:0 10px 30px rgba(15,23,42,.06);
-    transition:.35s ease;
-}
 
-.product-item:hover{
-    transform:translateY(-8px);
-    box-shadow:0 22px 50px rgba(15,23,42,.14);
-}
+    border:
+        1px solid var(--card-border);
 
-.badge-promo{
-    position:absolute;
-    top:14px;
-    left:14px;
-    z-index:5;
-    background:linear-gradient(135deg,#ef4444,#be123c);
-    color:white;
-    font-size:11px;
-    font-weight:800;
-    padding:6px 10px;
-    border-radius:999px;
-}
+    border-radius:22px;
 
-.fav-btn{
-    position:absolute;
-    top:14px;
-    right:14px;
-    z-index:20;
-    min-width:48px;
-    height:42px;
-    padding:0 10px;
-    border:none;
-    border-radius:999px;
     background:white;
-    color:#e11d48;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:6px;
-    text-decoration:none;
-    font-size:14px;
-    font-weight:800;
-    box-shadow:0 8px 20px rgba(0,0,0,.12);
-    transition:.3s ease;
+
+    box-shadow:
+        0 10px 30px rgba(7,22,47,0.06);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
 }
 
-.fav-btn:hover{
-    background:#e11d48;
-    color:white;
+.product-card:hover{
+    transform:translateY(-7px);
+
+    border-color:#c8d9ef;
+
+    box-shadow:
+        0 24px 55px rgba(7,22,47,0.14);
 }
 
-.product-img-box{
-    width:100%;
-    height:190px;
-    background:linear-gradient(180deg,#ffffff,#f1f5f9);
-    border-radius:20px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
+/* =====================================
+   IMAGE DU PRODUIT
+===================================== */
+
+.product-media{
+    position:relative;
+
+    aspect-ratio:1 / 1;
+
     overflow:hidden;
-    text-decoration:none;
+
+    background:
+        linear-gradient(
+            145deg,
+            #f8fafc,
+            #eef3f8
+        );
+}
+
+.product-media-link{
+    display:block;
+
+    width:100%;
+    height:100%;
 }
 
 .product-slider{
-    width:100%;
-    height:100%;
     position:relative;
-}
 
-.slide{
     width:100%;
     height:100%;
-    object-fit:contain;
+}
+
+.product-slide{
     position:absolute;
-    top:0;
-    left:0;
-    opacity:0;
-    transition:opacity .5s ease;
-}
 
-.slide.active{
-    opacity:1;
-}
-
-.product-title{
-    margin-top:14px;
-    font-size:15px;
-    font-weight:800;
-    color:var(--dark);
-    line-height:1.35;
-    min-height:40px;
-    max-height:42px;
-    overflow:hidden;
-}
-
-.price-box{
-    display:flex;
-    align-items:center;
-    gap:8px;
-    margin-top:8px;
-}
-
-.price-new{
-    color:var(--danger);
-    font-size:18px;
-    font-weight:900;
-}
-
-.price-old{
-    color:#94a3b8;
-    font-size:13px;
-    text-decoration:line-through;
-}
-
-.product-desc{
-    margin-top:8px;
-    color:var(--muted);
-    font-size:13px;
-    line-height:1.5;
-    display:-webkit-box;
-    -webkit-line-clamp:3;
-    -webkit-box-orient:vertical;
-    overflow:hidden;
-}
-
-.btn-add{
-    margin-top:auto;
-    width:100%;
-    border:none;
-    display:block;
-    text-align:center;
-    text-decoration:none;
-    cursor:pointer;
-    background:linear-gradient(135deg,var(--primary),#00aaff);
-    color:white;
-    font-weight:800;
-    border-radius:999px;
-    padding:11px 14px;
-    font-size:13px;
-}
-
-.btn-add:hover{
-    background:linear-gradient(135deg,var(--primary-dark),var(--primary));
-    color:white;
-}
-
-.empty-text{
-    grid-column:1/-1;
-    text-align:center;
-    padding:50px;
-    color:var(--muted);
-    font-size:18px;
-}
-
-.login-popup,
-.welcome-popup{
-    position:fixed;
     inset:0;
-    background:rgba(15,23,42,.65);
+
+    width:100%;
+    height:100%;
+
+    padding:14px;
+
+    object-fit:contain;
+
+    opacity:0;
+
+    transform:scale(0.98);
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.7s ease;
+}
+
+.product-slide.active{
+    opacity:1;
+    transform:scale(1);
+}
+
+.product-card:hover .product-slide.active{
+    transform:scale(1.035);
+}
+
+.media-placeholder{
     display:flex;
     align-items:center;
     justify-content:center;
-    z-index:99999;
+
+    width:100%;
+    height:100%;
+
+    color:#a7b3c3;
+
+    font-size:48px;
 }
 
-.login-popup{
+/* =====================================
+   BADGES
+===================================== */
+
+.product-badges{
+    position:absolute;
+
+    top:13px;
+    left:13px;
+
+    z-index:5;
+
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+
+    gap:7px;
+}
+
+.badge-promo,
+.badge-quality{
+    padding:6px 10px;
+
+    border-radius:999px;
+
+    color:white;
+
+    font-size:10px;
+    font-weight:800;
+
+    letter-spacing:0.4px;
+    text-transform:uppercase;
+
+    box-shadow:
+        0 6px 18px rgba(7,22,47,0.14);
+}
+
+.badge-promo{
+    background:
+        linear-gradient(
+            135deg,
+            #ef4444,
+            #be123c
+        );
+}
+
+.badge-quality{
+    background:var(--card-navy);
+}
+
+/* =====================================
+   FAVORIS
+===================================== */
+
+.favorite-button{
+    position:absolute;
+
+    top:13px;
+    right:13px;
+
+    z-index:6;
+
+    min-width:42px;
+    height:42px;
+
+    padding:0 11px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+
+    border:
+        1px solid rgba(229,234,241,0.90);
+
+    border-radius:13px;
+
+    background:
+        rgba(255,255,255,0.94);
+
+    color:#e23c52;
+
+    text-decoration:none;
+
+    font-size:13px;
+    font-weight:800;
+
+    box-shadow:
+        0 8px 22px rgba(7,22,47,0.10);
+
+    backdrop-filter:blur(8px);
+
+    transition:all 0.25s ease;
+}
+
+.favorite-button:hover{
+    border-color:#e23c52;
+
+    background:#e23c52;
+    color:white;
+
+    transform:scale(1.06);
+}
+
+/* =====================================
+   INFORMATIONS DU PRODUIT
+===================================== */
+
+.product-content{
+    flex:1;
+
+    display:flex;
+    flex-direction:column;
+
+    padding:18px;
+}
+
+.product-kicker{
+    display:flex;
+    align-items:center;
+    gap:6px;
+
+    margin-bottom:8px;
+
+    color:var(--card-green);
+
+    font-size:10px;
+    font-weight:800;
+
+    letter-spacing:0.7px;
+    text-transform:uppercase;
+}
+
+.product-name{
+    min-height:47px;
+
+    margin:0;
+
+    color:var(--card-navy);
+
+    font-size:16px;
+    font-weight:800;
+    line-height:1.42;
+
+    display:-webkit-box;
+
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+
+    overflow:hidden;
+}
+
+.product-name a{
+    color:inherit;
+    text-decoration:none;
+}
+
+.product-name a:hover{
+    color:var(--card-blue);
+}
+
+.product-description{
+    min-height:42px;
+
+    margin:9px 0 12px;
+
+    color:var(--card-muted);
+
+    font-size:12px;
+    line-height:1.55;
+
+    display:-webkit-box;
+
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+
+    overflow:hidden;
+}
+
+/* =====================================
+   PRIX
+===================================== */
+
+.price-row{
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+
+    gap:8px;
+
+    margin-bottom:12px;
+}
+
+.price-current{
+    color:var(--card-navy);
+
+    font-size:20px;
+    font-weight:900;
+}
+
+.price-current.promo{
+    color:var(--card-red);
+}
+
+.price-old{
+    color:#9aa5b5;
+
+    font-size:13px;
+
+    text-decoration:line-through;
+}
+
+/* =====================================
+   STOCK
+===================================== */
+
+.stock-status{
+    display:flex;
+    align-items:center;
+    gap:7px;
+
+    margin-bottom:14px;
+
+    color:var(--card-green);
+
+    font-size:11px;
+    font-weight:700;
+}
+
+.stock-status::before{
+    content:"";
+
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:currentColor;
+
+    box-shadow:
+        0 0 0 4px rgba(20,131,95,0.10);
+}
+
+.stock-status.out{
+    color:var(--card-red);
+}
+
+/* =====================================
+   ACTIONS
+===================================== */
+
+.product-actions{
+    display:grid;
+
+    grid-template-columns:1fr 46px;
+
+    gap:9px;
+
+    margin-top:auto;
+}
+
+.cart-button{
+    min-height:46px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    gap:8px;
+
+    padding:10px 13px;
+
+    border:none;
+    border-radius:13px;
+
+    background:var(--card-navy);
+    color:white;
+
+    font-size:12px;
+    font-weight:800;
+
+    text-align:center;
+    text-decoration:none;
+
+    cursor:pointer;
+
+    transition:all 0.25s ease;
+}
+
+.cart-button:hover{
+    background:var(--card-blue);
+    color:white;
+
+    transform:translateY(-2px);
+}
+
+/* =====================================
+   PARTAGE
+===================================== */
+
+.share-toggle{
+    width:46px;
+    height:46px;
+
+    border:
+        1px solid #cbd9ec;
+
+    border-radius:13px;
+
+    background:var(--card-light);
+    color:var(--card-blue);
+
+    transition:all 0.25s ease;
+}
+
+.share-toggle:hover{
+    background:var(--card-blue);
+    color:white;
+}
+
+.share-menu{
+    min-width:205px;
+
+    padding:9px;
+
+    border:
+        1px solid var(--card-border);
+
+    border-radius:15px;
+
+    box-shadow:
+        0 18px 45px rgba(7,22,47,0.16);
+}
+
+.share-option{
+    width:100%;
+
+    display:flex;
+    align-items:center;
+
+    gap:10px;
+
+    padding:9px 10px;
+
+    border:none;
+    border-radius:9px;
+
+    background:transparent;
+    color:var(--card-text);
+
+    font-size:13px;
+    text-align:left;
+}
+
+.share-option:hover{
+    background:#f2f6fb;
+}
+
+.share-option i{
+    width:20px;
+
+    font-size:17px;
+    text-align:center;
+}
+
+.share-option.whatsapp i{
+    color:#20b45b;
+}
+
+.share-option.facebook i{
+    color:#1877f2;
+}
+
+.share-option.tiktok i{
+    color:#111111;
+}
+
+.share-option.instagram i{
+    color:#d62976;
+}
+
+/* =====================================
+   AUCUN PRODUIT
+===================================== */
+
+.empty-catalogue{
+    grid-column:1 / -1;
+
+    padding:65px 20px;
+
+    border:
+        1px dashed #cbd5e1;
+
+    border-radius:24px;
+
+    background:white;
+    color:var(--card-muted);
+
+    text-align:center;
+}
+
+.empty-catalogue i{
+    display:block;
+
+    margin-bottom:15px;
+
+    color:#aab7c7;
+
+    font-size:52px;
+}
+
+/* =====================================
+   FENÊTRE DE CONNEXION
+===================================== */
+
+.popup-overlay{
+    position:fixed;
+
+    inset:0;
+
+    z-index:9999;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+
+    background:
+        rgba(7,22,47,0.72);
+
     opacity:0;
     visibility:hidden;
-    transition:.3s ease;
+
+    backdrop-filter:blur(5px);
+
+    transition:all 0.25s ease;
 }
 
-.login-popup.active{
+.popup-overlay.active{
     opacity:1;
     visibility:visible;
 }
 
-.login-box,
-.welcome-box{
-    width:90%;
-    max-width:420px;
-    background:white;
-    border-radius:28px;
-    padding:28px;
-    text-align:center;
-    box-shadow:0 30px 80px rgba(0,0,0,.25);
-}
-
-.welcome-box{
-    background:linear-gradient(135deg,#071a3d,#0071dc,#00c6ff);
-    color:white;
+.popup-box{
     position:relative;
-}
 
-.close-btn{
-    position:absolute;
-    top:14px;
-    right:14px;
-    width:34px;
-    height:34px;
-    border-radius:50%;
-    border:none;
+    width:100%;
+    max-width:420px;
+
+    padding:32px;
+
+    border:
+        1px solid rgba(255,255,255,0.60);
+
+    border-radius:24px;
+
     background:white;
-    color:#0f172a;
-    font-weight:900;
-    cursor:pointer;
+
+    text-align:center;
+
+    box-shadow:
+        0 30px 90px rgba(0,0,0,0.28);
 }
 
-@media(max-width:1100px){
+.popup-icon{
+    width:65px;
+    height:65px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    margin:0 auto 17px;
+
+    border-radius:19px;
+
+    background:var(--card-light);
+    color:var(--card-blue);
+
+    font-size:26px;
+}
+
+.popup-box h3{
+    color:var(--card-navy);
+
+    font-size:22px;
+    font-weight:800;
+}
+
+.popup-box p{
+    color:var(--card-muted);
+
+    font-size:14px;
+}
+
+.popup-login{
+    display:block;
+
+    padding:12px;
+
+    border-radius:12px;
+
+    background:var(--card-blue);
+    color:white;
+
+    font-weight:800;
+    text-decoration:none;
+}
+
+.popup-login:hover{
+    background:var(--card-navy);
+    color:white;
+}
+
+.popup-cancel{
+    width:100%;
+
+    margin-top:9px;
+    padding:10px;
+
+    border:none;
+    border-radius:12px;
+
+    background:#f1f4f8;
+    color:var(--card-muted);
+
+    font-weight:700;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media(max-width:1199px){
+
     .product-grid{
-        grid-template-columns:repeat(3,1fr);
+        grid-template-columns:
+            repeat(3,minmax(0,1fr));
     }
 }
 
-@media(max-width:768px){
-    .shop-hero{
-        margin:12px;
-        padding:22px;
+@media(max-width:767px){
+
+    .catalogue-hero{
+        padding:30px 24px;
         border-radius:22px;
     }
 
-    .shop-hero h1{
-        font-size:23px;
+    .catalogue-heading{
+        align-items:flex-start;
+        flex-direction:column;
+
+        gap:10px;
     }
 
     .product-grid{
-        grid-template-columns:repeat(2,1fr);
+        grid-template-columns:
+            repeat(2,minmax(0,1fr));
+
         gap:12px;
-        padding:12px;
     }
 
-    .product-item{
-        min-height:310px;
-        padding:10px;
-        border-radius:18px;
+    .product-card{
+        border-radius:17px;
     }
 
-    .product-img-box{
-        height:135px;
-        border-radius:16px;
+    .product-content{
+        padding:13px;
     }
 
-    .product-title{
+    .product-name{
+        min-height:40px;
         font-size:13px;
     }
 
-    .product-desc{
-        font-size:11px;
-        -webkit-line-clamp:2;
+    .product-description{
+        display:none;
     }
 
-    .price-new{
-        font-size:14px;
+    .price-current{
+        font-size:16px;
     }
 
-    .btn-add{
-        font-size:11px;
-        padding:9px;
+    .favorite-button{
+        top:9px;
+        right:9px;
+
+        min-width:38px;
+        height:38px;
+    }
+
+    .product-badges{
+        top:9px;
+        left:9px;
+    }
+
+    .badge-quality{
+        display:none;
+    }
+
+    .product-actions{
+        grid-template-columns:1fr 42px;
+    }
+
+    .cart-button{
+        min-height:42px;
+
+        padding:8px;
+
+        font-size:10px;
+    }
+
+    .share-toggle{
+        width:42px;
+        height:42px;
     }
 }
 
-@media(max-width:380px){
+@media(max-width:390px){
+
     .product-grid{
         grid-template-columns:1fr;
     }
 }
 </style>
 
-<div id="welcomePopup" class="welcome-popup">
-    <div class="welcome-box">
-        <button class="close-btn" onclick="closeWelcome()">✖</button>
+<!-- PRÉSENTATION -->
 
-        <h2>Bienvenue sur GafouShop 🛍️</h2>
-        <p>Découvrez nos produits en mode, beauté, hygiène et plus.</p>
-        <p>Faites vos achats en toute sécurité et profitez de nos meilleures offres.</p>
-        <h5>🎉 Bon shopping !</h5>
+<section class="catalogue-hero">
+
+    <div class="hero-eyebrow">
+
+        <i class="fa-solid fa-gem"></i>
+
+        Sélection GafouShop
+
     </div>
+
+    <h1>
+        Des produits choisis pour leur qualité
+    </h1>
+
+    <p>
+        Mode, beauté et bien-être : découvrez une sélection
+        sérieuse, élégante et pensée pour votre satisfaction.
+    </p>
+
+</section>
+
+<!-- TITRE -->
+
+<div class="catalogue-heading">
+
+    <div>
+
+        <h2>
+            Notre collection
+        </h2>
+
+        <p>
+            Découvrez les produits disponibles dans notre boutique.
+        </p>
+
+    </div>
+
+    <span class="result-count">
+
+        {{ products|length }}
+
+        produit{{ products|length|pluralize }}
+
+    </span>
+
 </div>
 
-<div class="shop-hero">
-    <h1>Découvrez nos meilleurs produits</h1>
-    <p>Mode, beauté, hygiène et offres spéciales disponibles maintenant.</p>
-</div>
+<!-- GRILLE DES PRODUITS -->
 
 <div class="product-grid">
 
     {% for p in products %}
-    <div class="product-item">
 
-        {% if user.is_authenticated %}
-            <a href="{% url 'add_favori' p.id %}" class="fav-btn" title="Ajouter aux favoris">
-                <i class="fa-solid fa-heart"></i>
-                <span>{{ p.favoris.count }}</span>
+    <article class="product-card">
+
+        <!-- IMAGE -->
+
+        <div class="product-media">
+
+            <!-- BADGES -->
+
+            <div class="product-badges">
+
+                {% if p.prix_promo and p.prix_promo < p.prix %}
+
+                    <span class="badge-promo">
+
+                        <i class="fa-solid fa-bolt me-1"></i>
+
+                        Promotion
+
+                    </span>
+
+                {% endif %}
+
+                <span class="badge-quality">
+
+                    Qualité sélectionnée
+
+                </span>
+
+            </div>
+
+            <!-- FAVORIS -->
+
+            {% if user.is_authenticated %}
+
+                <a
+                    href="{% url 'add_favori' p.id %}"
+                    class="favorite-button"
+                    title="Ajouter {{ p.nom }} aux favoris">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    <span>
+                        {{ p.favoris.count }}
+                    </span>
+
+                </a>
+
+            {% else %}
+
+                <button
+                    type="button"
+                    class="favorite-button login-required"
+                    data-id="{{ p.id }}"
+                    data-action="favori"
+                    title="Connexion requise">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    <span>
+                        {{ p.favoris.count }}
+                    </span>
+
+                </button>
+
+            {% endif %}
+
+            <!-- IMAGES ET VIDÉO -->
+
+            <a
+                href="{% url 'product_detail' p.id %}"
+                class="product-media-link"
+                aria-label="Voir {{ p.nom }}">
+
+                <div class="product-slider">
+
+                    {% if p.image %}
+
+                        <img
+                            src="{{ p.image.url }}"
+                            class="product-slide active"
+                            alt="{{ p.nom }}"
+                            loading="lazy">
+
+                    {% endif %}
+
+                    {% if p.image2 %}
+
+                        <img
+                            src="{{ p.image2.url }}"
+                            class="product-slide"
+                            alt="{{ p.nom }} - image 2"
+                            loading="lazy">
+
+                    {% endif %}
+
+                    {% if p.image3 %}
+
+                        <img
+                            src="{{ p.image3.url }}"
+                            class="product-slide"
+                            alt="{{ p.nom }} - image 3"
+                            loading="lazy">
+
+                    {% endif %}
+
+                    {% if p.video %}
+
+                        <video
+                            class="product-slide"
+                            muted
+                            playsinline
+                            preload="metadata">
+
+                            <source
+                                src="{{ p.video.url }}"
+                                type="video/mp4">
+
+                        </video>
+
+                    {% endif %}
+
+                    {% if not p.image and not p.image2 and not p.image3 and not p.video %}
+
+                        <div class="media-placeholder">
+
+                            <i class="fa-solid fa-bag-shopping"></i>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
             </a>
-        {% else %}
-            <button class="fav-btn login-btn" data-id="{{ p.id }}" title="Connexion requise">
-                <i class="fa-solid fa-heart"></i>
-                <span>{{ p.favoris.count }}</span>
-            </button>
-        {% endif %}
 
-        {% if p.prix_promo and p.prix_promo < p.prix %}
-            <div class="badge-promo">Promo</div>
-        {% endif %}
+        </div>
 
-        <a href="{% url 'product_detail' p.id %}" class="product-img-box">
-            <div class="product-slider">
+        <!-- INFORMATIONS -->
 
-                {% if p.image %}
-                    <img src="{{ p.image.url }}" class="slide active" alt="{{ p.nom }}">
-                {% endif %}
+        <div class="product-content">
 
-                {% if p.image2 %}
-                    <img src="{{ p.image2.url }}" class="slide" alt="{{ p.nom }}">
-                {% endif %}
+            <div class="productproduct-kicker">
 
-                {% if p.image3 %}
-                    <img src="{{ p.image3.url }}" class="slide" alt="{{ p.nom }}">
-                {% endif %}
+                <i class="fa-solid fa-circle-check"></i>
 
-                {% if p.video %}
-                    <video class="slide" muted>
-                        <source src="{{ p.video.url }}" type="video/mp4">
-                    </video>
+                Disponible sur GafouShop
+
+            </div>
+
+            <h3 class="product-name">
+
+                <a href="{% url 'product_detail' p.id %}">
+
+                    {{ p.nom }}
+
+                </a>
+
+            </h3>
+
+            <div class="product-description">
+
+                {{ p.description|truncatechars:95 }}
+
+            </div>
+
+            <!-- PRIX -->
+
+            <div class="price-row">
+
+                {% if p.prix_promo and p.prix_promo < p.prix %}
+
+                    <span class="price-current promo">
+
+                        {{ p.prix_promo|floatformat:2 }} €
+
+                    </span>
+
+                    <span class="price-old">
+
+                        {{ p.prix|floatformat:2 }} €
+
+                    </span>
+
+                {% else %}
+
+                    <span class="price-current">
+
+                        {{ p.prix|floatformat:2 }} €
+
+                    </span>
+
                 {% endif %}
 
             </div>
-        </a>
 
-        <div class="product-title">
-            {{ p.nom }}
-        </div>
+            <!-- STOCK -->
 
-        <div class="price-box">
-            {% if p.prix_promo and p.prix_promo < p.prix %}
-                <div class="price-new">{{ p.prix_promo|floatformat:2 }} €</div>
-                <div class="price-old">{{ p.prix|floatformat:2 }} €</div>
+            {% if p.stock > 0 %}
+
+                <div class="stock-status">
+
+                    En stock
+
+                    {% if p.stock <= 5 %}
+
+                        — plus que {{ p.stock }}
+
+                    {% endif %}
+
+                </div>
+
             {% else %}
-                <div class="price-new">{{ p.prix|floatformat:2 }} €</div>
+
+                <div class="stock-status out">
+
+                    Rupture de stock
+
+                </div>
+
             {% endif %}
+
+            <!-- BOUTONS -->
+
+            <div class="product-actions">
+
+                {% if p.stock > 0 %}
+
+                    {% if user.is_authenticated %}
+
+                        <a
+                            href="{% url 'add_to_cart' p.id %}"
+                            class="cart-button">
+
+                            <i class="fa-solid fa-bag-shopping"></i>
+
+                            Ajouter au panier
+
+                        </a>
+
+                    {% else %}
+
+                        <button
+                            type="button"
+                            class="cart-button login-required"
+                            data-id="{{ p.id }}"
+                            data-action="panier">
+
+                            <i class="fa-solid fa-lock"></i>
+
+                            Se connecter pour acheter
+
+                        </button>
+
+                    {% endif %}
+
+                {% else %}
+
+                    <a
+                        href="{% url 'product_detail' p.id %}"
+                        class="cart-button">
+
+                        <i class="fa-regular fa-eye"></i>
+
+                        Voir le produit
+
+                    </a>
+
+                {% endif %}
+
+                <!-- PARTAGE -->
+
+                <div class="dropdown">
+
+                    <button
+                        type="button"
+                        class="share-toggle"
+                        data-bs-toggle="dropdown"
+                        aria-label="Partager {{ p.nom }}"
+                        title="Partager">
+
+                        <i class="fa-solid fa-share-nodes"></i>
+
+                    </button>
+
+                    <div class="dropdown-menu dropdown-menu-end share-menu">
+
+                        <button
+                            type="button"
+                            class="share-option whatsapp share-product"
+                            data-platform="whatsapp"
+                            data-title="{{ p.nom|escape }}"
+                            data-url="{% url 'product_detail' p.id %}">
+
+                            <i class="fa-brands fa-whatsapp"></i>
+
+                            WhatsApp
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="share-option facebook share-product"
+                            data-platform="facebook"
+                            data-title="{{ p.nom|escape }}"
+                            data-url="{% url 'product_detail' p.id %}">
+
+                            <i class="fa-brands fa-facebook"></i>
+
+                            Facebook
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="share-option tiktok share-product"
+                            data-platform="tiktok"
+                            data-title="{{ p.nom|escape }}"
+                            data-url="{% url 'product_detail' p.id %}">
+
+                            <i class="fa-brands fa-tiktok"></i>
+
+                            TikTok
+
+                        </button>
+
+                        <button
+                            type="button"
+                            class="share-option instagram share-product"
+                            data-platform="instagram"
+                            data-title="{{ p.nom|escape }}"
+                            data-url="{% url 'product_detail' p.id %}">
+
+                            <i class="fa-brands fa-instagram"></i>
+
+                            Instagram
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="product-desc">
-            {{ p.description|truncatechars:80 }}
-        </div>
-
-        {% if user.is_authenticated %}
-            <a href="{% url 'add_to_cart' p.id %}" class="btn-add">
-                🛒 Ajouter au panier
-            </a>
-        {% else %}
-            <button class="btn-add login-btn" data-id="{{ p.id }}">
-                🔒 Se connecter pour ajouter
-            </button>
-        {% endif %}
-
-    </div>
+    </article>
 
     {% empty %}
-        <div class="empty-text">Aucun produit disponible</div>
+
+        <div class="empty-catalogue">
+
+            <i class="fa-solid fa-box-open"></i>
+
+            <h3>
+                Aucun produit disponible
+            </h3>
+
+            <p>
+                De nouveaux produits seront bientôt ajoutés
+                à la boutique.
+            </p>
+
+        </div>
+
     {% endfor %}
 
 </div>
 
-<div id="login-popup" class="login-popup">
-    <div class="login-box">
-        <h5>🔒 Connexion requise</h5>
-        <p>Connectez-vous pour ajouter ce produit à votre panier.</p>
+<!-- FENÊTRE DE CONNEXION -->
 
-        <a id="login-link" href="{% url 'login' %}" class="btn btn-primary w-100">
+<div
+    id="loginPopup"
+    class="popup-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="loginTitle">
+
+    <div class="popup-box">
+
+        <div class="popup-icon">
+
+            <i class="fa-solid fa-user-lock"></i>
+
+        </div>
+
+        <h3 id="loginTitle">
+
+            Connexion nécessaire
+
+        </h3>
+
+        <p id="loginText">
+
+            Connectez-vous pour ajouter ce produit
+            à votre panier.
+
+        </p>
+
+        <a
+            id="loginLink"
+            href="{% url 'login' %}"
+            class="popup-login">
+
+            <i class="fa-solid fa-arrow-right-to-bracket me-2"></i>
+
             Se connecter
+
         </a>
 
-        <button onclick="closeLoginMessage()" class="btn btn-light w-100 mt-2">
-            Annuler
+        <button
+            type="button"
+            id="closeLoginPopup"
+            class="popup-cancel">
+
+            Continuer mes achats
+
         </button>
+
     </div>
+
 </div>
 
 <script>
-let selectedProductId = null;
+/* =====================================
+   CARROUSEL DES IMAGES
+===================================== */
 
-document.querySelectorAll(".login-btn").forEach(btn => {
-    btn.addEventListener("click", function () {
-        selectedProductId = this.dataset.id || "";
+document
+    .querySelectorAll(".product-slider")
+    .forEach(function(slider){
 
-        const loginLink = document.getElementById("login-link");
+        const slides =
+            slider.querySelectorAll(".product-slide");
 
-        if (loginLink && selectedProductId) {
-            loginLink.href = "/login/?next=/add-to-cart/" + selectedProductId + "/";
+        if(slides.length <= 1){
+            return;
         }
 
-        const popup = document.getElementById("login-popup");
+        let index = 0;
 
-        if (popup) {
-            popup.classList.add("active");
-        }
+        setInterval(function(){
+
+            slides[index]
+                .classList
+                .remove("active");
+
+            if(slides[index].tagName === "VIDEO"){
+
+                slides[index].pause();
+
+            }
+
+            index =
+                (index + 1) % slides.length;
+
+            slides[index]
+                .classList
+                .add("active");
+
+            if(slides[index].tagName === "VIDEO"){
+
+                slides[index]
+                    .play()
+                    .catch(function(){});
+
+            }
+
+        },3000);
+
     });
-});
 
-function closeLoginMessage() {
-    const popup = document.getElementById("login-popup");
+/* =====================================
+   CONNEXION REQUISE
+===================================== */
 
-    if (popup) {
-        popup.classList.remove("active");
-    }
+const loginPopup =
+    document.getElementById("loginPopup");
+
+const loginLink =
+    document.getElementById("loginLink");
+
+const loginText =
+    document.getElementById("loginText");
+
+document
+    .querySelectorAll(".login-required")
+    .forEach(function(button){
+
+        button.addEventListener(
+            "click",
+            function(){
+
+                const productId =
+                    this.dataset.id;
+
+                const action =
+                    this.dataset.action;
+
+                if(action === "favori"){
+
+                    loginText.textContent =
+                        "Connectez-vous pour enregistrer ce produit dans vos favoris.";
+
+                }else{
+
+                    loginText.textContent =
+                        "Connectez-vous pour ajouter ce produit à votre panier.";
+
+                }
+
+                if(action === "panier"){
+
+                    loginLink.href =
+                        "/login/?next=/add-to-cart/" +
+                        productId +
+                        "/";
+
+                }else{
+
+                    loginLink.href =
+                        "/login/?next=/";
+
+                }
+
+                loginPopup
+                    .classList
+                    .add("active");
+
+            }
+        );
+
+    });
+
+function closeLoginPopup(){
+
+    loginPopup
+        .classList
+        .remove("active");
+
 }
 
-document.querySelectorAll(".product-slider").forEach(slider => {
-    let slides = slider.querySelectorAll(".slide");
-    let index = 0;
+document
+    .getElementById("closeLoginPopup")
+    .addEventListener(
+        "click",
+        closeLoginPopup
+    );
 
-    if (slides.length <= 1) return;
+loginPopup.addEventListener(
+    "click",
+    function(event){
 
-    setInterval(() => {
-        slides[index].classList.remove("active");
-        index = (index + 1) % slides.length;
-        slides[index].classList.add("active");
-    }, 2500);
-});
+        if(event.target === loginPopup){
 
-function closeWelcome() {
-    const welcome = document.getElementById("welcomePopup");
+            closeLoginPopup();
 
-    if (welcome) {
-        welcome.style.display = "none";
+        }
+
     }
+);
+
+document.addEventListener(
+    "keydown",
+    function(event){
+
+        if(event.key === "Escape"){
+
+            closeLoginPopup();
+
+        }
+
+    }
+);
+
+/* =====================================
+   COPIER LE LIEN
+===================================== */
+
+async function copyShareText(text){
+
+    if(
+        navigator.clipboard &&
+        window.isSecureContext
+    ){
+
+        await navigator
+            .clipboard
+            .writeText(text);
+
+        return;
+
+    }
+
+    const textArea =
+        document.createElement("textarea");
+
+    textArea.value = text;
+
+    textArea.style.position = "fixed";
+    textArea.style.opacity = "0";
+
+    document.body.appendChild(textArea);
+
+    textArea.select();
+
+    document.execCommand("copy");
+
+    textArea.remove();
 }
+
+/* =====================================
+   PARTAGER UN PRODUIT
+===================================== */
+
+document
+    .querySelectorAll(".share-product")
+    .forEach(function(button){
+
+        button.addEventListener(
+            "click",
+            async function(){
+
+                const platform =
+                    this.dataset.platform;
+
+                const title =
+                    this.dataset.title;
+
+                const productUrl =
+                    new URL(
+                        this.dataset.url,
+                        window.location.origin
+                    ).href;
+
+                const message =
+                    "Découvrez " +
+                    title +
+                    " sur GafouShop : " +
+                    productUrl;
+
+                /* WHATSAPP */
+
+                if(platform === "whatsapp"){
+
+                    const whatsappUrl =
+                        "https://wa.me/?text=" +
+                        encodeURIComponent(message);
+
+                    window.open(
+                        whatsappUrl,
+                        "_blank",
+                        "noopener,noreferrer"
+                    );
+
+                    return;
+                }
+
+                /* FACEBOOK */
+
+                if(platform === "facebook"){
+
+                    const facebookUrl =
+                        "https://www.facebook.com/sharer/sharer.php?u=" +
+                        encodeURIComponent(productUrl);
+
+                    window.open(
+                        facebookUrl,
+                        "_blank",
+                        "noopener,noreferrer"
+                    );
+
+                    return;
+                }
+
+                /*
+                TikTok et Instagram utilisent
+                le partage natif du téléphone.
+                */
+
+                try{
+
+                    if(navigator.share){
+
+                        await navigator.share({
+
+                            title:title,
+
+                            text:
+                                "Découvrez " +
+                                title +
+                                " sur GafouShop",
+
+                            url:productUrl
+
+                        });
+
+                    }else{
+
+                        await copyShareText(message);
+
+                        const socialName =
+                            platform === "tiktok"
+                            ? "TikTok"
+                            : "Instagram";
+
+                        alert(
+                            "Le lien du produit a été copié. " +
+                            "Ouvrez " +
+                            socialName +
+                            " et collez-le dans votre publication."
+                        );
+
+                    }
+
+                }catch(error){
+
+                    if(error.name !== "AbortError"){
+
+                        await copyShareText(message);
+
+                        alert(
+                            "Le lien du produit a été copié."
+                        );
+
+                    }
+
+                }
+
+            }
+        );
+
+    });
 </script>
 
 {% endblock %}

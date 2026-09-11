@@ -380,3 +380,29 @@ from django.contrib import admin
 from .models import Boutique
 
 admin.site.register(Boutique)
+
+
+
+
+from django.contrib import admin
+from .models import PubliciteVideo
+
+from django.contrib import admin
+
+from .models import PubliciteVideo
+
+
+@admin.register(PubliciteVideo)
+class PubliciteVideoAdmin(admin.ModelAdmin):
+
+    list_display = (
+        "titre",
+        "actif",
+        "ordre",
+        "date_creation",
+    )
+
+    list_editable = (
+        "actif",
+        "ordre",
+    )

@@ -15,71 +15,78 @@ from .models import (
     Cart, CartItem,
     Order, OrderItem
 )
+from django.shortcuts import render
+from django.db.models import Count
+
+from .models import Product, PubliciteVideo
+
+
 def home(request):
 
-
-    # 🔹 Tous les produits récents avec nombre de favoris
+    # Produits récents
     products = Product.objects.annotate(
-        total_favoris=Count('favoris')
-    ).order_by('-created_at')[:20]
+        total_favoris=Count("favoris")
+    ).order_by("-created_at")[:20]
 
-    # 🔹 Produits promo avec nombre de favoris
+    # Produits en promotion
     promo_products = Product.objects.filter(
         prix_promo__isnull=False,
         stock__gt=0
     ).annotate(
-        total_favoris=Count('favoris')
-    ).order_by('-created_at')[:6]
+        total_favoris=Count("favoris")
+    ).order_by("-created_at")[:6]
 
-    # 🔹 Produits disponibles avec nombre de favoris
+    # Produits disponibles
     available_products = Product.objects.filter(
         stock__gt=0
     ).annotate(
-        total_favoris=Count('favoris')
-    ).order_by('-created_at')[:8]
+        total_favoris=Count("favoris")
+    ).order_by("-created_at")[:8]
 
-    # 🔥 Produits avec images avec nombre de favoris
-
-    # 🔹 Tous les produits récents (max 20 affichés)
-    products = Product.objects.all().order_by('-created_at')[:20]
-
-    # 🔹 Produits promo (max 6)
-    promo_products = Product.objects.filter(
-        prix_promo__isnull=False,
-        stock__gt=0
-    ).order_by('-created_at')[:6]
-
-    # 🔹 Produits disponibles (max 8)
-    available_products = Product.objects.filter(
-        stock__gt=0
-    ).order_by('-created_at')[:8]
-
-    # 🔥 Produits avec images (max 50)
-
+    # Produits avec images
     products_with_images = Product.objects.exclude(
         image=""
     ).exclude(
         image=None
-
     ).annotate(
-        total_favoris=Count('favoris')
+        total_favoris=Count("favoris")
+    ).order_by("-created_at")[:50]
 
-    ).order_by('-created_at')[:50]
+    # ==================================================
+    # VIDÉOS PUBLICITAIRES AJOUTÉES PAR L'ADMIN
+    # ==================================================
 
-    return render(request, "home.html", {
-        "products": products,
-        "promo_products": promo_products,
-        "available_products": available_products,
-        "products_with_images": products_with_images,
+    publicites = PubliciteVideo.objects.filter(
+        actif=True
+    ).order_by(
+        "ordre",
+        "-date_creation"
+    )
 
+    return render(
+        request,
+        "home.html",
+        {
+            "products": products,
+            "promo_products": promo_products,
+            "available_products": available_products,
+            "products_with_images": products_with_images,
 
-        # 🔐 LOGIN MODAL
+            # Vidéos publicitaires
+            "publicites": publicites,
 
-        "login_error": request.session.pop('login_error', None),
-        "open_login_modal": request.session.pop('open_login_modal', False)
-    })
+            # LOGIN MODAL
+            "login_error": request.session.pop(
+                "login_error",
+                None
+            ),
 
-
+            "open_login_modal": request.session.pop(
+                "open_login_modal",
+                False
+            ),
+        }
+    )
 def product_detail(request, id):
     product = get_object_or_404(Product, id=id)
 
@@ -2257,3 +2264,182 @@ def logout_user(request):
     logout(request)
     return redirect("home")
 
+
+import os
+import json
+import logging
+
+from django.http import JsonResponse
+from django.shortcuts import render
+from django.views.decorators.http import require_POST
+
+from openai import OpenAI
+
+from .models import Product, PubliciteVideo
+
+
+logger = logging.getLogger(__name__)
+
+
+# =========================================================
+# CLIENT OPENAI
+# =========================================================
+
+def get_openai_client():
+
+    api_key = os.environ.get("OPENAI_API_KEY")
+
+    if not api_key:
+        return None
+
+    return OpenAI(
+        api_key=api_key
+    )
+
+
+# =========================================================
+# DIAM IA
+# =========================================================
+
+@require_POST
+def diam_ia_chat(request):
+
+    try:
+
+        # CLIENT OPENAI
+        client = get_openai_client()
+
+        if client is None:
+
+            return JsonResponse(
+                {
+                    "success": False,
+                    "error": "OPENAI_API_KEY n'est pas configurée."
+                },
+                status=500
+            )
+
+
+        # LIRE LA REQUÊTE
+        try:
+
+            data = json.loads(
+                request.body.decode("utf-8")
+            )
+
+        except json.JSONDecodeError:
+
+            return JsonResponse(
+                {
+                    "success": False,
+                    "error": "Requête invalide."
+                },
+                status=400
+            )
+
+
+        message = str(
+            data.get("message", "")
+        ).strip()
+
+
+        if not message:
+
+            return JsonResponse(
+                {
+                    "success": False,
+                    "error": "Question vide."
+                },
+                status=400
+            )
+
+
+        # APPEL OPENAI
+        response = client.responses.create(
+
+            model="gpt-5.6-luna",
+
+            instructions="""
+Tu es Diam IA, l'assistant intelligent officiel de GafouShop.
+
+Tu aides les clients concernant :
+
+- les produits ;
+- la mode ;
+- la beauté ;
+- l'hygiène ;
+- les commandes ;
+- les paiements ;
+- la livraison ;
+- le service client.
+
+Informations GafouShop :
+
+- Livraison : France et international
+- Email : gafoushop84@gmail.com
+- Téléphone : +33 6 08 64 76 54
+
+Réponds principalement en français.
+
+Ne crée jamais de faux prix, faux stock ou fausse commande.
+
+Si une information précise n'est pas disponible,
+dis-le clairement.
+""",
+
+            input=message,
+
+            reasoning={
+                "effort": "none"
+            },
+
+            max_output_tokens=500
+        )
+
+
+        answer = response.output_text
+
+
+        return JsonResponse(
+            {
+                "success": True,
+                "response": answer
+            }
+        )
+
+
+    except Exception as e:
+
+        logger.exception(
+            "Erreur Diam IA"
+        )
+
+        return JsonResponse(
+            {
+                "success": False,
+                "error": str(e)
+            },
+            status=500
+        )
+
+
+# =========================================================
+# PRODUITS
+# =========================================================
+
+def products(request):
+
+    products = Product.objects.all()
+
+    publicites = PubliciteVideo.objects.filter(
+        actif=True
+    )
+
+    return render(
+        request,
+        "products.html",
+        {
+            "products": products,
+            "publicites": publicites,
+        }
+    )

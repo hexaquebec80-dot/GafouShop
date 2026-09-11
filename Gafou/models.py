@@ -436,3 +436,55 @@ class Favori(models.Model):
         return self.user.username
 
     
+
+
+
+from django.db import models
+from cloudinary_storage.storage import VideoMediaCloudinaryStorage
+
+
+class PubliciteVideo(models.Model):
+
+    titre = models.CharField(
+        max_length=200
+    )
+
+    description = models.TextField(
+        blank=True
+    )
+
+    video = models.FileField(
+        upload_to="publicites/videos/",
+        storage=VideoMediaCloudinaryStorage()
+    )
+
+    image_couverture = models.ImageField(
+        upload_to="publicites/couvertures/",
+        blank=True,
+        null=True
+    )
+
+    lien = models.URLField(
+        blank=True
+    )
+
+    actif = models.BooleanField(
+        default=True
+    )
+
+    ordre = models.PositiveIntegerField(
+        default=0
+    )
+
+    date_creation = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    def __str__(self):
+        return self.titre
+
+    class Meta:
+        ordering = [
+            "ordre",
+            "-date_creation"
+        ]

@@ -88,4 +88,9 @@ urlpatterns = [
     path("mode/favori/<int:mode_id>/", views.add_mode_favori, name="add_mode_favori"),
     path("hygiene/favori/<int:hygiene_id>/", views.add_hygiene_favori, name="add_hygiene_favori"),
     path("beaute/favori/<int:beaute_id>/", views.add_beaute_favori, name="add_beaute_favori"),
+    path(
+    "diam-ia/chat/",
+    views.diam_ia_chat,
+    name="diam_ia_chat"
+    ),
 ]

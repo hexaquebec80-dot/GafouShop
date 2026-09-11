@@ -2,12 +2,16 @@
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<meta name="description"
-      content="GafouShop, boutique de confiance pour la mode, la beauté et le bien-être.">
+<meta
+    name="description"
+    content="GafouShop, boutique de confiance pour la mode, la beauté et le bien-être."
+>
 
 <title>
     {% block title %}
@@ -15,25 +19,39 @@
     {% endblock %}
 </title>
 
+<!-- GOOGLE FONTS -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect"
-      href="https://fonts.gstatic.com"
-      crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap"
-      rel="stylesheet">
+<link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+    rel="stylesheet"
+>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-      rel="stylesheet">
+<!-- BOOTSTRAP -->
+<link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+>
 
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-      rel="stylesheet">
+<!-- FONT AWESOME -->
+<link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    rel="stylesheet"
+>
+
 
 <style>
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
 :root{
     --navy:#07162f;
     --navy-soft:#10274b;
     --blue:#0866d9;
+    --blue-dark:#0553b4;
     --blue-light:#eaf3ff;
     --gold:#d6a747;
     --ink:#13213a;
@@ -45,8 +63,13 @@
     --white:#ffffff;
 
     --shadow:
-        0 18px 45px rgba(7,22,47,0.09);
+        0 18px 45px rgba(7,22,47,.09);
 }
+
+
+/* =========================================================
+   GLOBAL
+========================================================= */
 
 *{
     box-sizing:border-box;
@@ -60,17 +83,18 @@ body{
     margin:0;
     color:var(--ink);
     background:var(--background);
-    font-family:"DM Sans", sans-serif;
+    font-family:"DM Sans",sans-serif;
     -webkit-font-smoothing:antialiased;
 }
 
 a{
-    transition:all 0.25s ease;
+    transition:all .25s ease;
 }
 
-/* ==================================
-   BARRE SUPÉRIEURE
-================================== */
+
+/* =========================================================
+   TOPBAR
+========================================================= */
 
 .topbar{
     background:var(--navy);
@@ -97,27 +121,28 @@ a{
     margin-right:7px;
 }
 
-/* ==================================
-   NAVIGATION
-================================== */
+
+/* =========================================================
+   HEADER
+========================================================= */
 
 .site-header{
     position:sticky;
     top:0;
     z-index:1030;
 
-    background:rgba(255,255,255,0.96);
+    background:rgba(255,255,255,.96);
     border-bottom:1px solid var(--border);
 
     backdrop-filter:blur(16px);
     -webkit-backdrop-filter:blur(16px);
 
-    transition:all 0.25s ease;
+    transition:.25s ease;
 }
 
 .site-header.scrolled{
     box-shadow:
-        0 12px 35px rgba(7,22,47,0.11);
+        0 12px 35px rgba(7,22,47,.11);
 }
 
 .navbar{
@@ -125,18 +150,20 @@ a{
     padding:10px 0;
 }
 
-/* ==================================
+
+/* =========================================================
    LOGO
-================================== */
+========================================================= */
 
 .brand{
     display:flex;
     align-items:center;
     gap:12px;
 
+    flex-shrink:0;
+
     color:var(--navy);
     text-decoration:none;
-    flex-shrink:0;
 }
 
 .brand img{
@@ -145,20 +172,21 @@ a{
 
     object-fit:contain;
 
-    background:var(--white);
+    padding:5px;
+
     border:1px solid var(--border);
     border-radius:16px;
 
-    padding:5px;
+    background:white;
 
     box-shadow:
-        0 8px 22px rgba(7,22,47,0.08);
+        0 8px 22px rgba(7,22,47,.08);
 }
 
 .brand-name{
     display:block;
 
-    font-family:"Playfair Display", serif;
+    font-family:"Playfair Display",serif;
     font-size:25px;
     font-weight:800;
     line-height:1;
@@ -178,9 +206,10 @@ a{
     text-transform:uppercase;
 }
 
-/* ==================================
-   BOUTON CATÉGORIES
-================================== */
+
+/* =========================================================
+   CATÉGORIES
+========================================================= */
 
 .category-button{
     height:48px;
@@ -191,23 +220,17 @@ a{
     border-radius:13px;
 
     background:var(--navy);
-    color:var(--white);
+    color:white;
 
     font-size:14px;
     font-weight:700;
-
-    white-space:nowrap;
 }
 
 .category-button:hover,
 .category-button:focus{
     background:var(--navy-soft);
-    color:var(--white);
+    color:white;
 }
-
-/* ==================================
-   GRAND MENU
-================================== */
 
 .mega-menu{
     width:650px;
@@ -254,9 +277,10 @@ a{
     transform:translateX(4px);
 }
 
-/* ==================================
+
+/* =========================================================
    RECHERCHE
-================================== */
+========================================================= */
 
 .search-form{
     position:relative;
@@ -281,15 +305,15 @@ a{
 
     outline:none;
 
-    transition:all 0.25s ease;
+    transition:.25s ease;
 }
 
 .search-form input:focus{
     border-color:var(--blue);
-    background:var(--white);
+    background:white;
 
     box-shadow:
-        0 0 0 4px rgba(8,102,217,0.10);
+        0 0 0 4px rgba(8,102,217,.10);
 }
 
 .search-form button{
@@ -305,9 +329,9 @@ a{
     border-radius:11px;
 
     background:var(--blue);
-    color:var(--white);
+    color:white;
 
-    transition:all 0.25s ease;
+    transition:.25s ease;
 }
 
 .search-form button:hover{
@@ -315,9 +339,10 @@ a{
     transform:scale(1.04);
 }
 
-/* ==================================
-   COMPTE ET PANIER
-================================== */
+
+/* =========================================================
+   COMPTE / PANIER
+========================================================= */
 
 .header-actions{
     display:flex;
@@ -340,7 +365,7 @@ a{
     border:1px solid var(--border);
     border-radius:14px;
 
-    background:var(--white);
+    background:white;
     color:var(--navy);
 
     text-decoration:none;
@@ -371,11 +396,11 @@ a{
     align-items:center;
     justify-content:center;
 
-    border:2px solid var(--white);
+    border:2px solid white;
     border-radius:999px;
 
     background:var(--danger);
-    color:var(--white);
+    color:white;
 
     font-size:10px;
     font-weight:800;
@@ -395,9 +420,7 @@ a{
 
 .account-menu .dropdown-item{
     padding:10px 12px;
-
     border-radius:10px;
-
     font-size:14px;
 }
 
@@ -406,12 +429,13 @@ a{
     color:var(--blue);
 }
 
-/* ==================================
+
+/* =========================================================
    ENGAGEMENTS
-================================== */
+========================================================= */
 
 .trust-row{
-    background:var(--white);
+    background:white;
     border-bottom:1px solid var(--border);
 }
 
@@ -419,7 +443,7 @@ a{
     min-height:54px;
 
     display:grid;
-    grid-template-columns:repeat(4, 1fr);
+    grid-template-columns:repeat(4,1fr);
 
     align-items:center;
 }
@@ -444,35 +468,36 @@ a{
 
 .trust-item i{
     color:var(--success);
-    font-size:15px;
 }
 
-/* ==================================
+
+/* =========================================================
    MESSAGES DJANGO
-================================== */
+========================================================= */
 
 .message-alert{
     border:none;
     border-radius:14px;
 
     box-shadow:
-        0 10px 30px rgba(20,131,95,0.12);
+        0 10px 30px rgba(20,131,95,.12);
 }
 
-/* ==================================
+
+/* =========================================================
    CONTENU
-================================== */
+========================================================= */
 
 .main-content{
     min-height:56vh;
-
     padding-top:34px;
     padding-bottom:30px;
 }
 
-/* ==================================
-   PIED DE PAGE
-================================== */
+
+/* =========================================================
+   FOOTER
+========================================================= */
 
 .footer{
     position:relative;
@@ -499,8 +524,7 @@ a{
 
     border-radius:50%;
 
-    background:
-        rgba(8,102,217,0.19);
+    background:rgba(8,102,217,.19);
 }
 
 .footer-content{
@@ -513,13 +537,10 @@ a{
 
     padding:26px;
 
-    border:
-        1px solid rgba(255,255,255,0.10);
-
+    border:1px solid rgba(255,255,255,.10);
     border-radius:22px;
 
-    background:
-        rgba(255,255,255,0.045);
+    background:rgba(255,255,255,.045);
 }
 
 .footer-logo{
@@ -540,13 +561,13 @@ a{
 
     border-radius:14px;
 
-    background:var(--white);
+    background:white;
 }
 
 .footer-logo strong{
-    color:var(--white);
+    color:white;
 
-    font-family:"Playfair Display", serif;
+    font-family:"Playfair Display",serif;
     font-size:24px;
     font-weight:800;
 }
@@ -559,7 +580,7 @@ a{
 .footer-title{
     margin-bottom:19px;
 
-    color:var(--white);
+    color:white;
 
     font-size:15px;
     font-weight:800;
@@ -577,7 +598,7 @@ a{
 }
 
 .footer-link:hover{
-    color:var(--white);
+    color:white;
     transform:translateX(4px);
 }
 
@@ -615,7 +636,7 @@ a{
 
     border-radius:8px;
 
-    background:var(--white);
+    background:white;
     color:var(--navy);
 
     font-size:25px;
@@ -628,8 +649,7 @@ a{
     margin-top:45px;
     padding:20px 0;
 
-    border-top:
-        1px solid rgba(255,255,255,0.10);
+    border-top:1px solid rgba(255,255,255,.10);
 
     color:#93a3bc;
 
@@ -638,14 +658,594 @@ a{
 
 .developer-bar a{
     color:#dbeafe;
-
     font-weight:700;
     text-decoration:none;
 }
 
-/* ==================================
-   RESPONSIVE TABLETTE
-================================== */
+
+/* =========================================================
+   DIAM IA - BOUTON
+========================================================= */
+
+.diam-ai-label{
+    position:fixed;
+
+    right:103px;
+    bottom:37px;
+
+    z-index:1094;
+
+    padding:10px 14px;
+
+    border:1px solid rgba(7,22,47,.08);
+    border-radius:14px;
+
+    background:white;
+
+    color:var(--navy);
+
+    box-shadow:
+        0 12px 30px rgba(7,22,47,.13);
+
+    font-size:12px;
+    font-weight:800;
+}
+
+.diam-ai-label span{
+    display:block;
+
+    margin-top:2px;
+
+    color:var(--muted);
+
+    font-size:9px;
+    font-weight:600;
+}
+
+
+.diam-ai-launcher{
+    position:fixed;
+
+    right:25px;
+    bottom:25px;
+
+    z-index:1095;
+
+    width:66px;
+    height:66px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border:none;
+    border-radius:22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #07162f,
+            #0866d9
+        );
+
+    color:white;
+
+    cursor:pointer;
+
+    box-shadow:
+        0 18px 48px rgba(7,22,47,.32);
+
+    transition:.25s ease;
+}
+
+.diam-ai-launcher:hover{
+    transform:
+        translateY(-4px)
+        scale(1.04);
+}
+
+.diam-ai-launcher i{
+    font-size:27px;
+}
+
+.diam-ai-launcher::before{
+    content:"";
+
+    position:absolute;
+    inset:-5px;
+
+    border:1px solid rgba(8,102,217,.35);
+    border-radius:26px;
+
+    animation:diamPulse 2.3s infinite;
+}
+
+@keyframes diamPulse{
+
+    0%{
+        opacity:.8;
+        transform:scale(.95);
+    }
+
+    100%{
+        opacity:0;
+        transform:scale(1.25);
+    }
+
+}
+
+.diam-online-badge{
+    position:absolute;
+
+    top:-2px;
+    right:-2px;
+
+    width:16px;
+    height:16px;
+
+    border:3px solid white;
+    border-radius:50%;
+
+    background:#23d28c;
+}
+
+
+/* =========================================================
+   DIAM IA - FENÊTRE
+========================================================= */
+
+.diam-ai-panel{
+    position:fixed;
+
+    right:24px;
+    bottom:105px;
+
+    z-index:1096;
+
+    width:min(410px,calc(100vw - 32px));
+    height:min(650px,calc(100vh - 135px));
+
+    display:none;
+    flex-direction:column;
+
+    overflow:hidden;
+
+    border:1px solid rgba(7,22,47,.10);
+    border-radius:27px;
+
+    background:white;
+
+    box-shadow:
+        0 30px 85px rgba(7,22,47,.27);
+}
+
+.diam-ai-panel.is-open{
+    display:flex;
+
+    animation:
+        diamOpen .25s ease-out;
+}
+
+@keyframes diamOpen{
+
+    from{
+        opacity:0;
+        transform:
+            translateY(20px)
+            scale(.96);
+    }
+
+    to{
+        opacity:1;
+        transform:
+            translateY(0)
+            scale(1);
+    }
+
+}
+
+
+/* =========================================================
+   DIAM HEADER
+========================================================= */
+
+.diam-ai-header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:17px 18px;
+
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(78,169,255,.45),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #06132b,
+            #075bbd
+        );
+
+    color:white;
+}
+
+.diam-ai-avatar{
+    width:50px;
+    height:50px;
+
+    flex:0 0 50px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border:1px solid rgba(255,255,255,.22);
+    border-radius:16px;
+
+    background:rgba(255,255,255,.13);
+
+    font-size:22px;
+}
+
+.diam-ai-avatar i{
+    animation:
+        diamRobot 3s ease-in-out infinite;
+}
+
+@keyframes diamRobot{
+
+    0%,
+    100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-3px);
+    }
+
+}
+
+.diam-ai-heading{
+    min-width:0;
+    flex:1;
+}
+
+.diam-ai-heading strong{
+    display:block;
+
+    color:white;
+
+    font-size:17px;
+    font-weight:800;
+}
+
+.diam-ai-heading small{
+    display:flex;
+    align-items:center;
+    gap:7px;
+
+    margin-top:4px;
+
+    color:#dbeafe;
+
+    font-size:10px;
+}
+
+.diam-ai-online{
+    width:8px;
+    height:8px;
+
+    display:inline-block;
+
+    border-radius:50%;
+
+    background:#37e09e;
+
+    box-shadow:
+        0 0 0 4px rgba(55,224,158,.13);
+}
+
+.diam-ai-close{
+    width:38px;
+    height:38px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border:none;
+    border-radius:12px;
+
+    background:rgba(255,255,255,.10);
+
+    color:white;
+
+    cursor:pointer;
+}
+
+.diam-ai-close:hover{
+    background:rgba(255,255,255,.20);
+}
+
+
+/* =========================================================
+   POWERED
+========================================================= */
+
+.diam-powered{
+    padding:8px 12px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+
+    border-bottom:1px solid var(--border);
+
+    background:#f8fbff;
+
+    color:#75849a;
+
+    font-size:9px;
+}
+
+.diam-powered strong{
+    color:var(--blue);
+}
+
+
+/* =========================================================
+   MESSAGES IA
+========================================================= */
+
+.diam-ai-messages{
+    flex:1;
+
+    overflow-y:auto;
+
+    padding:18px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #fbfdff,
+            #f4f8fd
+        );
+
+    scroll-behavior:smooth;
+}
+
+.diam-message{
+    max-width:84%;
+
+    margin-bottom:13px;
+
+    padding:11px 14px;
+
+    border-radius:17px;
+
+    font-size:13px;
+    line-height:1.55;
+
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+.diam-message.bot{
+    margin-right:auto;
+
+    border:1px solid var(--border);
+    border-bottom-left-radius:5px;
+
+    background:white;
+    color:var(--ink);
+
+    box-shadow:
+        0 6px 20px rgba(7,22,47,.05);
+}
+
+.diam-message.user{
+    margin-left:auto;
+
+    border-bottom-right-radius:5px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0866d9,
+            #0556b7
+        );
+
+    color:white;
+}
+
+
+/* =========================================================
+   QUESTIONS RAPIDES
+========================================================= */
+
+.diam-ai-suggestions{
+    display:flex;
+    gap:7px;
+
+    overflow-x:auto;
+
+    padding:0 15px 11px;
+
+    background:#f4f8fd;
+
+    scrollbar-width:none;
+}
+
+.diam-ai-suggestions::-webkit-scrollbar{
+    display:none;
+}
+
+.diam-suggestion{
+    flex:0 0 auto;
+
+    padding:8px 11px;
+
+    border:1px solid #d0e1f6;
+    border-radius:999px;
+
+    background:white;
+    color:var(--navy);
+
+    font-size:10px;
+    font-weight:700;
+
+    cursor:pointer;
+}
+
+.diam-suggestion:hover{
+    border-color:var(--blue);
+    background:var(--blue-light);
+    color:var(--blue);
+}
+
+
+/* =========================================================
+   FORMULAIRE IA
+========================================================= */
+
+.diam-ai-compose{
+    padding:12px;
+
+    display:flex;
+    align-items:flex-end;
+    gap:9px;
+
+    border-top:1px solid var(--border);
+
+    background:white;
+}
+
+.diam-ai-input{
+    min-height:46px;
+    max-height:110px;
+
+    flex:1;
+
+    resize:none;
+    overflow-y:auto;
+
+    padding:12px 13px;
+
+    border:1px solid var(--border);
+    border-radius:15px;
+
+    background:#f8fafc;
+    color:var(--ink);
+
+    font-family:inherit;
+    font-size:13px;
+
+    outline:none;
+}
+
+.diam-ai-input:focus{
+    border-color:var(--blue);
+    background:white;
+
+    box-shadow:
+        0 0 0 4px rgba(8,102,217,.08);
+}
+
+.diam-ai-send{
+    width:46px;
+    height:46px;
+
+    flex:0 0 46px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border:none;
+    border-radius:14px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0866d9,
+            #064ba1
+        );
+
+    color:white;
+
+    cursor:pointer;
+}
+
+.diam-ai-send:disabled{
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+.diam-ai-note{
+    padding:0 12px 10px;
+
+    background:white;
+
+    color:#98a3b2;
+
+    text-align:center;
+
+    font-size:8px;
+}
+
+
+/* =========================================================
+   ANIMATION ÉCRITURE
+========================================================= */
+
+.diam-ai-typing{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+}
+
+.diam-ai-typing span{
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+
+    background:var(--blue);
+
+    animation:
+        diamTyping 1s infinite;
+}
+
+.diam-ai-typing span:nth-child(2){
+    animation-delay:.15s;
+}
+
+.diam-ai-typing span:nth-child(3){
+    animation-delay:.30s;
+}
+
+@keyframes diamTyping{
+
+    0%,
+    100%{
+        opacity:.3;
+        transform:translateY(0);
+    }
+
+    50%{
+        opacity:1;
+        transform:translateY(-3px);
+    }
+
+}
+
+
+/* =========================================================
+   TABLETTE
+========================================================= */
 
 @media(max-width:991.98px){
 
@@ -676,7 +1276,7 @@ a{
     }
 
     .trust-grid{
-        grid-template-columns:repeat(2, 1fr);
+        grid-template-columns:repeat(2,1fr);
     }
 
     .trust-item{
@@ -687,14 +1287,12 @@ a{
         border-right:none;
     }
 
-    .trust-item:nth-child(-n+2){
-        border-bottom:1px solid var(--border);
-    }
 }
 
-/* ==================================
-   RESPONSIVE TÉLÉPHONE
-================================== */
+
+/* =========================================================
+   MOBILE
+========================================================= */
 
 @media(max-width:575.98px){
 
@@ -705,10 +1303,6 @@ a{
 
     .topbar-items:first-child{
         display:none;
-    }
-
-    .topbar-items{
-        gap:10px;
     }
 
     .topbar-items span:last-child{
@@ -742,16 +1336,81 @@ a{
     .footer{
         padding-top:48px;
     }
+
+    .diam-ai-label{
+        display:none;
+    }
+
+    .diam-ai-launcher{
+        right:15px;
+        bottom:18px;
+
+        width:59px;
+        height:59px;
+
+        border-radius:19px;
+    }
+
+    .diam-ai-launcher i{
+        font-size:24px;
+    }
+
+    .diam-ai-panel{
+        left:9px;
+        right:9px;
+        bottom:87px;
+
+        width:auto;
+
+        height:min(
+            670px,
+            calc(100vh - 100px)
+        );
+
+        border-radius:24px;
+    }
+
+    .diam-ai-header{
+        padding:14px;
+    }
+
+    .diam-ai-avatar{
+        width:46px;
+        height:46px;
+
+        flex:0 0 46px;
+    }
+
+    .diam-ai-heading strong{
+        font-size:15px;
+    }
+
+    .diam-ai-messages{
+        padding:14px;
+    }
+
+    .diam-message{
+        max-width:88%;
+        font-size:12px;
+    }
+
 }
+
 </style>
+
 
 {% block extra_css %}
 {% endblock %}
+
 </head>
+
 
 <body>
 
-<!-- BARRE SUPÉRIEURE -->
+
+<!-- =========================================================
+     BARRE SUPÉRIEURE
+========================================================= -->
 
 <div class="topbar">
 
@@ -765,6 +1424,7 @@ a{
             </span>
 
         </div>
+
 
         <div class="topbar-items">
 
@@ -784,375 +1444,439 @@ a{
 
 </div>
 
-<!-- NAVIGATION -->
 
-<header id="siteHeader" class="site-header">
+<!-- =========================================================
+     HEADER
+========================================================= -->
 
-    <nav class="navbar navbar-expand-lg">
+<header
+    id="siteHeader"
+    class="site-header"
+>
 
-        <div class="container">
+<nav class="navbar navbar-expand-lg">
 
-            <!-- LOGO -->
+<div class="container">
 
-            <a class="brand"
-               href="/"
-               aria-label="Accueil GafouShop">
 
-                <img
-                    src="https://res.cloudinary.com/dutww5tsg/image/upload/Gafoulog_clxh5l.png"
-                    alt="Logo GafouShop">
+<!-- LOGO -->
 
-                <span>
+<a
+    class="brand"
+    href="/"
+    aria-label="Accueil GafouShop"
+>
 
-                    <span class="brand-name">
-                        GafouShop
-                    </span>
+    <img
+        src="https://res.cloudinary.com/dutww5tsg/image/upload/Gafoulog_clxh5l.png"
+        alt="Logo GafouShop"
+    >
 
-                    <span class="brand-tagline">
-                        Élégance · Qualité · Confiance
-                    </span>
+    <span>
 
-                </span>
+        <span class="brand-name">
+            GafouShop
+        </span>
 
-            </a>
+        <span class="brand-tagline">
+            Élégance · Qualité · Confiance
+        </span>
 
-            <!-- MENU MOBILE -->
+    </span>
 
-            <button
-                class="navbar-toggler border-0 shadow-none"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar"
-                aria-label="Ouvrir le menu">
+</a>
 
-                <i class="fa-solid fa-bars-staggered"></i>
 
-            </button>
+<!-- MENU MOBILE -->
 
-            <div
-                class="collapse navbar-collapse gap-lg-3"
-                id="mainNavbar">
+<button
+    class="navbar-toggler border-0 shadow-none"
+    type="button"
+    data-bs-toggle="collapse"
+    data-bs-target="#mainNavbar"
+    aria-label="Ouvrir le menu"
+>
 
-                <!-- CATÉGORIES -->
+    <i class="fa-solid fa-bars-staggered"></i>
 
-                <div class="dropdown ms-lg-3">
+</button>
 
-                    <button
-                        class="category-button dropdown-toggle"
-                        type="button"
-                        data-bs-toggle="dropdown">
 
-                        <i class="fa-solid fa-grip me-2"></i>
+<div
+    class="collapse navbar-collapse gap-lg-3"
+    id="mainNavbar"
+>
 
-                        Nos catégories
 
-                    </button>
+<!-- =========================================================
+     CATÉGORIES
+========================================================= -->
 
-                    <div class="dropdown-menu mega-menu">
+<div class="dropdown ms-lg-3">
 
-                        <div class="row g-4">
+<button
+    class="category-button dropdown-toggle"
+    type="button"
+    data-bs-toggle="dropdown"
+>
 
-                            <!-- MODE -->
+    <i class="fa-solid fa-grip me-2"></i>
 
-                            <div class="col-md-4">
+    Nos catégories
 
-                                <div class="mega-title">
+</button>
 
-                                    <i class="fa-solid fa-shirt"></i>
 
-                                    Mode
+<div class="dropdown-menu mega-menu">
 
-                                </div>
+<div class="row g-4">
 
-                                <a
-                                    href="{% url 'mode_type' 'homme' %}"
-                                    class="mega-link">
 
-                                    Mode hommes
+<!-- MODE -->
 
-                                </a>
+<div class="col-md-4">
 
-                                <a
-                                    href="{% url 'mode_type' 'femme' %}"
-                                    class="mega-link">
+    <div class="mega-title">
 
-                                    Mode femmes
+        <i class="fa-solid fa-shirt"></i>
 
-                                </a>
-
-                                <a
-                                    href="{% url 'mode_type' 'enfant' %}"
-                                    class="mega-link">
-
-                                    Mode enfants
-
-                                </a>
-
-                            </div>
-
-                            <!-- BEAUTÉ -->
-
-                            <div class="col-md-4">
-
-                                <div class="mega-title">
-
-                                    <i class="fa-solid fa-spa"></i>
-
-                                    Beauté & bien-être
-
-                                </div>
-
-                                <a
-                                    href="{% url 'beaute_type' 'cosmetique' %}"
-                                    class="mega-link">
-
-                                    Cosmétiques
-
-                                </a>
-
-                                <a
-                                    href="{% url 'beaute_type' 'soin' %}"
-                                    class="mega-link">
-
-                                    Soins
-
-                                </a>
-
-                            </div>
-
-                            <!-- HYGIÈNE -->
-
-                            <div class="col-md-4">
-
-                                <div class="mega-title">
-
-                                    <i class="fa-solid fa-pump-soap"></i>
-
-                                    Hygiène
-
-                                </div>
-
-                                <a
-                                    href="{% url 'hygiene_type' 'corps' %}"
-                                    class="mega-link">
-
-                                    Soins du corps
-
-                                </a>
-
-                                <a
-                                    href="{% url 'hygiene_type' 'sante' %}"
-                                    class="mega-link">
-
-                                    Santé
-
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <!-- RECHERCHE -->
-
-                <form
-                    method="GET"
-                    action="{% url 'search' %}"
-                    class="search-form">
-
-                    <input
-                        type="search"
-                        name="q"
-                        value="{{ request.GET.q }}"
-                        placeholder="Rechercher un produit, une marque..."
-                        aria-label="Rechercher">
-
-                    <button
-                        type="submit"
-                        aria-label="Lancer la recherche">
-
-                        <i class="fa-solid fa-magnifying-glass"></i>
-
-                    </button>
-
-                </form>
-
-                <!-- COMPTE ET PANIER -->
-
-                <div class="header-actions">
-
-                    <!-- COMPTE -->
-
-                    <div class="dropdown">
-
-                        <a
-                            class="header-action"
-                            href="#"
-                            role="button"
-                            data-bs-toggle="dropdown"
-                            aria-label="Mon compte">
-
-                            <i class="fa-regular fa-user"></i>
-
-                        </a>
-
-                        <div class="dropdown-menu dropdown-menu-end account-menu">
-
-                            {% if user.is_authenticated and not user.is_staff %}
-
-                                <div class="px-3 py-2">
-
-                                    <small class="text-muted">
-                                        Connecté en tant que
-                                    </small>
-
-                                    <div class="fw-bold">
-                                        {{ user.username }}
-                                    </div>
-
-                                </div>
-
-                                <a class="dropdown-item" href="#">
-
-                                    <i class="fa-regular fa-user me-2"></i>
-
-                                    Mon compte
-
-                                </a>
-
-                                <a
-                                    class="dropdown-item"
-                                    href="{% url 'logout' %}">
-
-                                    <i class="fa-solid fa-arrow-right-from-bracket me-2"></i>
-
-                                    Déconnexion
-
-                                </a>
-
-                            {% else %}
-
-                                <a
-                                    class="dropdown-item"
-                                    href="{% url 'login' %}">
-
-                                    <i class="fa-solid fa-arrow-right-to-bracket me-2"></i>
-
-                                    Se connecter
-
-                                </a>
-
-                                <a
-                                    class="dropdown-item"
-                                    href="{% url 'register' %}">
-
-                                    <i class="fa-regular fa-address-card me-2"></i>
-
-                                    Créer un compte
-
-                                </a>
-
-                            {% endif %}
-
-                        </div>
-
-                    </div>
-
-                    <!-- PANIER -->
-
-                    <a
-                        href="{% url 'cart' %}"
-                        class="header-action"
-                        aria-label="Voir mon panier">
-
-                        <i class="fa-solid fa-bag-shopping"></i>
-
-                        <span class="cart-count">
-                            {{ cart_count|default:0 }}
-                        </span>
-
-                    </a>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </nav>
-
-</header>
-
-<!-- ENGAGEMENTS -->
-
-<section class="trust-row" aria-label="Nos engagements">
-
-    <div class="container trust-grid">
-
-        <div class="trust-item">
-
-            <i class="fa-solid fa-circle-check"></i>
-
-            Produits sélectionnés
-
-        </div>
-
-        <div class="trust-item">
-
-            <i class="fa-solid fa-lock"></i>
-
-            Paiement sécurisé
-
-        </div>
-
-        <div class="trust-item">
-
-            <i class="fa-solid fa-box"></i>
-
-            Emballage soigné
-
-        </div>
-
-        <div class="trust-item">
-
-            <i class="fa-solid fa-comments"></i>
-
-            Service client réactif
-
-        </div>
+        Mode
 
     </div>
 
-</section>
+    <a
+        href="{% url 'mode_type' 'homme' %}"
+        class="mega-link"
+    >
+        Mode hommes
+    </a>
 
-<!-- MESSAGES DJANGO -->
+    <a
+        href="{% url 'mode_type' 'femme' %}"
+        class="mega-link"
+    >
+        Mode femmes
+    </a>
 
-{% if messages %}
+    <a
+        href="{% url 'mode_type' 'enfant' %}"
+        class="mega-link"
+    >
+        Mode enfants
+    </a>
 
-    <div class="container mt-3">
+</div>
 
-        {% for message in messages %}
 
-            <div
-                class="alert alert-success message-alert text-center"
-                role="alert">
+<!-- BEAUTÉ -->
 
-                <i class="fa-solid fa-circle-check me-2"></i>
+<div class="col-md-4">
 
-                {{ message }}
+    <div class="mega-title">
 
-            </div>
+        <i class="fa-solid fa-spa"></i>
 
-        {% endfor %}
+        Beauté & bien-être
 
     </div>
+
+    <a
+        href="{% url 'beaute_type' 'cosmetique' %}"
+        class="mega-link"
+    >
+        Cosmétiques
+    </a>
+
+    <a
+        href="{% url 'beaute_type' 'soin' %}"
+        class="mega-link"
+    >
+        Soins
+    </a>
+
+</div>
+
+
+<!-- HYGIÈNE -->
+
+<div class="col-md-4">
+
+    <div class="mega-title">
+
+        <i class="fa-solid fa-pump-soap"></i>
+
+        Hygiène
+
+    </div>
+
+    <a
+        href="{% url 'hygiene_type' 'corps' %}"
+        class="mega-link"
+    >
+        Soins du corps
+    </a>
+
+    <a
+        href="{% url 'hygiene_type' 'sante' %}"
+        class="mega-link"
+    >
+        Santé
+    </a>
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =========================================================
+     RECHERCHE
+========================================================= -->
+
+<form
+    method="GET"
+    action="{% url 'search' %}"
+    class="search-form"
+>
+
+    <input
+        type="search"
+        name="q"
+        value="{{ request.GET.q }}"
+        placeholder="Rechercher un produit, une marque..."
+        aria-label="Rechercher"
+    >
+
+    <button
+        type="submit"
+        aria-label="Lancer la recherche"
+    >
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+    </button>
+
+</form>
+
+
+<!-- =========================================================
+     COMPTE + PANIER
+========================================================= -->
+
+<div class="header-actions">
+
+
+<!-- COMPTE -->
+
+<div class="dropdown">
+
+<a
+    class="header-action"
+    href="#"
+    role="button"
+    data-bs-toggle="dropdown"
+    aria-label="Mon compte"
+>
+
+    <i class="fa-regular fa-user"></i>
+
+</a>
+
+
+<div
+    class="dropdown-menu dropdown-menu-end account-menu"
+>
+
+{% if user.is_authenticated and not user.is_staff %}
+
+<div class="px-3 py-2">
+
+    <small class="text-muted">
+        Connecté en tant que
+    </small>
+
+    <div class="fw-bold">
+        {{ user.username }}
+    </div>
+
+</div>
+
+
+<a
+    class="dropdown-item"
+    href="#"
+>
+
+    <i class="fa-regular fa-user me-2"></i>
+
+    Mon compte
+
+</a>
+
+
+<a
+    class="dropdown-item"
+    href="{% url 'logout' %}"
+>
+
+    <i class="fa-solid fa-arrow-right-from-bracket me-2"></i>
+
+    Déconnexion
+
+</a>
+
+
+{% else %}
+
+
+<a
+    class="dropdown-item"
+    href="{% url 'login' %}"
+>
+
+    <i class="fa-solid fa-arrow-right-to-bracket me-2"></i>
+
+    Se connecter
+
+</a>
+
+
+<a
+    class="dropdown-item"
+    href="{% url 'register' %}"
+>
+
+    <i class="fa-regular fa-address-card me-2"></i>
+
+    Créer un compte
+
+</a>
+
 
 {% endif %}
 
-<!-- CONTENU DES AUTRES PAGES -->
+</div>
+
+</div>
+
+
+<!-- PANIER -->
+
+<a
+    href="{% url 'cart' %}"
+    class="header-action"
+    aria-label="Voir mon panier"
+>
+
+    <i class="fa-solid fa-bag-shopping"></i>
+
+    <span class="cart-count">
+
+        {{ cart_count|default:0 }}
+
+    </span>
+
+</a>
+
+
+</div>
+
+
+</div>
+
+</div>
+
+</nav>
+
+</header>
+
+
+<!-- =========================================================
+     ENGAGEMENTS
+========================================================= -->
+
+<section
+    class="trust-row"
+    aria-label="Nos engagements"
+>
+
+<div class="container trust-grid">
+
+<div class="trust-item">
+
+    <i class="fa-solid fa-circle-check"></i>
+
+    Produits sélectionnés
+
+</div>
+
+
+<div class="trust-item">
+
+    <i class="fa-solid fa-lock"></i>
+
+    Paiement sécurisé
+
+</div>
+
+
+<div class="trust-item">
+
+    <i class="fa-solid fa-box"></i>
+
+    Emballage soigné
+
+</div>
+
+
+<div class="trust-item">
+
+    <i class="fa-solid fa-comments"></i>
+
+    Service client réactif
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     MESSAGES DJANGO
+========================================================= -->
+
+{% if messages %}
+
+<div class="container mt-3">
+
+{% for message in messages %}
+
+<div
+    class="alert alert-success message-alert text-center"
+    role="alert"
+>
+
+    <i class="fa-solid fa-circle-check me-2"></i>
+
+    {{ message }}
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% endif %}
+
+
+<!-- =========================================================
+     CONTENU DES AUTRES PAGES
+========================================================= -->
 
 <main class="container main-content">
 
@@ -1161,231 +1885,507 @@ a{
 
 </main>
 
-<!-- PIED DE PAGE -->
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
 
 <footer class="footer">
 
-    <div class="container footer-content">
+<div class="container footer-content">
 
-        <div class="row g-4 g-lg-5">
+<div class="row g-4 g-lg-5">
 
-            <!-- PRÉSENTATION -->
 
-            <div class="col-lg-4">
+<!-- PRÉSENTATION -->
 
-                <div class="footer-brand-card">
+<div class="col-lg-4">
 
-                    <div class="footer-logo">
+<div class="footer-brand-card">
 
-                        <img
-                            src="https://res.cloudinary.com/dutww5tsg/image/upload/Gafoulog_clxh5l.png"
-                            alt="GafouShop">
+<div class="footer-logo">
 
-                        <strong>
-                            GafouShop
-                        </strong>
+    <img
+        src="https://res.cloudinary.com/dutww5tsg/image/upload/Gafoulog_clxh5l.png"
+        alt="GafouShop"
+    >
 
-                    </div>
+    <strong>
+        GafouShop
+    </strong>
 
-                    <p>
-                        Une boutique sérieuse dédiée à la mode,
-                        la beauté et au bien-être.
-                        Nos produits sont sélectionnés avec soin
-                        pour vous offrir qualité, confiance
-                        et satisfaction.
-                    </p>
+</div>
 
-                    <div
-                        class="payment-list"
-                        aria-label="Moyens de paiement">
 
-                        <i
-                            class="fa-brands fa-cc-visa"
-                            title="Visa">
-                        </i>
+<p>
 
-                        <i
-                            class="fa-brands fa-cc-mastercard"
-                            title="Mastercard">
-                        </i>
+    Une boutique sérieuse dédiée à la mode,
+    la beauté et au bien-être.
 
-                        <i
-                            class="fa-brands fa-paypal"
-                            title="PayPal">
-                        </i>
+    Nos produits sont sélectionnés avec soin
+    pour vous offrir qualité, confiance
+    et satisfaction.
 
-                    </div>
+</p>
 
-                </div>
 
-            </div>
+<div
+    class="payment-list"
+    aria-label="Moyens de paiement"
+>
 
-            <!-- BOUTIQUE -->
+    <i class="fa-brands fa-cc-visa"></i>
 
-            <div class="col-6 col-lg-2">
+    <i class="fa-brands fa-cc-mastercard"></i>
 
-                <h5 class="footer-title">
-                    Boutique
-                </h5>
+    <i class="fa-brands fa-paypal"></i>
 
-                <a
-                    class="footer-link"
-                    href="{% url 'mode' %}">
+</div>
 
-                    Mode
+</div>
 
-                </a>
+</div>
 
-                <a
-                    class="footer-link"
-                    href="{% url 'beaute' %}">
 
-                    Beauté
+<!-- BOUTIQUE -->
 
-                </a>
+<div class="col-6 col-lg-2">
 
-                <a
-                    class="footer-link"
-                    href="{% url 'hygiene' %}">
+<h5 class="footer-title">
+    Boutique
+</h5>
 
-                    Hygiène
+<a
+    class="footer-link"
+    href="{% url 'mode' %}"
+>
+    Mode
+</a>
 
-                </a>
+<a
+    class="footer-link"
+    href="{% url 'beaute' %}"
+>
+    Beauté
+</a>
 
-                <a
-                    class="footer-link"
-                    href="/">
+<a
+    class="footer-link"
+    href="{% url 'hygiene' %}"
+>
+    Hygiène
+</a>
 
-                    Nouveautés
+<a
+    class="footer-link"
+    href="/"
+>
+    Nouveautés
+</a>
 
-                </a>
+</div>
 
-            </div>
 
-            <!-- INFORMATIONS -->
+<!-- INFORMATIONS -->
 
-            <div class="col-6 col-lg-2">
+<div class="col-6 col-lg-2">
 
-                <h5 class="footer-title">
-                    Informations
-                </h5>
+<h5 class="footer-title">
+    Informations
+</h5>
 
-                <a class="footer-link" href="#">
-                    À propos
-                </a>
+<a
+    class="footer-link"
+    href="#"
+>
+    À propos
+</a>
 
-                <a class="footer-link" href="#">
-                    Livraison
-                </a>
+<a
+    class="footer-link"
+    href="#"
+>
+    Livraison
+</a>
 
-                <a class="footer-link" href="#">
-                    Retours
-                </a>
+<a
+    class="footer-link"
+    href="#"
+>
+    Retours
+</a>
 
-                <a class="footer-link" href="#">
-                    Conditions de vente
-                </a>
+<a
+    class="footer-link"
+    href="#"
+>
+    Conditions de vente
+</a>
 
-            </div>
+</div>
 
-            <!-- CONTACT -->
 
-            <div class="col-lg-4">
+<!-- CONTACT -->
 
-                <h5 class="footer-title">
-                    Contact et assistance
-                </h5>
+<div class="col-lg-4">
 
-                <div class="contact-line">
+<h5 class="footer-title">
+    Contact et assistance
+</h5>
 
-                    <i class="fa-solid fa-envelope"></i>
 
-                    <span>
-                        gafoushop84@gmail.com
-                    </span>
+<div class="contact-line">
 
-                </div>
+    <i class="fa-solid fa-envelope"></i>
 
-                <div class="contact-line">
+    <span>
+        gafoushop84@gmail.com
+    </span>
 
-                    <i class="fa-solid fa-phone"></i>
+</div>
 
-                    <span>
-                        +33 6 08 64 76 54
-                    </span>
 
-                </div>
+<div class="contact-line">
 
-                <div class="contact-line">
+    <i class="fa-solid fa-phone"></i>
 
-                    <i class="fa-solid fa-location-dot"></i>
+    <span>
+        +33 6 08 64 76 54
+    </span>
 
-                    <span>
-                        France · Livraison internationale
-                    </span>
+</div>
 
-                </div>
 
-                <div class="contact-line">
+<div class="contact-line">
 
-                    <i class="fa-solid fa-clock"></i>
+    <i class="fa-solid fa-location-dot"></i>
 
-                    <span>
-                        Assistance du lundi au samedi
-                    </span>
+    <span>
+        France · Livraison internationale
+    </span>
 
-                </div>
+</div>
 
-            </div>
 
-        </div>
+<div class="contact-line">
 
-        <!-- COPYRIGHT -->
+    <i class="fa-solid fa-clock"></i>
 
-        <div
-            class="developer-bar d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+    <span>
+        Assistance du lundi au samedi
+    </span>
 
-            <span>
-                © 2026 GafouShop. Tous droits réservés.
-            </span>
+</div>
 
-            <span>
+</div>
 
-                Conception professionnelle par
+</div>
 
-                <a
-                    href="https://hexaquebec.com"
-                    target="_blank"
-                    rel="noopener">
 
-                    HexaQuébec
+<!-- COPYRIGHT -->
 
-                </a>
+<div
+    class="developer-bar d-flex flex-column flex-md-row justify-content-between align-items-center gap-2"
+>
 
-            </span>
+<span>
 
-        </div>
+    © 2026 GafouShop.
+    Tous droits réservés.
 
-    </div>
+</span>
+
+
+<span>
+
+    Conception professionnelle par
+
+    <a
+        href="https://hexaquebec.com"
+        target="_blank"
+        rel="noopener"
+    >
+
+        HexaQuébec
+
+    </a>
+
+</span>
+
+</div>
+
+</div>
 
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- =========================================================
+     DIAM IA
+========================================================= -->
+
+
+<div
+    class="diam-ai-label"
+    id="diamAiLabel"
+>
+
+    Diam IA
+
+    <span>
+        Assistant intelligent
+    </span>
+
+</div>
+
+
+<button
+    type="button"
+    class="diam-ai-launcher"
+    id="diamAiLauncher"
+    aria-label="Ouvrir Diam IA"
+    aria-expanded="false"
+>
+
+    <i class="fa-solid fa-robot"></i>
+
+    <span class="diam-online-badge"></span>
+
+</button>
+
+
+<!-- =========================================================
+     FENÊTRE DIAM IA
+========================================================= -->
+
+<section
+    class="diam-ai-panel"
+    id="diamAiPanel"
+    aria-hidden="true"
+>
+
+
+<!-- HEADER IA -->
+
+<div class="diam-ai-header">
+
+<div class="diam-ai-avatar">
+
+    <i class="fa-solid fa-robot"></i>
+
+</div>
+
+
+<div class="diam-ai-heading">
+
+<strong>
+
+    Diam IA
+
+</strong>
+
+
+<small>
+
+    <span class="diam-ai-online"></span>
+
+    Assistant GafouShop · IA disponible
+
+</small>
+
+</div>
+
+
+<button
+    type="button"
+    class="diam-ai-close"
+    id="diamAiClose"
+    aria-label="Fermer Diam IA"
+>
+
+    <i class="fa-solid fa-xmark"></i>
+
+</button>
+
+</div>
+
+
+<!-- HEXAQUÉBEC -->
+
+<div class="diam-powered">
+
+    <i class="fa-solid fa-microchip"></i>
+
+    Intelligence artificielle intégrée par
+
+    <strong>
+        HexaQuébec
+    </strong>
+
+</div>
+
+
+<!-- =========================================================
+     MESSAGES
+========================================================= -->
+
+<div
+    class="diam-ai-messages"
+    id="diamAiMessages"
+    aria-live="polite"
+>
+
+<div class="diam-message bot">Bonjour 👋
+
+Je suis Diam IA, l'assistant intelligent de GafouShop.
+
+Je peux répondre à vos questions concernant les produits, la mode, la beauté, l'hygiène, les commandes, les paiements et la livraison.
+
+Comment puis-je vous aider ?</div>
+
+</div>
+
+
+<!-- =========================================================
+     QUESTIONS RAPIDES
+========================================================= -->
+
+<div
+    class="diam-ai-suggestions"
+    id="diamAiSuggestions"
+>
+
+
+<button
+    class="diam-suggestion"
+    type="button"
+    data-question="Quels produits me conseillez-vous ?"
+>
+
+    ✨ Conseils produits
+
+</button>
+
+
+<button
+    class="diam-suggestion"
+    type="button"
+    data-question="Comment fonctionne la livraison ?"
+>
+
+    🚚 Livraison
+
+</button>
+
+
+<button
+    class="diam-suggestion"
+    type="button"
+    data-question="Quels moyens de paiement acceptez-vous ?"
+>
+
+    💳 Paiement
+
+</button>
+
+
+<button
+    class="diam-suggestion"
+    type="button"
+    data-question="Comment contacter le service client ?"
+>
+
+    🎧 Assistance
+
+</button>
+
+
+</div>
+
+
+<!-- =========================================================
+     FORMULAIRE DIAM IA
+========================================================= -->
+
+<form
+    class="diam-ai-compose"
+    id="diamAiForm"
+>
+
+{% csrf_token %}
+
+
+<textarea
+    id="diamAiInput"
+    class="diam-ai-input"
+    rows="1"
+    maxlength="1500"
+    placeholder="Posez votre question à Diam IA..."
+    aria-label="Votre question"
+></textarea>
+
+
+<button
+    class="diam-ai-send"
+    id="diamAiSend"
+    type="submit"
+    aria-label="Envoyer"
+>
+
+    <i class="fa-solid fa-paper-plane"></i>
+
+</button>
+
+</form>
+
+
+<div class="diam-ai-note">
+
+    Diam IA utilise l'intelligence artificielle.
+    Vérifiez les informations importantes auprès de GafouShop.
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     BOOTSTRAP
+========================================================= -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+></script>
+
+
+<!-- =========================================================
+     HEADER SCROLL
+========================================================= -->
 
 <script>
-const siteHeader = document.getElementById("siteHeader");
+
+const siteHeader =
+    document.getElementById("siteHeader");
+
 
 window.addEventListener(
     "scroll",
     function(){
 
+        if(!siteHeader){
+            return;
+        }
+
         if(window.scrollY > 20){
 
-            siteHeader.classList.add("scrolled");
+            siteHeader.classList.add(
+                "scrolled"
+            );
 
         }else{
 
-            siteHeader.classList.remove("scrolled");
+            siteHeader.classList.remove(
+                "scrolled"
+            );
 
         }
 
@@ -1394,10 +2394,660 @@ window.addEventListener(
         passive:true
     }
 );
+
 </script>
+
+
+<!-- =========================================================
+     DIAM IA JAVASCRIPT
+========================================================= -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function(){
+
+        const launcher =
+            document.getElementById(
+                "diamAiLauncher"
+            );
+
+        const label =
+            document.getElementById(
+                "diamAiLabel"
+            );
+
+        const panel =
+            document.getElementById(
+                "diamAiPanel"
+            );
+
+        const closeBtn =
+            document.getElementById(
+                "diamAiClose"
+            );
+
+        const form =
+            document.getElementById(
+                "diamAiForm"
+            );
+
+        const input =
+            document.getElementById(
+                "diamAiInput"
+            );
+
+        const sendBtn =
+            document.getElementById(
+                "diamAiSend"
+            );
+
+        const messages =
+            document.getElementById(
+                "diamAiMessages"
+            );
+
+        const suggestions =
+            document.getElementById(
+                "diamAiSuggestions"
+            );
+
+
+        /* =====================================================
+           ROUTE DJANGO
+        ===================================================== */
+
+        const DIAM_ENDPOINT =
+            "{% url 'diam_ia_chat' %}";
+
+
+        /* =====================================================
+           HISTORIQUE
+        ===================================================== */
+
+        const history = [];
+
+
+        /* =====================================================
+           OUVRIR / FERMER
+        ===================================================== */
+
+        function setOpen(open){
+
+            panel.classList.toggle(
+                "is-open",
+                open
+            );
+
+            panel.setAttribute(
+                "aria-hidden",
+                open ? "false" : "true"
+            );
+
+            launcher.setAttribute(
+                "aria-expanded",
+                open ? "true" : "false"
+            );
+
+
+            if(label){
+
+                label.style.display =
+                    open ? "none" : "";
+
+            }
+
+
+            if(open){
+
+                setTimeout(
+                    function(){
+
+                        input.focus();
+
+                    },
+                    150
+                );
+
+                scrollBottom();
+
+            }
+
+        }
+
+
+        /* =====================================================
+           SCROLL
+        ===================================================== */
+
+        function scrollBottom(){
+
+            messages.scrollTop =
+                messages.scrollHeight;
+
+        }
+
+
+        /* =====================================================
+           AJOUTER MESSAGE
+        ===================================================== */
+
+        function appendMessage(
+            text,
+            role
+        ){
+
+            const message =
+                document.createElement(
+                    "div"
+                );
+
+            message.className =
+                "diam-message " + role;
+
+            /*
+             * textContent évite qu'un utilisateur
+             * injecte du HTML dans le chat.
+             */
+
+            message.textContent =
+                text;
+
+            messages.appendChild(
+                message
+            );
+
+            scrollBottom();
+
+            return message;
+
+        }
+
+
+        /* =====================================================
+           DIAM ÉCRIT...
+        ===================================================== */
+
+        function addTyping(){
+
+            const message =
+                document.createElement(
+                    "div"
+                );
+
+            message.className =
+                "diam-message bot";
+
+            message.innerHTML = `
+                <span class="diam-ai-typing">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+            `;
+
+            messages.appendChild(
+                message
+            );
+
+            scrollBottom();
+
+            return message;
+
+        }
+
+
+        /* =====================================================
+           COOKIE CSRF
+        ===================================================== */
+
+        function getCookie(name){
+
+            let cookieValue =
+                null;
+
+            if(
+                document.cookie &&
+                document.cookie !== ""
+            ){
+
+                const cookies =
+                    document.cookie.split(
+                        ";"
+                    );
+
+                for(
+                    let i = 0;
+                    i < cookies.length;
+                    i++
+                ){
+
+                    const cookie =
+                        cookies[i].trim();
+
+                    if(
+                        cookie.startsWith(
+                            name + "="
+                        )
+                    ){
+
+                        cookieValue =
+                            decodeURIComponent(
+                                cookie.substring(
+                                    name.length + 1
+                                )
+                            );
+
+                        break;
+
+                    }
+
+                }
+
+            }
+
+            return cookieValue;
+
+        }
+
+
+        function getCsrfToken(){
+
+            const csrfInput =
+                form.querySelector(
+                    'input[name="csrfmiddlewaretoken"]'
+                );
+
+            if(
+                csrfInput &&
+                csrfInput.value
+            ){
+
+                return csrfInput.value;
+
+            }
+
+            return (
+                getCookie("csrftoken") || ""
+            );
+
+        }
+
+
+        /* =====================================================
+           ENVOI QUESTION À DJANGO
+           DJANGO APPELLE OPENAI
+        ===================================================== */
+
+        async function askDiam(question){
+
+            const clean =
+                String(
+                    question || ""
+                ).trim();
+
+
+            if(!clean){
+                return;
+            }
+
+
+            /* Message utilisateur */
+
+            appendMessage(
+                clean,
+                "user"
+            );
+
+
+            history.push({
+                role:"user",
+                content:clean
+            });
+
+
+            /* Réinitialiser champ */
+
+            input.value = "";
+
+            input.style.height =
+                "auto";
+
+
+            sendBtn.disabled =
+                true;
+
+
+            /* Animation attente */
+
+            const typing =
+                addTyping();
+
+
+            try{
+
+
+                const response =
+                    await fetch(
+                        DIAM_ENDPOINT,
+                        {
+
+                            method:"POST",
+
+                            credentials:
+                                "same-origin",
+
+                            headers:{
+
+                                "Content-Type":
+                                    "application/json",
+
+                                "X-CSRFToken":
+                                    getCsrfToken()
+
+                            },
+
+                            body:
+                                JSON.stringify({
+
+                                    message:
+                                        clean,
+
+                                    history:
+                                        history.slice(-10),
+
+                                    page:{
+
+                                        title:
+                                            document.title,
+
+                                        url:
+                                            window.location.pathname
+
+                                    }
+
+                                })
+
+                        }
+                    );
+
+
+                let data = {};
+
+
+                try{
+
+                    data =
+                        await response.json();
+
+                }catch(error){
+
+                    data = {};
+
+                }
+
+
+                if(
+                    typing &&
+                    typing.isConnected
+                ){
+
+                    typing.remove();
+
+                }
+
+
+                if(!response.ok){
+
+                    throw new Error(
+                        data.error ||
+                        "Erreur serveur Diam IA."
+                    );
+
+                }
+
+
+                const answer =
+                    String(
+                        data.response ||
+                        data.answer ||
+                        data.message ||
+                        ""
+                    ).trim();
+
+
+                if(!answer){
+
+                    throw new Error(
+                        "Diam IA a retourné une réponse vide."
+                    );
+
+                }
+
+
+                /* Afficher vraie réponse OpenAI */
+
+                appendMessage(
+                    answer,
+                    "bot"
+                );
+
+
+                history.push({
+
+                    role:"assistant",
+                    content:answer
+
+                });
+
+
+                /* Limiter historique */
+
+                if(history.length > 20){
+
+                    history.splice(
+                        0,
+                        history.length - 20
+                    );
+
+                }
+
+
+            }catch(error){
+
+
+                if(
+                    typing &&
+                    typing.isConnected
+                ){
+
+                    typing.remove();
+
+                }
+
+
+                console.error(
+                    "Diam IA :",
+                    error
+                );
+
+
+                appendMessage(
+
+                    "Désolé, Diam IA est momentanément indisponible. Veuillez réessayer dans quelques instants ou contacter le service client GafouShop.",
+
+                    "bot"
+
+                );
+
+
+            }finally{
+
+
+                sendBtn.disabled =
+                    false;
+
+
+                input.focus();
+
+            }
+
+        }
+
+
+        /* =====================================================
+           OUVRIR
+        ===================================================== */
+
+        launcher.addEventListener(
+            "click",
+            function(){
+
+                const open =
+                    panel.classList.contains(
+                        "is-open"
+                    );
+
+                setOpen(!open);
+
+            }
+        );
+
+
+        /* =====================================================
+           FERMER
+        ===================================================== */
+
+        closeBtn.addEventListener(
+            "click",
+            function(){
+
+                setOpen(false);
+
+            }
+        );
+
+
+        /* =====================================================
+           ENVOYER
+        ===================================================== */
+
+        form.addEventListener(
+            "submit",
+            function(event){
+
+                event.preventDefault();
+
+                askDiam(
+                    input.value
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           ENTER = ENVOYER
+           SHIFT + ENTER = RETOUR LIGNE
+        ===================================================== */
+
+        input.addEventListener(
+            "keydown",
+            function(event){
+
+                if(
+                    event.key === "Enter" &&
+                    !event.shiftKey
+                ){
+
+                    event.preventDefault();
+
+                    form.requestSubmit();
+
+                }
+
+            }
+        );
+
+
+        /* =====================================================
+           TEXTAREA AUTO
+        ===================================================== */
+
+        input.addEventListener(
+            "input",
+            function(){
+
+                this.style.height =
+                    "auto";
+
+                this.style.height =
+                    Math.min(
+                        this.scrollHeight,
+                        110
+                    ) + "px";
+
+            }
+        );
+
+
+        /* =====================================================
+           QUESTIONS RAPIDES
+        ===================================================== */
+
+        suggestions.addEventListener(
+            "click",
+            function(event){
+
+                const button =
+                    event.target.closest(
+                        "[data-question]"
+                    );
+
+                if(!button){
+                    return;
+                }
+
+                askDiam(
+                    button.dataset.question
+                );
+
+            }
+        );
+
+
+        /* =====================================================
+           ESCAPE
+        ===================================================== */
+
+        document.addEventListener(
+            "keydown",
+            function(event){
+
+                if(
+                    event.key === "Escape" &&
+                    panel.classList.contains(
+                        "is-open"
+                    )
+                ){
+
+                    setOpen(false);
+
+                }
+
+            }
+        );
+
+    }
+);
+
+</script>
+
 
 {% block extra_js %}
 {% endblock %}
+
 
 </body>
 </html>

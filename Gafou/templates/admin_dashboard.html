@@ -1,16 +1,39 @@
 <!-- templates/admin_dashboard.html -->
+
 {% load static %}
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Administration GafouShop</title>
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+<title>
+    Administration GafouShop
+</title>
+
+
+<!-- BOOTSTRAP -->
+
+<link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+>
+
+
+<!-- FONT AWESOME -->
+
+<link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    rel="stylesheet"
+>
+
 
 <style>
 
@@ -19,285 +42,225 @@
 ========================= */
 
 body{
+
     margin:0;
+
     background:#f7f4f3;
-    font-family:Arial,sans-serif;
+
+    font-family:
+        Arial,
+        sans-serif;
+
     color:#111;
+
 }
+
 
 /* =========================
    SIDEBAR
 ========================= */
 
 .sidebar{
+
     width:260px;
+
     height:100vh;
+
     position:fixed;
+
     top:0;
     left:0;
+
     background:#f2edec;
-    border-right:1px solid #e5dcd9;
+
+    border-right:
+        1px solid #e5dcd9;
+
     padding:25px;
+
     overflow-y:auto;
-    box-shadow:0 2px 15px rgba(0,0,0,0.05);
+
+    box-shadow:
+        0 2px 15px
+        rgba(0,0,0,0.05);
+
     z-index:1000;
+
 }
+
 
 .logo-box{
+
     display:flex;
+
     align-items:center;
+
     gap:10px;
+
     margin-bottom:40px;
+
 }
+
 
 .logo-img{
+
     width:55px;
     height:55px;
+
     object-fit:contain;
+
 }
+
 
 .logo-text{
+
     font-size:24px;
+
     font-weight:bold;
+
     color:#0071dc;
+
 }
 
-/* MENU */
+
+/* =========================
+   MENU
+========================= */
 
 .menu-title{
+
     font-size:13px;
+
     color:#777;
+
     margin-bottom:15px;
+
     text-transform:uppercase;
+
     letter-spacing:1px;
+
 }
+
 
 .menu a{
+
     display:flex;
+
     align-items:center;
+
     gap:12px;
+
     text-decoration:none;
+
     padding:14px;
+
     margin-bottom:12px;
+
     border-radius:14px;
+
     background:white;
+
     color:#333;
+
     transition:0.3s ease;
-    border:1px solid #eee;
+
+    border:
+        1px solid #eee;
+
     font-weight:600;
+
 }
+
 
 .menu a i{
+
     color:#0071dc;
+
     width:20px;
+
 }
+
 
 .menu a:hover{
+
     background:#0071dc;
+
     color:white;
-    transform:translateX(4px);
-    box-shadow:0 8px 20px rgba(0,113,220,0.2);
+
+    transform:
+        translateX(4px);
+
+    box-shadow:
+        0 8px 20px
+        rgba(0,113,220,0.2);
+
 }
+
 
 .menu a:hover i{
+
     color:white;
+
 }
+
 
 /* =========================
-   CONTENT
+   BOUTON VIDÉO
 ========================= */
 
-.content{
-    margin-left:260px;
-    padding:35px;
-}
+.video-menu{
 
-/* TOP HEADER */
-
-.admin-top{
-    background:white;
-    border-radius:20px;
-    padding:25px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    box-shadow:0 5px 20px rgba(0,0,0,0.05);
-    margin-bottom:30px;
-}
-
-.admin-title h2{
-    margin:0;
-    font-weight:700;
-    color:#111;
-}
-
-.admin-title p{
-    margin:5px 0 0;
-    color:#777;
-}
-
-.admin-user{
-    display:flex;
-    align-items:center;
-    gap:15px;
-}
-
-.admin-user i{
-    font-size:22px;
-    color:#0071dc;
-    background:#eef6ff;
-    width:50px;
-    height:50px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
-
-/* =========================
-   CARDS
-========================= */
-
-.cards{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-    gap:20px;
-}
-
-.card-dashboard{
-    background:white;
-    border-radius:22px;
-    padding:28px;
     position:relative;
-    overflow:hidden;
-    transition:0.3s ease;
-    border:1px solid #eee;
-    box-shadow:0 8px 25px rgba(0,0,0,0.05);
+
+    border:
+        1px solid
+        rgba(0,113,220,.20)
+        !important;
+
 }
 
-.card-dashboard:hover{
-    transform:translateY(-6px);
+
+.video-menu::after{
+
+    content:"";
+
+    position:absolute;
+
+    right:13px;
+
+    width:8px;
+    height:8px;
+
+    border-radius:50%;
+
+    background:#16a34a;
+
+    box-shadow:
+        0 0 0 4px
+        rgba(22,163,74,.10);
+
 }
 
-.card-icon{
-    width:60px;
-    height:60px;
-    border-radius:18px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:24px;
-    margin-bottom:20px;
-}
-
-.bg-blue{
-    background:#eef6ff;
-    color:#0071dc;
-}
-
-.bg-green{
-    background:#ecfff3;
-    color:#16a34a;
-}
-
-.bg-orange{
-    background:#fff4e8;
-    color:#ea580c;
-}
-
-.bg-purple{
-    background:#f3e8ff;
-    color:#9333ea;
-}
-
-.card-dashboard h1{
-    font-size:42px;
-    font-weight:bold;
-    margin-bottom:5px;
-}
-
-.card-dashboard p{
-    color:#666;
-    margin:0;
-    font-size:15px;
-}
 
 /* =========================
-   TABLE SECTION
+   DECONNEXION
 ========================= */
-
-.table-box{
-    margin-top:35px;
-    background:white;
-    border-radius:20px;
-    padding:25px;
-    box-shadow:0 8px 25px rgba(0,0,0,0.05);
-}
-
-.table-box h4{
-    margin-bottom:20px;
-    font-weight:700;
-}
-
-.table{
-    border-radius:12px;
-    overflow:hidden;
-}
-
-/* =========================
-   BUTTON
-========================= */
-
-.btn-admin{
-    background:#0071dc;
-    color:white;
-    padding:10px 18px;
-    border:none;
-    border-radius:12px;
-    text-decoration:none;
-    transition:0.3s;
-    font-weight:600;
-}
-
-.btn-admin:hover{
-    background:#005bb5;
-    color:white;
-    transform:scale(1.03);
-}
-
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media(max-width:900px){
-
-    .sidebar{
-        width:100%;
-        height:auto;
-        position:relative;
-    }
-
-    .content{
-        margin-left:0;
-    }
-
-    .admin-top{
-        flex-direction:column;
-        gap:20px;
-        align-items:flex-start;
-    }
-
-}
 
 .logout-btn{
+
     display:flex;
+
     align-items:center;
+
     gap:8px;
 
     padding:10px 16px;
 
-    background:#dc3545;
-    color:white;
+    background:#dc3545
+        !important;
+
+    color:white
+        !important;
 
     text-decoration:none;
 
@@ -306,227 +269,1335 @@ body{
     font-weight:700;
 
     transition:.3s;
+
 }
+
+
+.logout-btn i{
+
+    color:white
+        !important;
+
+}
+
 
 .logout-btn:hover{
-    background:#bb2d3b;
+
+    background:#bb2d3b
+        !important;
+
     color:white;
 
-    transform:translateY(-2px);
+    transform:
+        translateY(-2px)
+        !important;
+
 }
+
+
+/* =========================
+   CONTENT
+========================= */
+
+.content{
+
+    margin-left:260px;
+
+    padding:35px;
+
+}
+
+
+/* =========================
+   TOP HEADER
+========================= */
+
+.admin-top{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    display:flex;
+
+    justify-content:
+        space-between;
+
+    align-items:center;
+
+    box-shadow:
+        0 5px 20px
+        rgba(0,0,0,0.05);
+
+    margin-bottom:30px;
+
+}
+
+
+.admin-title h2{
+
+    margin:0;
+
+    font-weight:700;
+
+    color:#111;
+
+}
+
+
+.admin-title p{
+
+    margin:
+        5px 0 0;
+
+    color:#777;
+
+}
+
+
+.admin-user{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:15px;
+
+}
+
+
+.admin-user i{
+
+    font-size:22px;
+
+    color:#0071dc;
+
+    background:#eef6ff;
+
+    width:50px;
+    height:50px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.cards{
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(250px,1fr)
+        );
+
+    gap:20px;
+
+}
+
+
+.card-dashboard{
+
+    background:white;
+
+    border-radius:22px;
+
+    padding:28px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    transition:
+        .3s ease;
+
+    border:
+        1px solid #eee;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0,0,0,0.05);
+
+}
+
+
+.card-dashboard:hover{
+
+    transform:
+        translateY(-6px);
+
+    box-shadow:
+        0 18px 40px
+        rgba(0,0,0,.09);
+
+}
+
+
+.card-icon{
+
+    width:60px;
+    height:60px;
+
+    border-radius:18px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-size:24px;
+
+    margin-bottom:20px;
+
+}
+
+
+.bg-blue{
+
+    background:#eef6ff;
+
+    color:#0071dc;
+
+}
+
+
+.bg-green{
+
+    background:#ecfff3;
+
+    color:#16a34a;
+
+}
+
+
+.bg-orange{
+
+    background:#fff4e8;
+
+    color:#ea580c;
+
+}
+
+
+.bg-purple{
+
+    background:#f3e8ff;
+
+    color:#9333ea;
+
+}
+
+
+.card-dashboard h1{
+
+    font-size:42px;
+
+    font-weight:bold;
+
+    margin-bottom:5px;
+
+}
+
+
+.card-dashboard p{
+
+    color:#666;
+
+    margin:0;
+
+    font-size:15px;
+
+}
+
+
+/* =========================
+   VIDEO CARD
+========================= */
+
+.video-management{
+
+    margin-top:30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #07162f,
+            #0866d9
+        );
+
+    color:white;
+
+    padding:28px;
+
+    border-radius:24px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:
+        space-between;
+
+    gap:25px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    box-shadow:
+        0 18px 45px
+        rgba(7,22,47,.18);
+
+}
+
+
+.video-management::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:230px;
+    height:230px;
+
+    right:-70px;
+    top:-90px;
+
+    border-radius:50%;
+
+    border:
+        40px solid
+        rgba(255,255,255,.06);
+
+}
+
+
+.video-info{
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+
+.video-info-icon{
+
+    width:54px;
+    height:54px;
+
+    border-radius:16px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    margin-bottom:15px;
+
+    background:
+        rgba(255,255,255,.12);
+
+    border:
+        1px solid
+        rgba(255,255,255,.15);
+
+    font-size:22px;
+
+}
+
+
+.video-info h3{
+
+    margin:
+        0 0 7px;
+
+    font-size:22px;
+
+    font-weight:800;
+
+}
+
+
+.video-info p{
+
+    margin:0;
+
+    color:#dbeafe;
+
+    font-size:14px;
+
+    max-width:600px;
+
+}
+
+
+.video-actions{
+
+    position:relative;
+
+    z-index:2;
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+}
+
+
+.video-btn{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:8px;
+
+    min-height:46px;
+
+    padding:
+        10px 17px;
+
+    border-radius:13px;
+
+    text-decoration:none;
+
+    font-size:13px;
+
+    font-weight:800;
+
+    transition:.25s;
+
+}
+
+
+.video-btn-primary{
+
+    background:white;
+
+    color:#0866d9;
+
+}
+
+
+.video-btn-primary:hover{
+
+    color:#07162f;
+
+    background:#f3f7fc;
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+.video-btn-secondary{
+
+    color:white;
+
+    border:
+        1px solid
+        rgba(255,255,255,.30);
+
+    background:
+        rgba(255,255,255,.10);
+
+}
+
+
+.video-btn-secondary:hover{
+
+    background:
+        rgba(255,255,255,.20);
+
+    color:white;
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+/* =========================
+   TABLE
+========================= */
+
+.table-box{
+
+    margin-top:35px;
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    box-shadow:
+        0 8px 25px
+        rgba(0,0,0,0.05);
+
+}
+
+
+.table-box h4{
+
+    margin-bottom:20px;
+
+    font-weight:700;
+
+}
+
+
+.table{
+
+    border-radius:12px;
+
+    overflow:hidden;
+
+}
+
+
+/* =========================
+   BUTTON ADMIN
+========================= */
+
+.btn-admin{
+
+    display:inline-flex;
+
+    align-items:center;
+
+    gap:7px;
+
+    background:#0071dc;
+
+    color:white;
+
+    padding:
+        10px 18px;
+
+    border:none;
+
+    border-radius:12px;
+
+    text-decoration:none;
+
+    transition:.3s;
+
+    font-weight:600;
+
+}
+
+
+.btn-admin:hover{
+
+    background:#005bb5;
+
+    color:white;
+
+    transform:
+        scale(1.03);
+
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:900px){
+
+    .sidebar{
+
+        width:100%;
+
+        height:auto;
+
+        position:relative;
+
+    }
+
+
+    .content{
+
+        margin-left:0;
+
+        padding:20px;
+
+    }
+
+
+    .admin-top{
+
+        flex-direction:
+            column;
+
+        gap:20px;
+
+        align-items:
+            flex-start;
+
+    }
+
+
+    .video-management{
+
+        flex-direction:
+            column;
+
+        align-items:
+            flex-start;
+
+    }
+
+}
+
+
+@media(max-width:576px){
+
+    .content{
+
+        padding:14px;
+
+    }
+
+
+    .admin-top{
+
+        padding:20px;
+
+    }
+
+
+    .cards{
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .video-management{
+
+        padding:22px;
+
+    }
+
+
+    .video-actions{
+
+        width:100%;
+
+        flex-direction:
+            column;
+
+    }
+
+
+    .video-btn{
+
+        width:100%;
+
+    }
+
+
+    .table-box{
+
+        padding:16px;
+
+        overflow-x:auto;
+
+    }
+
+}
+
 </style>
+
 </head>
+
 
 <body>
 
-<!-- SIDEBAR -->
+
+<!-- =========================
+     SIDEBAR
+========================= -->
+
 <div class="sidebar">
 
+
+    <!-- LOGO -->
+
     <div class="logo-box">
-        <img src="https://res.cloudinary.com/dutww5tsg/image/upload/Gafoulog_clxh5l.png" class="logo-img">
-        <div class="logo-text">GafouShop</div>
+
+        <img
+            src="https://res.cloudinary.com/dutww5tsg/image/upload/Gafoulog_clxh5l.png"
+            class="logo-img"
+            alt="GafouShop"
+        >
+
+        <div class="logo-text">
+
+            GafouShop
+
+        </div>
+
     </div>
 
+
     <div class="menu-title">
+
         Administration
+
     </div>
+
 
     <div class="menu">
 
+
+        <!-- DASHBOARD -->
+
         <a href="/administration/">
+
             <i class="fa-solid fa-chart-line"></i>
+
             Dashboard
+
         </a>
+
+
+        <!-- PRODUITS -->
 
         <a href="/administration/products/">
+
             <i class="fa-solid fa-box"></i>
+
             Produits
+
         </a>
+
+
+        <!-- COMMANDES -->
 
         <a href="/administration/orders/">
+
             <i class="fa-solid fa-cart-shopping"></i>
+
             Commandes
+
         </a>
+
+
+        <!-- PAIEMENTS -->
 
         <a href="/administration/payments/">
+
             <i class="fa-solid fa-credit-card"></i>
+
             Paiements
+
         </a>
+
+
+        <!-- AJOUTER PRODUIT -->
 
         <a href="/administration/add-product/">
+
             <i class="fa-solid fa-plus"></i>
+
             Ajouter Produit
+
         </a>
 
-        <a href="/">
-            <i class="fa-solid fa-globe"></i>
-            Voir Boutique
+
+        <!-- AJOUTER VIDEO -->
+
+        <a
+            href="{% url 'admin:Gafou_publicitevideo_add' %}"
+            class="video-menu"
+        >
+
+            <i class="fa-solid fa-video"></i>
+
+            Ajouter Vidéo
+
         </a>
-        <a href="{% url 'logout' %}" class="logout-btn">
-    <i class="fa-solid fa-right-from-bracket"></i>
-    Déconnexion
-</a>
+
+
+        <!-- GERER VIDEOS -->
+
+        <a
+            href="{% url 'admin:Gafou_publicitevideo_changelist' %}"
+        >
+
+            <i class="fa-solid fa-photo-film"></i>
+
+            Gérer les vidéos
+
+        </a>
+
+
+        <!-- VOIR BOUTIQUE -->
+
+        <a href="/">
+
+            <i class="fa-solid fa-globe"></i>
+
+            Voir Boutique
+
+        </a>
+
+
+        <!-- DECONNEXION -->
+
+        <a
+            href="{% url 'logout' %}"
+            class="logout-btn"
+        >
+
+            <i class="fa-solid fa-right-from-bracket"></i>
+
+            Déconnexion
+
+        </a>
+
+
     </div>
 
 </div>
 
-<!-- CONTENT -->
+
+<!-- =========================
+     CONTENU
+========================= -->
+
 <div class="content">
 
-    <!-- TOP -->
+
+    <!-- =========================
+         HEADER
+    ========================= -->
+
     <div class="admin-top">
 
+
         <div class="admin-title">
-            <h2>Administration GafouShop</h2>
-            <p>Gestion complète de votre boutique en ligne</p>
+
+            <h2>
+
+                Administration GafouShop
+
+            </h2>
+
+            <p>
+
+                Gestion complète de votre boutique en ligne
+
+            </p>
+
         </div>
+
 
         <div class="admin-user">
+
             <i class="fa-solid fa-user-shield"></i>
 
+
             <div>
-                <strong>Administrateur</strong><br>
+
+                <strong>
+
+                    Administrateur
+
+                </strong>
+
+                <br>
+
                 <small class="text-muted">
+
                     Bienvenue sur le tableau de bord
+
                 </small>
+
             </div>
+
         </div>
+
 
     </div>
 
-    <!-- CARDS -->
+
+    <!-- =========================
+         CARTES STATISTIQUES
+    ========================= -->
+
     <div class="cards">
 
+
         <!-- PRODUITS -->
+
         <div class="card-dashboard">
 
             <div class="card-icon bg-blue">
+
                 <i class="fa-solid fa-box"></i>
+
             </div>
 
-            <h1>{{ products }}</h1>
 
-            <p>Produits disponibles</p>
+            <h1>
+
+                {{ products }}
+
+            </h1>
+
+
+            <p>
+
+                Produits disponibles
+
+            </p>
 
         </div>
 
+
         <!-- COMMANDES -->
+
         <div class="card-dashboard">
 
             <div class="card-icon bg-green">
+
                 <i class="fa-solid fa-cart-shopping"></i>
+
             </div>
 
-            <h1>{{ orders }}</h1>
 
-            <p>Commandes reçues</p>
+            <h1>
+
+                {{ orders }}
+
+            </h1>
+
+
+            <p>
+
+                Commandes reçues
+
+            </p>
 
         </div>
 
+
         <!-- PAIEMENTS -->
+
         <div class="card-dashboard">
 
             <div class="card-icon bg-orange">
+
                 <i class="fa-solid fa-credit-card"></i>
+
             </div>
 
-            <h1>{{ payments }}</h1>
 
-            <p>Paiements effectués</p>
+            <h1>
+
+                {{ payments }}
+
+            </h1>
+
+
+            <p>
+
+                Paiements effectués
+
+            </p>
 
         </div>
 
+
         <!-- CLIENTS -->
+
         <div class="card-dashboard">
 
             <div class="card-icon bg-purple">
+
                 <i class="fa-solid fa-users"></i>
+
             </div>
 
-            <h1>{{ users }}</h1>
 
-            <p>Clients inscrits</p>
+            <h1>
+
+                {{ users }}
+
+            </h1>
+
+
+            <p>
+
+                Clients inscrits
+
+            </p>
 
         </div>
+
 
     </div>
 
-    <!-- TABLE SECTION -->
-    <div class="table-box">
 
-        <div class="d-flex justify-content-between align-items-center mb-4">
+    <!-- =========================
+         PUBLICITÉS VIDÉO
+    ========================= -->
 
-            <h4>Gestion rapide</h4>
+    <section class="video-management">
 
-            <a href="/administration/add-product/" class="btn-admin">
-                + Ajouter Produit
-            </a>
+
+        <div class="video-info">
+
+
+            <div class="video-info-icon">
+
+                <i class="fa-solid fa-clapperboard"></i>
+
+            </div>
+
+
+            <h3>
+
+                Publicités vidéo
+
+            </h3>
+
+
+            <p>
+
+                Ajoutez une vidéo publicitaire.
+                Une fois active, elle pourra être affichée
+                automatiquement dans la boutique.
+
+            </p>
+
 
         </div>
 
-        <table class="table table-hover">
+
+        <div class="video-actions">
+
+
+            <!-- AJOUTER -->
+
+            <a
+                href="{% url 'admin:Gafou_publicitevideo_add' %}"
+                class="video-btn video-btn-primary"
+            >
+
+                <i class="fa-solid fa-plus"></i>
+
+                Ajouter une vidéo
+
+            </a>
+
+
+            <!-- GERER -->
+
+            <a
+                href="{% url 'admin:Gafou_publicitevideo_changelist' %}"
+                class="video-btn video-btn-secondary"
+            >
+
+                <i class="fa-solid fa-gear"></i>
+
+                Gérer les vidéos
+
+            </a>
+
+
+        </div>
+
+
+    </section>
+
+
+    <!-- =========================
+         GESTION RAPIDE
+    ========================= -->
+
+    <div class="table-box">
+
+
+        <div
+            class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4"
+        >
+
+
+            <h4 class="m-0">
+
+                Gestion rapide
+
+            </h4>
+
+
+            <div class="d-flex gap-2 flex-wrap">
+
+
+                <a
+                    href="/administration/add-product/"
+                    class="btn-admin"
+                >
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Ajouter Produit
+
+                </a>
+
+
+                <a
+                    href="{% url 'admin:Gafou_publicitevideo_add' %}"
+                    class="btn-admin"
+                >
+
+                    <i class="fa-solid fa-video"></i>
+
+                    Ajouter Vidéo
+
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+        <table class="table table-hover align-middle">
+
 
             <thead class="table-light">
+
                 <tr>
-                    <th>Section</th>
-                    <th>Statut</th>
-                    <th>Action</th>
+
+                    <th>
+                        Section
+                    </th>
+
+                    <th>
+                        Statut
+                    </th>
+
+                    <th>
+                        Action
+                    </th>
+
                 </tr>
+
             </thead>
+
 
             <tbody>
 
+
+                <!-- PRODUITS -->
+
                 <tr>
-                    <td>Produits</td>
+
                     <td>
+
+                        <i class="fa-solid fa-box me-2 text-primary"></i>
+
+                        Produits
+
+                    </td>
+
+
+                    <td>
+
                         <span class="badge bg-success">
+
                             Actif
+
                         </span>
+
                     </td>
+
+
                     <td>
-                        <a href="/administration/products/" class="btn btn-sm btn-primary">
+
+                        <a
+                            href="/administration/products/"
+                            class="btn btn-sm btn-primary"
+                        >
+
                             Ouvrir
+
                         </a>
+
                     </td>
+
                 </tr>
 
+
+                <!-- COMMANDES -->
+
                 <tr>
-                    <td>Commandes</td>
+
                     <td>
+
+                        <i class="fa-solid fa-cart-shopping me-2 text-success"></i>
+
+                        Commandes
+
+                    </td>
+
+
+                    <td>
+
                         <span class="badge bg-warning text-dark">
+
                             En cours
+
                         </span>
+
                     </td>
+
+
                     <td>
-                        <a href="/administration/orders/" class="btn btn-sm btn-primary">
+
+                        <a
+                            href="/administration/orders/"
+                            class="btn btn-sm btn-primary"
+                        >
+
                             Ouvrir
+
                         </a>
+
                     </td>
+
                 </tr>
 
+
+                <!-- PAIEMENTS -->
+
                 <tr>
-                    <td>Paiements</td>
+
                     <td>
+
+                        <i class="fa-solid fa-credit-card me-2 text-warning"></i>
+
+                        Paiements
+
+                    </td>
+
+
+                    <td>
+
                         <span class="badge bg-info">
+
                             Vérifié
+
                         </span>
+
                     </td>
+
+
                     <td>
-                        <a href="/administration/payments/" class="btn btn-sm btn-primary">
+
+                        <a
+                            href="/administration/payments/"
+                            class="btn btn-sm btn-primary"
+                        >
+
                             Ouvrir
+
                         </a>
+
                     </td>
+
                 </tr>
+
+
+                <!-- PUBLICITES -->
+
+                <tr>
+
+                    <td>
+
+                        <i class="fa-solid fa-video me-2 text-primary"></i>
+
+                        Publicités vidéo
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="badge bg-success">
+
+                            Gestion
+
+                        </span>
+
+                    </td>
+
+
+                    <td>
+
+                        <a
+                            href="{% url 'admin:Gafou_publicitevideo_changelist' %}"
+                            class="btn btn-sm btn-primary"
+                        >
+
+                            Ouvrir
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
 
             </tbody>
 
+
         </table>
+
 
     </div>
 
+
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- =========================
+     BOOTSTRAP JS
+========================= -->
+
+<script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+></script>
+
 
 </body>
+
 </html>

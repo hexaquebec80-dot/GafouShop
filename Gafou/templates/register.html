@@ -2,390 +2,1848 @@
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
+
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscription - GafouShop</title>
+    <meta name="theme-color" content="#361010">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <meta name="description"
+          content="Créez votre compte client GafouShop Paris.">
 
-    <style>
-        *{
-            box-sizing:border-box;
-        }
+    <title>Créer un compte | GafouShop Paris</title>
 
-        body{
-            margin:0;
-            min-height:100vh;
-            font-family:'Segoe UI', Arial, sans-serif;
-            background:linear-gradient(135deg, #0f2e0b, #164110, #f7f3e8);
-            display:flex;
-            flex-direction:column;
-        }
+    <!-- FAVICON -->
 
-        .page-content{
-            flex:1;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            padding:30px 15px;
-        }
+    <link rel="icon" href="{% static 'images/logoGafou.jpeg' %}">
 
-        .auth-card{
-            width:100%;
-            max-width:980px;
-            min-height:620px;
-            background:#fff;
-            border-radius:30px;
-            overflow:hidden;
-            box-shadow:0 30px 90px rgba(0,0,0,.25);
-            display:grid;
-            grid-template-columns:1fr 1.2fr;
-        }
+    <!-- GOOGLE FONTS -->
 
-        .auth-left{
-            background:
-                linear-gradient(rgba(22,65,16,.90), rgba(22,65,16,.92)),
-                url("{% static 'images/Gafoulog.png' %}") center/280px no-repeat;
-            color:white;
-            padding:45px 35px;
-            display:flex;
-            flex-direction:column;
-            justify-content:space-between;
-        }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-        .brand-logo{
-            width:110px;
-            height:110px;
-            object-fit:contain;
-            background:white;
-            border-radius:28px;
-            padding:12px;
-            box-shadow:0 15px 35px rgba(0,0,0,.25);
-        }
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
 
-        .auth-left h1{
-            font-size:34px;
-            font-weight:900;
-            margin-top:30px;
-        }
+    <!-- BOOTSTRAP -->
 
-        .auth-left p{
-            color:#dcefd7;
-            font-size:15px;
-            line-height:1.7;
-        }
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
-        .feature{
-            display:flex;
-            gap:12px;
-            align-items:center;
-            margin-top:16px;
-            font-size:14px;
-        }
+    <!-- BOOTSTRAP ICONS -->
 
-        .feature i{
-            width:34px;
-            height:34px;
-            border-radius:12px;
-            background:rgba(255,255,255,.15);
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            font-size:18px;
-        }
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
 
-        .auth-right{
-            padding:42px;
-            display:flex;
-            flex-direction:column;
-            justify-content:center;
-        }
+<style>
 
-        .mobile-logo{
-            display:none;
-            width:90px;
-            height:90px;
-            object-fit:contain;
-            margin:0 auto 15px;
-            background:#fff;
-            border-radius:22px;
-            padding:10px;
-            box-shadow:0 12px 30px rgba(22,65,16,.18);
-        }
+/* =========================================
+   IDENTITÉ VISUELLE GAFOUSHOP
+========================================= */
 
-        .auth-title{
-            font-size:30px;
-            font-weight:900;
-            color:#164110;
-            margin-bottom:6px;
-        }
+:root {
+    --wine: #361010;
+    --wine-dark: #260909;
+    --wine-light: #68292d;
+    --gold: #c5a16a;
+    --gold-light: #ead8ba;
+    --cream: #fbf7f1;
+    --ivory: #fffdf9;
+    --ink: #352725;
+    --muted: #89766e;
+    --border: #e9dfd5;
+    --white: #ffffff;
+    --success: #198754;
+    --danger: #b52d40;
+}
 
-        .auth-subtitle{
-            color:#6b7280;
-            margin-bottom:25px;
-            font-size:14px;
-        }
+* {
+    box-sizing: border-box;
+}
 
-        .input-group-custom{
-            position:relative;
-            margin-bottom:14px;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        .input-group-custom i{
-            position:absolute;
-            left:16px;
-            top:50%;
-            transform:translateY(-50%);
-            color:#164110;
-            font-size:17px;
-            z-index:2;
-        }
+body {
+    margin: 0;
+    min-height: 100vh;
 
-        .input-group-custom textarea + i{
-            top:23px;
-            transform:none;
-        }
+    display: flex;
+    flex-direction: column;
 
-        .form-control{
-            width:100%;
-            border:none;
-            background:#f3f7f0;
-            border-radius:16px;
-            padding:14px 15px 14px 48px;
-            font-size:14px;
-            color:#111827;
-            outline:none;
-        }
+    background: var(--cream);
+    color: var(--ink);
 
-        textarea.form-control{
-            min-height:95px;
-            resize:none;
-        }
+    font-family: "DM Sans", sans-serif;
 
-        .form-control:focus{
-            background:white;
-            box-shadow:0 0 0 3px rgba(22,65,16,.15);
-        }
+    -webkit-font-smoothing: antialiased;
+}
 
-        .btn-register{
-            width:100%;
-            border:none;
-            border-radius:18px;
-            padding:14px;
-            background:linear-gradient(135deg, #164110, #2f7d32);
-            color:white;
-            font-weight:800;
-            font-size:15px;
-            margin-top:8px;
-            box-shadow:0 15px 30px rgba(22,65,16,.28);
-            transition:.3s;
-        }
+a {
+    text-decoration: none;
+    transition: .25s ease;
+}
 
-        .btn-register:hover{
-            transform:translateY(-2px);
-            background:linear-gradient(135deg, #0f2e0b, #256b28);
-        }
+button,
+input,
+textarea {
+    font-family: inherit;
+}
 
-        .message-box{
-            padding:12px;
-            border-radius:15px;
-            margin-bottom:16px;
-            text-align:center;
-            font-size:14px;
-            font-weight:700;
-        }
+::selection {
+    background: var(--wine);
+    color: white;
+}
 
-        .error-box{
-            background:#fee2e2;
-            color:#b91c1c;
-        }
+/* =========================================
+   BARRE SUPÉRIEURE
+========================================= */
 
-        .success-box{
-            background:#dcfce7;
-            color:#166534;
-        }
+.topbar {
+    background: var(--wine-dark);
+    color: var(--gold-light);
+    padding: 10px 15px;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
 
-        .login-text{
-            text-align:center;
-            margin-top:20px;
-            font-size:14px;
-            color:#6b7280;
-        }
+.topbar i {
+    margin-right: 7px;
+    color: var(--gold);
+}
 
-        .login-text a{
-            color:#164110;
-            font-weight:800;
-            text-decoration:none;
-        }
+/* =========================================
+   HEADER
+========================================= */
 
-        .footer{
-            background:#0f172a;
-            color:#94a3b8;
-            text-align:center;
-            font-size:12px;
-            padding:16px;
-        }
+.site-header {
+    background: var(--ivory);
+    border-bottom: 1px solid var(--border);
+}
 
-        @media(max-width:850px){
-            .auth-card{
-                display:block;
-                max-width:480px;
-                min-height:auto;
-            }
+.header-inner {
+    min-height: 85px;
 
-            .auth-left{
-                 display:block;
-                 padding:25px;
-                text-align:center;
-           }
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
-            .auth-left h1{
-                 font-size:22px;
-           }
+    gap: 15px;
+    padding: 10px 0;
+}
 
-          .feature{
-               justify-content:center;
-           }
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--wine);
+}
 
-            .mobile-logo{
-                display:block;
-            }
+.brand img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    border-radius: 4px;
+}
 
-            .auth-right{
-                padding:30px 22px;
-            }
+.brand-name {
+    display: block;
 
-            .auth-title,
-            .auth-subtitle{
-                text-align:center;
-            }
+    font-family: "Cormorant Garamond", serif;
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1;
+}
 
-            .auth-title{
-                font-size:25px;
-            }
-        }
-    </style>
+.brand-tagline {
+    display: block;
+
+    margin-top: 6px;
+
+    color: var(--muted);
+
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.back-home {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 11px 17px;
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+
+    color: var(--wine);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.back-home:hover {
+    background: var(--wine);
+    color: white;
+    border-color: var(--wine);
+}
+
+/* =========================================
+   CONTENU PRINCIPAL
+========================================= */
+
+.page-content {
+    position: relative;
+
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 45px 20px;
+
+    background:
+        radial-gradient(
+            circle at 5% 10%,
+            rgba(197,161,106,.13),
+            transparent 35%
+        ),
+        var(--cream);
+}
+
+/* =========================================
+   CARTE D'INSCRIPTION
+========================================= */
+
+.auth-card {
+    position: relative;
+
+    width: 100%;
+    max-width: 1100px;
+
+    display: grid;
+    grid-template-columns: .9fr 1.2fr;
+
+    overflow: hidden;
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    background: var(--ivory);
+
+    box-shadow: 0 25px 80px rgba(54,16,16,.10);
+
+    animation: cardEntrance .6s ease;
+}
+
+@keyframes cardEntrance {
+
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* =========================================
+   PANNEAU GAUCHE
+========================================= */
+
+.auth-left {
+    position: relative;
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 40px;
+
+    background: var(--wine);
+    color: white;
+}
+
+.auth-left::before {
+    content: "";
+
+    position: absolute;
+
+    width: 400px;
+    height: 400px;
+
+    top: -220px;
+    right: -220px;
+
+    border: 1px solid rgba(197,161,106,.25);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.auth-left::after {
+    content: "";
+
+    position: absolute;
+
+    width: 350px;
+    height: 350px;
+
+    bottom: -230px;
+    left: -180px;
+
+    border: 1px solid rgba(197,161,106,.2);
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.left-content {
+    position: relative;
+    z-index: 1;
+}
+
+.brand-logo {
+    display: block;
+
+    width: 220px;
+    height: 220px;
+
+    margin: 0 auto 15px;
+
+    object-fit: contain;
+}
+
+.brand-label {
+    margin-bottom: 20px;
+
+    color: var(--gold-light);
+
+    text-align: center;
+    text-transform: uppercase;
+
+    font-size: 10px;
+    letter-spacing: 4px;
+}
+
+.gold-line {
+    width: 55px;
+    height: 1px;
+
+    margin: 20px 0;
+
+    background: var(--gold);
+}
+
+.auth-left h1 {
+    margin-bottom: 16px;
+
+    font-family: "Cormorant Garamond", serif;
+
+    font-size: 43px;
+    font-weight: 500;
+    line-height: 1.1;
+}
+
+.auth-left p {
+    color: #ddc9c0;
+
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   AVANTAGES CLIENTS
+========================================= */
+
+.features {
+    margin-top: 30px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    margin-bottom: 22px;
+}
+
+.feature-icon {
+    width: 44px;
+    height: 44px;
+
+    flex: 0 0 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(197,161,106,.35);
+    border-radius: 50%;
+
+    background: rgba(255,255,255,.035);
+
+    color: var(--gold-light);
+
+    font-size: 19px;
+}
+
+.feature strong {
+    display: block;
+
+    margin-bottom: 4px;
+
+    color: var(--ivory);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.feature small {
+    display: block;
+
+    color: #cdb6ad;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.left-footer {
+    position: relative;
+    z-index: 1;
+
+    margin-top: 30px;
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(197,161,106,.25);
+
+    color: var(--gold-light);
+
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* =========================================
+   PANNEAU FORMULAIRE
+========================================= */
+
+.auth-right {
+    padding: 40px 42px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.auth-eyebrow {
+    margin-bottom: 9px;
+
+    color: #96703e;
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.auth-title {
+    margin: 0 0 8px;
+
+    color: var(--wine);
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 43px;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.auth-subtitle {
+    margin-bottom: 27px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.mobile-logo {
+    display: none;
+}
+
+/* =========================================
+   FORMULAIRE
+========================================= */
+
+.form-section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    margin-bottom: 17px;
+
+    color: var(--wine);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.form-section-title i {
+    color: #96703e;
+    font-size: 15px;
+}
+
+.form-section-title::after {
+    content: "";
+
+    flex: 1;
+
+    height: 1px;
+
+    margin-left: 5px;
+
+    background: var(--border);
+}
+
+.form-label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--ink);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.required-mark {
+    color: var(--danger);
+}
+
+.field-wrapper {
+    margin-bottom: 17px;
+}
+
+.input-group-custom {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+
+    left: 14px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    z-index: 2;
+
+    color: #96703e;
+
+    font-size: 16px;
+
+    pointer-events: none;
+}
+
+.form-control {
+    width: 100%;
+    min-height: 49px;
+
+    padding: 13px 15px 13px 43px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    background: var(--cream);
+    color: var(--ink);
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition: .25s ease;
+}
+
+.form-control::placeholder {
+    color: #a5968e;
+    font-size: 12px;
+}
+
+.form-control:hover {
+    border-color: #d5c1ac;
+}
+
+.form-control:focus {
+    border-color: var(--gold);
+
+    background: white;
+
+    box-shadow: 0 0 0 3px rgba(197,161,106,.14);
+}
+
+textarea.form-control {
+    min-height: 85px;
+
+    resize: vertical;
+}
+
+.textarea-group .input-icon {
+    top: 15px;
+    transform: none;
+}
+
+/* =========================================
+   MOT DE PASSE
+========================================= */
+
+.password-input {
+    padding-right: 45px;
+}
+
+.password-toggle {
+    position: absolute;
+
+    right: 6px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 5px;
+
+    background: transparent;
+    color: var(--muted);
+
+    font-size: 17px;
+}
+
+.password-toggle:hover {
+    color: var(--wine);
+    background: var(--border);
+}
+
+.password-strength {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+
+    margin-top: 10px;
+}
+
+.strength-segment {
+    height: 4px;
+
+    border-radius: 10px;
+
+    background: var(--border);
+
+    transition: background .25s ease;
+}
+
+.password-info {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 5px;
+
+    margin-top: 7px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+}
+
+#strengthText {
+    font-weight: 700;
+}
+
+/* =========================================
+   MESSAGES DJANGO
+========================================= */
+
+.message-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    padding: 13px 15px;
+
+    margin-bottom: 17px;
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.message-box i {
+    font-size: 16px;
+}
+
+.error-box {
+    background: #fff0f0;
+    border-color: #f0cccc;
+    color: #a12835;
+}
+
+.success-box {
+    background: #edf8f1;
+    border-color: #cce7d6;
+    color: #166534;
+}
+
+.warning-box {
+    background: #fff7e8;
+    border-color: #ead8ba;
+    color: #94651e;
+}
+
+.info-box {
+    background: var(--cream);
+    border-color: var(--border);
+    color: var(--wine);
+}
+
+/* =========================================
+   BOUTON INSCRIPTION
+========================================= */
+
+.btn-register {
+    width: 100%;
+    min-height: 52px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    margin-top: 13px;
+    padding: 14px;
+
+    border: 1px solid var(--wine);
+    border-radius: 6px;
+
+    background: var(--wine);
+    color: white;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .5px;
+
+    box-shadow: 0 10px 25px rgba(54,16,16,.15);
+
+    transition: .25s ease;
+}
+
+.btn-register:hover {
+    background: var(--wine-light);
+    border-color: var(--wine-light);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 14px 30px rgba(54,16,16,.2);
+}
+
+.btn-register:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-register i {
+    font-size: 17px;
+}
+
+/* =========================================
+   INFORMATIONS ET CONNEXION
+========================================= */
+
+.security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    margin-top: 14px;
+
+    color: var(--muted);
+
+    text-align: center;
+    font-size: 10px;
+}
+
+.security-note i {
+    color: #96703e;
+}
+
+.login-text {
+    margin-top: 24px;
+    margin-bottom: 0;
+    padding-top: 22px;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+    color: var(--muted);
+
+    font-size: 13px;
+}
+
+.login-text a {
+    color: var(--wine);
+    font-weight: 700;
+}
+
+.login-text a:hover {
+    color: #96703e;
+    text-decoration: underline;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer {
+    padding: 23px 0;
+
+    background: var(--wine-dark);
+    color: #d0bdb4;
+
+    font-size: 11px;
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+}
+
+.footer a {
+    color: var(--gold-light);
+    font-weight: 600;
+}
+
+.footer a:hover {
+    color: white;
+}
+
+.footer-support {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.footer-support i {
+    color: var(--gold);
+}
+
+/* =========================================
+   TABLETTE
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .auth-card {
+        grid-template-columns: .85fr 1.2fr;
+    }
+
+    .auth-left {
+        padding: 28px;
+    }
+
+    .auth-right {
+        padding: 30px;
+    }
+
+    .auth-left h1 {
+        font-size: 34px;
+    }
+
+    .brand-logo {
+        width: 180px;
+        height: 180px;
+    }
+
+    .auth-title {
+        font-size: 36px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 767.98px) {
+
+    .page-content {
+        padding: 25px 12px;
+    }
+
+    .auth-card {
+        display: block;
+
+        max-width: 520px;
+
+        border-radius: 12px;
+    }
+
+    .auth-left {
+        display: none;
+    }
+
+    .auth-right {
+        padding: 30px 25px;
+    }
+
+    .mobile-logo {
+        display: block;
+
+        width: 110px;
+        height: 110px;
+
+        margin: 0 auto 20px;
+
+        object-fit: contain;
+
+        border-radius: 6px;
+    }
+
+    .auth-eyebrow,
+    .auth-title,
+    .auth-subtitle {
+        text-align: center;
+    }
+
+    .auth-title {
+        font-size: 36px;
+    }
+
+    .auth-subtitle {
+        margin-bottom: 25px;
+    }
+
+    .header-inner {
+        min-height: 70px;
+    }
+
+    .brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .brand-name {
+        font-size: 23px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .back-home {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .auth-right {
+        padding: 25px 17px;
+    }
+
+    .back-home span {
+        display: none;
+    }
+
+    .auth-title {
+        font-size: 31px;
+    }
+
+    .brand-name {
+        font-size: 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+</style>
+
 </head>
 
 <body>
 
-<div class="page-content">
+<!-- =========================================
+     BARRE SUPÉRIEURE
+========================================= -->
 
-    <div class="auth-card">
+<div class="topbar">
 
-        <div class="auth-left">
+    <i class="bi bi-shield-check"></i>
 
-            <div>
-                <img src="https://res.cloudinary.com/dutww5tsg/image/upload/Gafoulog_clxh5l.png"
-                     class="brand-logo"
-                     alt="GafouShop Logo">
-
-                <h1>Bienvenue sur GafouShop</h1>
-
-                <p>
-                    Créez votre compte client pour commander facilement vos produits préférés.
-                </p>
-
-                <div class="feature">
-                    <i class="bi bi-bag-check"></i>
-                    <span>Commande simple et rapide</span>
-                </div>
-
-                <div class="feature">
-                    <i class="bi bi-shield-check"></i>
-                    <span>Compte sécurisé</span>
-                </div>
-
-                <div class="feature">
-                    <i class="bi bi-truck"></i>
-                    <span>Suivi de vos commandes</span>
-                </div>
-            </div>
-
-            <div>
-                <small>© 2026 GafouShop</small>
-            </div>
-
-        </div>
-
-        <div class="auth-right">
-
-            <img src="https://res.cloudinary.com/dutww5tsg/image/upload/Gafoulog_clxh5l.png"
-                 class="mobile-logo"
-                 alt="GafouShop Logo">
-
-            <h2 class="auth-title">Créer un compte</h2>
-            <p class="auth-subtitle">Remplissez vos informations pour continuer</p>
-
-            {% if messages %}
-                {% for message in messages %}
-                    <div class="message-box {% if message.tags == 'error' %}error-box{% else %}success-box{% endif %}">
-                        {{ message }}
-                    </div>
-                {% endfor %}
-            {% endif %}
-
-            <form method="POST">
-                {% csrf_token %}
-
-                <div class="input-group-custom">
-                    <i class="bi bi-person"></i>
-                    <input class="form-control" type="text" name="prenom" placeholder="Prénom" required>
-                </div>
-
-                <div class="input-group-custom">
-                    <i class="bi bi-person-badge"></i>
-                    <input class="form-control" type="text" name="nom" placeholder="Nom" required>
-                </div>
-
-                <div class="input-group-custom">
-                    <i class="bi bi-telephone"></i>
-                    <input class="form-control" type="text" name="telephone" placeholder="Téléphone" required>
-                </div>
-
-                <div class="input-group-custom">
-                    <textarea class="form-control" name="adresse" placeholder="Adresse complète" required></textarea>
-                    <i class="bi bi-geo-alt"></i>
-                </div>
-
-                <div class="input-group-custom">
-                    <i class="bi bi-envelope"></i>
-                    <input class="form-control" type="email" name="email" placeholder="Adresse email" required>
-                </div>
-
-                <div class="input-group-custom">
-                    <i class="bi bi-at"></i>
-                    <input class="form-control" type="text" name="username" placeholder="Nom d'utilisateur" required>
-                </div>
-
-                <div class="input-group-custom">
-                    <i class="bi bi-lock"></i>
-                    <input class="form-control" type="password" name="password" placeholder="Mot de passe" required>
-                </div>
-
-                <button type="submit" class="btn-register">
-                    <i class="bi bi-person-plus me-1"></i>
-                    S'inscrire
-                </button>
-
-            </form>
-
-            <p class="login-text">
-                Déjà un compte ?
-                <a href="{% url 'login' %}">Se connecter</a>
-            </p>
-
-        </div>
-
-    </div>
+    ESPACE CLIENT GAFOUSHOP PARIS
 
 </div>
 
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header class="site-header">
+
+    <div class="container header-inner">
+
+        <a href="/" class="brand">
+
+            <img src="{% static 'images/logoGafou.jpeg' %}"
+                 alt="Logo GafouShop Paris">
+
+            <span>
+
+                <span class="brand-name">
+                    GafouShop
+                </span>
+
+                <span class="brand-tagline">
+                    Paris · France
+                </span>
+
+            </span>
+
+        </a>
+
+        <a href="/" class="back-home" aria-label="Retour à la boutique">
+
+            <i class="bi bi-arrow-left"></i>
+
+            <span>Retour à la boutique</span>
+
+        </a>
+
+    </div>
+
+</header>
+
+<!-- =========================================
+     PAGE D'INSCRIPTION
+========================================= -->
+
+<main class="page-content">
+
+    <div class="auth-card">
+
+        <!-- =================================
+             PANNEAU GAUCHE
+        ================================== -->
+
+        <aside class="auth-left">
+
+            <div class="left-content">
+
+                <img src="{% static 'images/logoGafou.jpeg' %}"
+                     class="brand-logo"
+                     alt="Logo officiel GafouShop Paris">
+
+                <div class="brand-label">
+                    Élégance · Qualité · Confiance
+                </div>
+
+                <div class="gold-line"></div>
+
+                <h1>
+                    Bienvenue dans votre univers.
+                </h1>
+
+                <p>
+                    Rejoignez GafouShop Paris et découvrez une
+                    expérience d'achat dédiée à la mode,
+                    à la beauté et au bien-être.
+                </p>
+
+                <!-- AVANTAGES -->
+
+                <div class="features">
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            <i class="bi bi-bag-check"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Commandez facilement
+                            </strong>
+
+                            <small>
+                                Retrouvez vos produits préférés.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Votre espace personnel
+                            </strong>
+
+                            <small>
+                                Accédez à votre compte client.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            <i class="bi bi-truck"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Suivez vos commandes
+                            </strong>
+
+                            <small>
+                                Consultez vos informations de livraison.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="feature">
+
+                        <div class="feature-icon">
+                            <i class="bi bi-headset"></i>
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                Assistance client
+                            </strong>
+
+                            <small>
+                                Une équipe à votre écoute.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="left-footer">
+
+                GafouShop · Paris · France
+
+            </div>
+
+        </aside>
+
+        <!-- =================================
+             PANNEAU DROIT
+        ================================== -->
+
+        <section class="auth-right">
+
+            <img src="{% static 'images/logoGafou.jpeg' %}"
+                 class="mobile-logo"
+                 alt="GafouShop Paris">
+
+            <div class="auth-eyebrow">
+
+                Votre espace personnel
+
+            </div>
+
+            <h2 class="auth-title">
+
+                Créer un compte
+
+            </h2>
+
+            <p class="auth-subtitle">
+
+                Renseignez vos informations pour rejoindre
+                l'univers GafouShop Paris.
+
+            </p>
+
+            <!-- =================================
+                 MESSAGES DJANGO
+            ================================== -->
+
+            {% if messages %}
+
+                {% for message in messages %}
+
+                    <div class="message-box {% if message.tags == 'error' %}error-box{% elif message.tags == 'success' %}success-box{% elif message.tags == 'warning' %}warning-box{% else %}info-box{% endif %}"
+                         role="alert">
+
+                        {% if message.tags == 'error' %}
+
+                            <i class="bi bi-exclamation-circle"></i>
+
+                        {% elif message.tags == 'success' %}
+
+                            <i class="bi bi-check-circle"></i>
+
+                        {% else %}
+
+                            <i class="bi bi-info-circle"></i>
+
+                        {% endif %}
+
+                        <span>{{ message }}</span>
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+            <!-- =================================
+                 FORMULAIRE
+            ================================== -->
+
+            <form method="POST" id="registerForm">
+
+                {% csrf_token %}
+
+                <!-- INFORMATIONS PERSONNELLES -->
+
+                <div class="form-section-title">
+
+                    <i class="bi bi-person"></i>
+
+                    Informations personnelles
+
+                </div>
+
+                <div class="row gx-3">
+
+                    <!-- PRÉNOM -->
+
+                    <div class="col-sm-6">
+
+                        <div class="field-wrapper">
+
+                            <label for="prenom" class="form-label">
+
+                                Prénom
+
+                                <span class="required-mark">*</span>
+
+                            </label>
+
+                            <div class="input-group-custom">
+
+                                <i class="bi bi-person input-icon"></i>
+
+                                <input class="form-control"
+                                       id="prenom"
+                                       type="text"
+                                       name="prenom"
+                                       value="{{ request.POST.prenom|default:'' }}"
+                                       placeholder="Votre prénom"
+                                       autocomplete="given-name"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- NOM -->
+
+                    <div class="col-sm-6">
+
+                        <div class="field-wrapper">
+
+                            <label for="nom" class="form-label">
+
+                                Nom
+
+                                <span class="required-mark">*</span>
+
+                            </label>
+
+                            <div class="input-group-custom">
+
+                                <i class="bi bi-person-badge input-icon"></i>
+
+                                <input class="form-control"
+                                       id="nom"
+                                       type="text"
+                                       name="nom"
+                                       value="{{ request.POST.nom|default:'' }}"
+                                       placeholder="Votre nom"
+                                       autocomplete="family-name"
+                                       required>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- TÉLÉPHONE -->
+
+                <div class="field-wrapper">
+
+                    <label for="telephone" class="form-label">
+
+                        Numéro de téléphone
+
+                        <span class="required-mark">*</span>
+
+                    </label>
+
+                    <div class="input-group-custom">
+
+                        <i class="bi bi-telephone input-icon"></i>
+
+                        <input class="form-control"
+                               id="telephone"
+                               type="tel"
+                               name="telephone"
+                               value="{{ request.POST.telephone|default:'' }}"
+                               placeholder="+33 6 00 00 00 00"
+                               autocomplete="tel"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <!-- ADRESSE -->
+
+                <div class="field-wrapper">
+
+                    <label for="adresse" class="form-label">
+
+                        Adresse complète
+
+                        <span class="required-mark">*</span>
+
+                    </label>
+
+                    <div class="input-group-custom textarea-group">
+
+                        <i class="bi bi-geo-alt input-icon"></i>
+
+                        <textarea class="form-control"
+                                  id="adresse"
+                                  name="adresse"
+                                  placeholder="Rue, ville, code postal et pays"
+                                  autocomplete="street-address"
+                                  required>{{ request.POST.adresse|default:'' }}</textarea>
+
+                    </div>
+
+                </div>
+
+                <!-- INFORMATIONS DE CONNEXION -->
+
+                <div class="form-section-title mt-2">
+
+                    <i class="bi bi-lock"></i>
+
+                    Informations de connexion
+
+                </div>
+
+                <!-- EMAIL -->
+
+                <div class="field-wrapper">
+
+                    <label for="email" class="form-label">
+
+                        Adresse e-mail
+
+                        <span class="required-mark">*</span>
+
+                    </label>
+
+                    <div class="input-group-custom">
+
+                        <i class="bi bi-envelope input-icon"></i>
+
+                        <input class="form-control"
+                               id="email"
+                               type="email"
+                               name="email"
+                               value="{{ request.POST.email|default:'' }}"
+                               placeholder="exemple@email.com"
+                               autocomplete="email"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <!-- NOM D'UTILISATEUR -->
+
+                <div class="field-wrapper">
+
+                    <label for="username" class="form-label">
+
+                        Nom d'utilisateur
+
+                        <span class="required-mark">*</span>
+
+                    </label>
+
+                    <div class="input-group-custom">
+
+                        <i class="bi bi-at input-icon"></i>
+
+                        <input class="form-control"
+                               id="username"
+                               type="text"
+                               name="username"
+                               value="{{ request.POST.username|default:'' }}"
+                               placeholder="Choisissez un identifiant"
+                               autocomplete="username"
+                               autocapitalize="none"
+                               spellcheck="false"
+                               required>
+
+                    </div>
+
+                </div>
+
+                <!-- MOT DE PASSE -->
+
+                <div class="field-wrapper">
+
+                    <label for="password" class="form-label">
+
+                        Mot de passe
+
+                        <span class="required-mark">*</span>
+
+                    </label>
+
+                    <div class="input-group-custom">
+
+                        <i class="bi bi-lock input-icon"></i>
+
+                        <input class="form-control password-input"
+                               id="password"
+                               type="password"
+                               name="password"
+                               placeholder="Créez un mot de passe"
+                               autocomplete="new-password"
+                               aria-describedby="passwordHelp strengthText"
+                               required>
+
+                        <button type="button"
+                                class="password-toggle"
+                                id="passwordToggle"
+                                aria-label="Afficher le mot de passe"
+                                aria-pressed="false">
+
+                            <i class="bi bi-eye" id="passwordIcon"></i>
+
+                        </button>
+
+                    </div>
+
+                    <!-- INDICATEUR DE MOT DE PASSE -->
+
+                    <div class="password-strength"
+                         aria-hidden="true">
+
+                        <span class="strength-segment"></span>
+                        <span class="strength-segment"></span>
+                        <span class="strength-segment"></span>
+                        <span class="strength-segment"></span>
+
+                    </div>
+
+                    <div class="password-info">
+
+                        <span id="passwordHelp">
+
+                            Utilisez un mot de passe long et unique.
+
+                        </span>
+
+                        <span id="strengthText"
+                              aria-live="polite"></span>
+
+                    </div>
+
+                </div>
+
+                <!-- BOUTON INSCRIPTION -->
+
+                <button type="submit"
+                        class="btn-register"
+                        id="registerButton">
+
+                    <i class="bi bi-person-plus"></i>
+
+                    <span id="registerButtonText">
+
+                        Créer mon compte
+
+                    </span>
+
+                    <i class="bi bi-arrow-right ms-auto"></i>
+
+                </button>
+
+                <div class="security-note">
+
+                    <i class="bi bi-shield-lock"></i>
+
+                    Vos informations sont destinées à la gestion
+                    de votre compte client.
+
+                </div>
+
+            </form>
+
+            <!-- CONNEXION -->
+
+            <p class="login-text">
+
+                Vous avez déjà un compte ?
+
+                <a href="{% url 'login' %}">
+
+                    Se connecter
+
+                    <i class="bi bi-arrow-right ms-1"></i>
+
+                </a>
+
+            </p>
+
+        </section>
+
+    </div>
+
+</main>
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
 <footer class="footer">
-    © 2026 GafouShop - Tous droits réservés
+
+    <div class="container footer-inner">
+
+        <span>
+
+            © {% now "Y" %} GafouShop Paris.
+            Tous droits réservés.
+
+        </span>
+
+        <a href="mailto:gafoushop84@gmail.com"
+           class="footer-support">
+
+            <i class="bi bi-headset"></i>
+
+            Besoin d'assistance ?
+
+        </a>
+
+        <span>
+
+            Développé par
+
+            <a href="https://hexaquebec.com"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                HexaQuébec
+
+            </a>
+
+        </span>
+
+    </div>
+
 </footer>
 
+<!-- =========================================
+     BOOTSTRAP JAVASCRIPT
+========================================= -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- =========================================
+     JAVASCRIPT INSCRIPTION
+========================================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const password = document.getElementById("password");
+
+    const passwordToggle = document.getElementById(
+        "passwordToggle"
+    );
+
+    const passwordIcon = document.getElementById(
+        "passwordIcon"
+    );
+
+    const strengthText = document.getElementById(
+        "strengthText"
+    );
+
+    const segments = document.querySelectorAll(
+        ".strength-segment"
+    );
+
+    const registerForm = document.getElementById(
+        "registerForm"
+    );
+
+    const registerButton = document.getElementById(
+        "registerButton"
+    );
+
+    const registerButtonText = document.getElementById(
+        "registerButtonText"
+    );
+
+    /* =====================================
+       AFFICHER / MASQUER LE MOT DE PASSE
+    ===================================== */
+
+    passwordToggle.addEventListener("click", function () {
+
+        const isHidden = password.type === "password";
+
+        password.type = isHidden ? "text" : "password";
+
+        passwordIcon.className = isHidden
+            ? "bi bi-eye-slash"
+            : "bi bi-eye";
+
+        passwordToggle.setAttribute(
+            "aria-label",
+            isHidden
+                ? "Masquer le mot de passe"
+                : "Afficher le mot de passe"
+        );
+
+        passwordToggle.setAttribute(
+            "aria-pressed",
+            String(isHidden)
+        );
+
+    });
+
+    /* =====================================
+       INDICATEUR DE ROBUSTESSE
+    ===================================== */
+
+    password.addEventListener("input", function () {
+
+        const value = password.value;
+
+        let score = 0;
+
+        segments.forEach(function (segment) {
+
+            segment.style.background = "#e9dfd5";
+
+        });
+
+        if (!value.length) {
+
+            strengthText.textContent = "";
+
+            return;
+
+        }
+
+        if (value.length >= 8) {
+            score++;
+        }
+
+        if (value.length >= 12) {
+            score++;
+        }
+
+        if (
+            /[A-Z]/.test(value) &&
+            /[a-z]/.test(value)
+        ) {
+            score++;
+        }
+
+        if (
+            /[0-9]/.test(value) &&
+            /[^A-Za-z0-9]/.test(value)
+        ) {
+            score++;
+        }
+
+        if (value.length < 8) {
+
+            score = 1;
+
+        } else {
+
+            score = Math.max(1, score);
+
+        }
+
+        const levels = {
+
+            1: {
+                text: "Faible",
+                color: "#b52d40"
+            },
+
+            2: {
+                text: "Moyen",
+                color: "#d97706"
+            },
+
+            3: {
+                text: "Bon",
+                color: "#96703e"
+            },
+
+            4: {
+                text: "Fort",
+                color: "#198754"
+            }
+
+        };
+
+        const level = levels[score];
+
+        for (let i = 0; i < score; i++) {
+
+            segments[i].style.background = level.color;
+
+        }
+
+        strengthText.textContent = level.text;
+
+        strengthText.style.color = level.color;
+
+    });
+
+    /* =====================================
+       CHARGEMENT DU FORMULAIRE
+    ===================================== */
+
+    registerForm.addEventListener("submit", function (event) {
+
+        if (!registerForm.checkValidity()) {
+
+            event.preventDefault();
+
+            registerForm.reportValidity();
+
+            return;
+
+        }
+
+        registerButton.disabled = true;
+
+        registerButtonText.textContent = "Création en cours...";
+
+        registerButton.innerHTML = `
+            <span class="spinner-border spinner-border-sm"
+                  aria-hidden="true"></span>
+            <span>Création de votre compte...</span>
+        `;
+
+    });
+
+    /* =====================================
+       RESTAURATION APRÈS RETOUR NAVIGATEUR
+    ===================================== */
+
+    window.addEventListener("pageshow", function (event) {
+
+        if (event.persisted) {
+
+            registerButton.disabled = false;
+
+            registerButton.innerHTML = `
+                <i class="bi bi-person-plus"></i>
+                <span id="registerButtonText">
+                    Créer mon compte
+                </span>
+                <i class="bi bi-arrow-right ms-auto"></i>
+            `;
+
+        }
+
+    });
+
+});
+
+</script>
+
 </body>
+
 </html>

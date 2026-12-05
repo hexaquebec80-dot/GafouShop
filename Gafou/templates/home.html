@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 {% load static %}
 
@@ -8,1087 +9,1283 @@ Nos produits | GafouShop
 {% block content %}
 
 <style>
-:root{
-    --card-navy:#07162f;
-    --card-blue:#0866d9;
-    --card-light:#eaf3ff;
-    --card-gold:#d6a747;
-    --card-text:#13213a;
-    --card-muted:#68758a;
-    --card-border:#e5eaf1;
-    --card-red:#dc3545;
-    --card-green:#14835f;
-    --white:#ffffff;
-    --shadow-soft:0 18px 45px rgba(7,22,47,0.10);
-    --shadow-strong:0 24px 60px rgba(7,22,47,0.18);
+:root {
+    --g-burgundy: #421416;
+    --g-burgundy-light: #682528;
+    --g-wine: #8c3d42;
+    --g-gold: #c5a16a;
+    --g-gold-light: #ead8b7;
+    --g-cream: #fbf8f3;
+    --g-white: #ffffff;
+    --g-text: #292321;
+    --g-muted: #827b76;
+    --g-border: #eee7df;
+    --g-green: #218363;
+    --g-red: #bd3545;
+    --g-shadow: 0 14px 40px rgba(55, 24, 22, .07);
+    --g-shadow-hover: 0 24px 55px rgba(55, 24, 22, .14);
 }
 
-/* =====================================
-   HÉRO
-===================================== */
+/* =========================================
+   ANIMATIONS GÉNÉRALES
+========================================= */
 
-.catalogue-hero{
-    position:relative;
-    overflow:hidden;
-    margin-bottom:28px;
-    padding:42px 45px;
-    border-radius:30px;
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatDecor {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes shine {
+    0% { transform: translateX(-150%) skewX(-20deg); }
+    100% { transform: translateX(250%) skewX(-20deg); }
+}
+
+@keyframes pulseDot {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(33,131,99,.12); }
+    50% { box-shadow: 0 0 0 7px rgba(33,131,99,.04); }
+}
+
+.gafou-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.gafou-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================
+   PRÉSENTATION PRINCIPALE
+========================================= */
+
+.catalogue-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-bottom: 32px;
+    padding: 58px 55px;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    border-radius: 30px;
     background:
-        radial-gradient(circle at top right, rgba(255,255,255,0.14), transparent 28%),
-        linear-gradient(125deg,#07162f 0%,#0d3470 58%,#0866d9 100%);
-    color:white;
-    box-shadow:0 22px 50px rgba(7,22,47,0.18);
+        radial-gradient(circle at 85% 15%, rgba(197,161,106,.25), transparent 28%),
+        radial-gradient(circle at 10% 100%, rgba(255,255,255,.08), transparent 35%),
+        linear-gradient(125deg, #351012, #582024 58%, #79383b);
+    color: white;
+    box-shadow: 0 24px 60px rgba(66,20,22,.18);
 }
 
-.catalogue-hero::after{
-    content:"";
-    position:absolute;
-    width:280px;
-    height:280px;
-    right:-75px;
-    top:-100px;
-    border:55px solid rgba(255,255,255,0.06);
-    border-radius:50%;
+.catalogue-hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 320px;
+    height: 320px;
+    right: 7%;
+    top: -125px;
+    border: 1px solid rgba(234,216,183,.35);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 30px rgba(234,216,183,.035),
+        0 0 0 65px rgba(234,216,183,.025);
+    animation: floatDecor 7s ease-in-out infinite;
 }
 
-.hero-eyebrow{
-    position:relative;
-    z-index:1;
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    margin-bottom:13px;
-    padding:7px 12px;
-    border:1px solid rgba(255,255,255,0.22);
-    border-radius:999px;
-    background:rgba(255,255,255,0.10);
-    font-size:11px;
-    font-weight:800;
-    letter-spacing:1px;
-    text-transform:uppercase;
+.catalogue-hero::after {
+    content: "G";
+    position: absolute;
+    z-index: -1;
+    right: 9%;
+    bottom: -100px;
+    color: rgba(255,255,255,.045);
+    font-family: Georgia, serif;
+    font-size: 340px;
+    line-height: 1;
 }
 
-.catalogue-hero h1{
-    position:relative;
-    z-index:1;
-    max-width:680px;
-    margin:0;
-    font-family:"Playfair Display", serif;
-    font-size:clamp(30px,4vw,46px);
-    font-weight:800;
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 720px;
+    animation: fadeUp .9s ease both;
 }
 
-.catalogue-hero p{
-    position:relative;
-    z-index:1;
-    max-width:650px;
-    margin:13px 0 0;
-    color:#d9e7f9;
-    font-size:16px;
-    line-height:1.7;
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 20px;
+    padding: 9px 15px;
+    border: 1px solid rgba(234,216,183,.35);
+    border-radius: 999px;
+    background: rgba(255,255,255,.08);
+    color: var(--g-gold-light);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
 }
 
-/* =====================================
-   SECTION VIDÉO PUBLICITAIRE
-===================================== */
-
-.promo-showcase{
-    position:relative;
-    overflow:hidden;
-    margin-bottom:34px;
-    padding:22px;
-    border:1px solid #d8e5f4;
-    border-radius:28px;
-    background:
-        radial-gradient(circle at top left, rgba(8,102,217,.09), transparent 24%),
-        linear-gradient(180deg,#ffffff,#f7fbff);
-    box-shadow:var(--shadow-soft);
+.hero-eyebrow i {
+    color: var(--g-gold);
 }
 
-.promo-showcase-grid{
-    display:grid;
-    grid-template-columns:1.08fr .92fr;
-    gap:22px;
-    align-items:stretch;
+.catalogue-hero h1 {
+    margin: 0;
+    max-width: 680px;
+    color: #fffaf2;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(34px, 4.5vw, 55px);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -.8px;
 }
 
-.promo-copy{
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    min-width:0;
+.catalogue-hero p {
+    max-width: 620px;
+    margin: 18px 0 0;
+    color: rgba(255,255,255,.82);
+    font-size: 15px;
+    line-height: 1.9;
 }
 
-.promo-badge{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    align-self:flex-start;
-    margin-bottom:14px;
-    padding:9px 14px;
-    border:1px solid #d7e5f7;
-    border-radius:999px;
-    background:#f2f8ff;
-    color:var(--card-blue);
-    font-size:11px;
-    font-weight:800;
-    letter-spacing:.7px;
-    text-transform:uppercase;
+.hero-decoration {
+    position: absolute;
+    right: 10%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 125px;
+    height: 125px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(234,216,183,.4);
+    border-radius: 50%;
+    color: var(--g-gold-light);
+    font-size: 42px;
+    animation: floatDecor 5s ease-in-out infinite;
 }
 
-.promo-copy h2{
-    margin:0;
-    color:var(--card-navy);
-    font-family:"Playfair Display", serif;
-    font-size:clamp(28px,3vw,40px);
-    font-weight:800;
-    line-height:1.18;
+.hero-decoration::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid rgba(234,216,183,.25);
+    border-radius: 50%;
 }
 
-.promo-copy p{
-    margin:14px 0 18px;
-    color:var(--card-muted);
-    font-size:15px;
-    line-height:1.8;
-    max-width:650px;
+/* =========================================
+   PUBLICITÉS VIDÉO
+========================================= */
+
+.promo-showcase {
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 32px;
+    padding: 24px;
+    border: 1px solid var(--g-border);
+    border-radius: 26px;
+    background: linear-gradient(145deg, #fff, #fbf8f3);
+    box-shadow: var(--g-shadow);
 }
 
-.promo-points{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:12px;
-    margin-bottom:18px;
+.promo-showcase-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 26px;
+    align-items: stretch;
 }
 
-.promo-point{
-    display:flex;
-    align-items:flex-start;
-    gap:10px;
-    padding:13px 14px;
-    border:1px solid #e4ebf4;
-    border-radius:18px;
-    background:white;
+.promo-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 12px;
 }
 
-.promo-point i{
-    margin-top:2px;
-    color:var(--card-blue);
-    font-size:16px;
+.promo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    align-self: flex-start;
+    margin-bottom: 18px;
+    padding: 9px 14px;
+    border: 1px solid #eadcc9;
+    border-radius: 999px;
+    background: #f8f0e5;
+    color: var(--g-burgundy);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .8px;
+    text-transform: uppercase;
 }
 
-.promo-point strong{
-    display:block;
-    color:var(--card-navy);
-    font-size:13px;
-    font-weight:800;
+.promo-badge i {
+    color: var(--g-gold);
 }
 
-.promo-point span{
-    display:block;
-    margin-top:4px;
-    color:var(--card-muted);
-    font-size:12px;
-    line-height:1.5;
+.promo-copy h2 {
+    margin: 0;
+    color: var(--g-burgundy);
+    font-family: Georgia, serif;
+    font-size: clamp(27px, 3vw, 39px);
+    font-weight: 500;
+    line-height: 1.25;
 }
 
-.promo-actions{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
+.promo-copy p {
+    margin: 15px 0 20px;
+    color: var(--g-muted);
+    font-size: 14px;
+    line-height: 1.9;
 }
 
-.promo-action-main{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:9px;
-    min-height:48px;
-    padding:12px 18px;
-    border:none;
-    border-radius:14px;
-    background:linear-gradient(135deg,var(--card-navy),var(--card-blue));
-    color:white;
-    font-size:13px;
-    font-weight:800;
-    text-decoration:none;
-    cursor:pointer;
-    box-shadow:0 14px 30px rgba(8,102,217,.18);
-    transition:.25s ease;
+.promo-actions,
+.promo-share-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
-.promo-action-main:hover{
-    transform:translateY(-2px);
-    color:white;
+.promo-action-main {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 47px;
+    padding: 12px 20px;
+    border: 1px solid var(--g-burgundy);
+    border-radius: 13px;
+    background: var(--g-burgundy);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .3s ease;
 }
 
-.promo-action-light{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    min-height:48px;
-    padding:12px 16px;
-    border:1px solid #d8e4f3;
-    border-radius:14px;
-    background:white;
-    color:var(--card-navy);
-    font-size:13px;
-    font-weight:800;
-    cursor:pointer;
-    transition:.25s ease;
+.promo-action-main:hover {
+    transform: translateY(-3px);
+    background: var(--g-burgundy-light);
+    color: white;
+    box-shadow: 0 12px 25px rgba(66,20,22,.2);
 }
 
-.promo-action-light:hover{
-    border-color:#b8d2ef;
-    background:#f4f9ff;
-    color:var(--card-blue);
+.promo-share-bar {
+    margin-top: 22px;
 }
 
-.promo-media-card{
-    position:relative;
-    overflow:hidden;
-    min-height:100%;
-    border-radius:26px;
-    background:#07162f;
-    box-shadow:0 20px 50px rgba(7,22,47,0.22);
+.promo-share-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 13px;
+    border: 1px solid var(--g-border);
+    border-radius: 12px;
+    background: white;
+    color: var(--g-text);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s ease;
 }
 
-.promo-video-wrap{
-    position:relative;
-    height:100%;
-    min-height:500px;
-    background:
-        linear-gradient(180deg,#06101f,#091a33);
+.promo-share-btn:hover {
+    transform: translateY(-2px);
+    border-color: var(--g-gold);
+    background: var(--g-cream);
 }
 
-.promo-video{
-    width:100%;
-    height:100%;
-    display:block;
-    object-fit:cover;
-    background:black;
+.promo-share-btn.whatsapp i { color: #20b45b; }
+.promo-share-btn.facebook i { color: #1877f2; }
+.promo-share-btn.tiktok i { color: #111; }
+.promo-share-btn.instagram i { color: #d62976; }
+
+.promo-media-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 440px;
+    border-radius: 22px;
+    background: #260c0e;
+    box-shadow: 0 18px 45px rgba(40,12,14,.18);
 }
 
-/* BOUTON SON DE LA PUBLICITÉ */
-.promo-sound-toggle{
-    position:absolute;
-    top:72px;
-    left:18px;
-    z-index:8;
-
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-
-    min-height:42px;
-    padding:10px 14px;
-
-    border:1px solid rgba(255,255,255,.22);
-    border-radius:999px;
-
-    background:rgba(7,22,47,.78);
-    color:white;
-
-    font-size:12px;
-    font-weight:800;
-
-    cursor:pointer;
-    backdrop-filter:blur(10px);
-
-    box-shadow:0 10px 28px rgba(0,0,0,.20);
-
-    transition:
-        transform .25s ease,
-        background .25s ease,
-        border-color .25s ease;
+.promo-video-wrap {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 440px;
+    background: #260c0e;
 }
 
-.promo-sound-toggle:hover{
-    transform:translateY(-2px);
-    background:#0866d9;
-    border-color:#0866d9;
+.promo-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 440px;
+    object-fit: cover;
+    background: #260c0e;
 }
 
-.promo-sound-toggle.sound-on{
-    background:#14835f;
-    border-color:#14835f;
+.promo-video-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(0,0,0,.15),
+        transparent 35%,
+        rgba(30,8,10,.7)
+    );
 }
 
-.promo-sound-toggle i{
-    font-size:14px;
+.promo-sound-toggle {
+    position: absolute;
+    z-index: 5;
+    top: 65px;
+    left: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 999px;
+    background: rgba(45,12,14,.82);
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    transition: .25s ease;
 }
 
-.promo-video-overlay{
-    pointer-events:none;
-    position:absolute;
-    inset:0;
-    background:
-        linear-gradient(180deg,rgba(4,12,22,.15),rgba(4,12,22,.18) 42%,rgba(4,12,22,.70));
+.promo-sound-toggle:hover,
+.promo-sound-toggle.sound-on {
+    background: var(--g-gold);
+    color: #321012;
 }
 
-.promo-floating-tag{
-    position:absolute;
-    z-index:2;
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    padding:10px 14px;
-    border:1px solid rgba(255,255,255,.14);
-    border-radius:14px;
-    background:rgba(255,255,255,.10);
-    backdrop-filter:blur(10px);
-    color:white;
-    font-size:11px;
-    font-weight:800;
-    box-shadow:0 10px 25px rgba(0,0,0,.14);
+.promo-floating-tag {
+    position: absolute;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 12px;
+    background: rgba(40,10,12,.55);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    backdrop-filter: blur(10px);
 }
 
-.tag-top{
-    top:18px;
-    left:18px;
-    animation:floatTag 4s ease-in-out infinite;
+.tag-top {
+    top: 16px;
+    left: 16px;
+    animation: floatDecor 4s infinite;
 }
 
-.tag-right{
-    top:18px;
-    right:18px;
-    animation:floatTag 4.5s ease-in-out infinite;
+.tag-right {
+    top: 16px;
+    right: 16px;
+    animation: floatDecor 5s infinite;
 }
 
-.tag-bottom{
-    left:18px;
-    bottom:88px;
-    animation:floatTag 5s ease-in-out infinite;
+.promo-media-bottom {
+    position: absolute;
+    z-index: 3;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 22px;
+    color: white;
+    pointer-events: none;
 }
 
-@keyframes floatTag{
-    0%,100%{ transform:translateY(0); }
-    50%{ transform:translateY(-6px); }
+.promo-media-bottom h3 {
+    margin: 0 0 7px;
+    font-size: 20px;
+    font-weight: 800;
 }
 
-.promo-media-bottom{
-    position:absolute;
-    left:0;
-    right:0;
-    bottom:0;
-    z-index:2;
-    padding:18px;
-    color:white;
+.promo-media-bottom p {
+    margin: 0;
+    color: rgba(255,255,255,.85);
+    font-size: 13px;
+    line-height: 1.6;
 }
 
-.promo-media-bottom h3{
-    margin:0 0 6px;
-    font-size:20px;
-    font-weight:800;
-}
-
-.promo-media-bottom p{
-    margin:0;
-    color:#e5efff;
-    font-size:13px;
-    line-height:1.6;
-}
-
-.promo-share-bar{
-    display:flex;
-    flex-wrap:wrap;
-    gap:9px;
-    margin-top:16px;
-}
-
-.promo-share-btn{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    padding:10px 12px;
-    border:1px solid #dbe6f3;
-    border-radius:12px;
-    background:white;
-    color:var(--card-text);
-    font-size:12px;
-    font-weight:800;
-    cursor:pointer;
-    transition:.25s ease;
-}
-
-.promo-share-btn:hover{
-    transform:translateY(-2px);
-    background:#f5f9ff;
-}
-
-.promo-share-btn.whatsapp i{ color:#1fb35a; }
-.promo-share-btn.facebook i{ color:#1877f2; }
-.promo-share-btn.tiktok i{ color:#111111; }
-.promo-share-btn.instagram i{ color:#d62976; }
-
-/* =====================================
+/* =========================================
    TITRE COLLECTION
-===================================== */
+========================================= */
 
-.catalogue-heading{
-    display:flex;
-    align-items:flex-end;
-    justify-content:space-between;
-    gap:20px;
-    margin-bottom:20px;
+.catalogue-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 44px 0 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--g-border);
 }
 
-.catalogue-heading h2{
-    margin:0 0 4px;
-    color:var(--card-navy);
-    font-family:"Playfair Display", serif;
-    font-size:28px;
-    font-weight:800;
+.heading-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--g-gold);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
-.catalogue-heading p{
-    margin:0;
-    color:var(--card-muted);
-    font-size:14px;
+.catalogue-heading h2 {
+    margin: 0;
+    color: var(--g-burgundy);
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: 500;
 }
 
-.result-count{
-    padding:8px 13px;
-    border:1px solid var(--card-border);
-    border-radius:999px;
-    background:white;
-    color:var(--card-muted);
-    font-size:12px;
-    font-weight:700;
+.catalogue-heading p {
+    margin: 8px 0 0;
+    color: var(--g-muted);
+    font-size: 13px;
 }
 
-/* =====================================
+.result-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid #eadcc9;
+    border-radius: 999px;
+    background: #fbf6ed;
+    color: var(--g-burgundy);
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+/* =========================================
    GRILLE PRODUITS
-===================================== */
+========================================= */
 
-.product-grid{
-    display:grid;
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:22px;
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 23px;
 }
 
-/* =====================================
+/* =========================================
    CARTE PRODUIT
-===================================== */
+========================================= */
 
-.product-card{
-    position:relative;
-    min-width:0;
-    display:flex;
-    flex-direction:column;
-    overflow:hidden;
-    border:1px solid var(--card-border);
-    border-radius:22px;
-    background:white;
-    box-shadow:0 10px 30px rgba(7,22,47,0.06);
+.product-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--g-border);
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 7px 24px rgba(66,20,22,.045);
     transition:
-        transform .3s ease,
-        box-shadow .3s ease,
+        transform .4s cubic-bezier(.2,.8,.2,1),
+        box-shadow .4s ease,
         border-color .3s ease;
 }
 
-.product-card:hover{
-    transform:translateY(-7px);
-    border-color:#c8d9ef;
-    box-shadow:0 24px 55px rgba(7,22,47,0.14);
+.product-card.visible {
+    animation: fadeUp .65s ease both;
 }
 
-/* =====================================
-   MEDIA PRODUIT
-===================================== */
-
-.product-media{
-    position:relative;
-    aspect-ratio:1 / 1;
-    overflow:hidden;
-    background:linear-gradient(145deg,#f8fafc,#eef3f8);
+.product-card:hover {
+    transform: translateY(-8px);
+    border-color: #dfc9a8;
+    box-shadow: var(--g-shadow-hover);
 }
 
-.product-media-link{
-    display:block;
-    width:100%;
-    height:100%;
+.product-media {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(145deg, #faf8f5, #f0ebe5);
 }
 
-.product-slider{
-    position:relative;
-    width:100%;
-    height:100%;
+.product-media-link {
+    display: block;
+    width: 100%;
+    height: 100%;
 }
 
-.product-slide{
-    position:absolute;
-    inset:0;
-    width:100%;
-    height:100%;
-    padding:14px;
-    object-fit:contain;
-    opacity:0;
-    transform:scale(.98);
-    transition:
-        opacity .5s ease,
-        transform .7s ease;
+.product-slider {
+    position: relative;
+    width: 100%;
+    height: 100%;
 }
 
-.product-slide.active{
-    opacity:1;
-    transform:scale(1);
+.product-slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 14px;
+    object-fit: contain;
+    opacity: 0;
+    transform: scale(.96);
+    transition: opacity .55s ease, transform .7s ease;
 }
 
-.product-card:hover .product-slide.active{
-    transform:scale(1.035);
+.product-slide.active {
+    opacity: 1;
+    transform: scale(1);
 }
 
-.media-placeholder{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    width:100%;
-    height:100%;
-    color:#a7b3c3;
-    font-size:48px;
+.product-card:hover .product-slide.active {
+    transform: scale(1.07);
 }
 
-/* =====================================
-   BADGES
-===================================== */
+.media-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    color: #c7b8a5;
+    font-size: 50px;
+}
 
-.product-badges{
-    position:absolute;
-    top:13px;
-    left:13px;
-    z-index:5;
-    display:flex;
-    flex-direction:column;
-    align-items:flex-start;
-    gap:7px;
+/* =========================================
+   BADGES PRODUIT
+========================================= */
+
+.product-badges {
+    position: absolute;
+    z-index: 5;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
 }
 
 .badge-promo,
-.badge-quality{
-    padding:6px 10px;
-    border-radius:999px;
-    color:white;
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:.4px;
-    text-transform:uppercase;
-    box-shadow:0 6px 18px rgba(7,22,47,0.14);
+.badge-quality {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 10px;
+    border-radius: 7px;
+    color: white;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    box-shadow: 0 5px 15px rgba(0,0,0,.1);
 }
 
-.badge-promo{
-    background:linear-gradient(135deg,#ef4444,#be123c);
+.badge-promo {
+    background: linear-gradient(135deg, #bc3544, #85212e);
 }
 
-.badge-quality{
-    background:var(--card-navy);
+.badge-quality {
+    background: var(--g-burgundy);
 }
 
-/* =====================================
+/* =========================================
    FAVORIS
-===================================== */
+========================================= */
 
-.favorite-button{
-    position:absolute;
-    top:13px;
-    right:13px;
-    z-index:6;
-    min-width:42px;
-    height:42px;
-    padding:0 11px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:5px;
-    border:1px solid rgba(229,234,241,0.90);
-    border-radius:13px;
-    background:rgba(255,255,255,0.94);
-    color:#e23c52;
-    text-decoration:none;
-    font-size:13px;
-    font-weight:800;
-    box-shadow:0 8px 22px rgba(7,22,47,0.10);
-    backdrop-filter:blur(8px);
-    transition:all .25s ease;
+.favorite-button {
+    position: absolute;
+    z-index: 6;
+    top: 12px;
+    right: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 40px;
+    height: 40px;
+    padding: 0 10px;
+    border: 1px solid rgba(255,255,255,.8);
+    border-radius: 12px;
+    background: rgba(255,255,255,.94);
+    color: var(--g-wine);
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 5px 16px rgba(0,0,0,.08);
+    transition: .3s ease;
 }
 
-.favorite-button:hover{
-    border-color:#e23c52;
-    background:#e23c52;
-    color:white;
-    transform:scale(1.06);
+.favorite-button:hover {
+    transform: scale(1.08);
+    background: var(--g-burgundy);
+    color: white;
+    border-color: var(--g-burgundy);
 }
 
-/* =====================================
+/* =========================================
    CONTENU PRODUIT
-===================================== */
+========================================= */
 
-.product-content{
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    padding:18px;
+.product-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 17px;
 }
 
-.product-kicker{
-    display:flex;
-    align-items:center;
-    gap:6px;
-    margin-bottom:8px;
-    color:var(--card-green);
-    font-size:10px;
-    font-weight:800;
-    letter-spacing:.7px;
-    text-transform:uppercase;
+.product-kicker {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 9px;
+    color: var(--g-green);
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .7px;
+    text-transform: uppercase;
 }
 
-.product-name{
-    min-height:47px;
-    margin:0;
-    color:var(--card-navy);
-    font-size:16px;
-    font-weight:800;
-    line-height:1.42;
-    display:-webkit-box;
-    -webkit-line-clamp:2;
-    -webkit-box-orient:vertical;
-    overflow:hidden;
+.product-kicker i {
+    font-size: 12px;
 }
 
-.product-name a{
-    color:inherit;
-    text-decoration:none;
+.product-name {
+    min-height: 45px;
+    margin: 0;
+    color: var(--g-burgundy);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
-.product-name a:hover{
-    color:var(--card-blue);
+.product-name a {
+    color: inherit;
+    text-decoration: none;
+    transition: color .2s ease;
 }
 
-.product-description{
-    min-height:42px;
-    margin:9px 0 12px;
-    color:var(--card-muted);
-    font-size:12px;
-    line-height:1.55;
-    display:-webkit-box;
-    -webkit-line-clamp:2;
-    -webkit-box-orient:vertical;
-    overflow:hidden;
+.product-name a:hover {
+    color: var(--g-wine);
 }
 
-/* =====================================
+.product-description {
+    min-height: 39px;
+    margin: 8px 0 12px;
+    color: var(--g-muted);
+    font-size: 11px;
+    line-height: 1.65;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* =========================================
    PRIX
-===================================== */
+========================================= */
 
-.price-row{
-    display:flex;
-    align-items:center;
-    flex-wrap:wrap;
-    gap:8px;
-    margin-bottom:12px;
+.price-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
 }
 
-.price-current{
-    color:var(--card-navy);
-    font-size:20px;
-    font-weight:900;
+.price-current {
+    color: var(--g-burgundy);
+    font-size: 21px;
+    font-weight: 900;
+    letter-spacing: -.4px;
 }
 
-.price-current.promo{
-    color:var(--card-red);
+.price-current.promo {
+    color: var(--g-red);
 }
 
-.price-old{
-    color:#9aa5b5;
-    font-size:13px;
-    text-decoration:line-through;
+.price-old {
+    color: #a9a19a;
+    font-size: 12px;
+    text-decoration: line-through;
 }
 
-/* =====================================
+/* =========================================
    STOCK
-===================================== */
+========================================= */
 
-.stock-status{
-    display:flex;
-    align-items:center;
-    gap:7px;
-    margin-bottom:14px;
-    color:var(--card-green);
-    font-size:11px;
-    font-weight:700;
+.stock-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    color: var(--g-green);
+    font-size: 11px;
+    font-weight: 800;
 }
 
-.stock-status::before{
-    content:"";
-    width:7px;
-    height:7px;
-    border-radius:50%;
-    background:currentColor;
-    box-shadow:0 0 0 4px rgba(20,131,95,0.10);
+.stock-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pulseDot 2s infinite;
 }
 
-.stock-status.out{
-    color:var(--card-red);
+.stock-status.out {
+    color: var(--g-red);
 }
 
-/* =====================================
-   ACTIONS
-===================================== */
-
-.product-actions{
-    display:grid;
-    grid-template-columns:1fr 46px;
-    gap:9px;
-    margin-top:auto;
+.stock-status.out::before {
+    animation: none;
 }
 
-.cart-button{
-    min-height:46px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    padding:10px 13px;
-    border:none;
-    border-radius:13px;
-    background:var(--card-navy);
-    color:white;
-    font-size:12px;
-    font-weight:800;
-    text-align:center;
-    text-decoration:none;
-    cursor:pointer;
-    transition:all .25s ease;
+/* =========================================
+   BOUTONS ACTIONS
+========================================= */
+
+.product-actions {
+    display: grid;
+    grid-template-columns: 1fr 43px;
+    gap: 8px;
+    margin-top: auto;
 }
 
-.cart-button:hover{
-    background:var(--card-blue);
-    color:white;
-    transform:translateY(-2px);
+.cart-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 9px 10px;
+    border: 1px solid var(--g-burgundy);
+    border-radius: 11px;
+    background: var(--g-burgundy);
+    color: white;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .3s ease;
 }
 
-/* =====================================
-   PARTAGE
-===================================== */
-
-.share-toggle{
-    width:46px;
-    height:46px;
-    border:1px solid #cbd9ec;
-    border-radius:13px;
-    background:var(--card-light);
-    color:var(--card-blue);
-    transition:all .25s ease;
+.cart-button:hover {
+    transform: translateY(-2px);
+    background: var(--g-wine);
+    border-color: var(--g-wine);
+    color: white;
+    box-shadow: 0 8px 20px rgba(66,20,22,.15);
 }
 
-.share-toggle:hover{
-    background:var(--card-blue);
-    color:white;
+/* =========================================
+   PARTAGE PRODUIT
+========================================= */
+
+.share-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 43px;
+    height: 44px;
+    border: 1px solid #e5d8c7;
+    border-radius: 11px;
+    background: #faf5ec;
+    color: var(--g-burgundy);
+    cursor: pointer;
+    transition: .3s ease;
 }
 
-.share-menu{
-    min-width:205px;
-    padding:9px;
-    border:1px solid var(--card-border);
-    border-radius:15px;
-    box-shadow:0 18px 45px rgba(7,22,47,0.16);
+.share-toggle:hover {
+    background: var(--g-gold);
+    color: white;
+    border-color: var(--g-gold);
+    transform: translateY(-2px);
 }
 
-.share-option{
-    width:100%;
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:9px 10px;
-    border:none;
-    border-radius:9px;
-    background:transparent;
-    color:var(--card-text);
-    font-size:13px;
-    text-align:left;
+.share-menu {
+    min-width: 205px;
+    padding: 8px;
+    border: 1px solid var(--g-border);
+    border-radius: 13px;
+    box-shadow: 0 15px 40px rgba(66,20,22,.15);
 }
 
-.share-option:hover{
-    background:#f2f6fb;
+.share-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: var(--g-text);
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
 }
 
-.share-option i{
-    width:20px;
-    font-size:17px;
-    text-align:center;
+.share-option:hover {
+    background: var(--g-cream);
 }
 
-.share-option.whatsapp i{ color:#20b45b; }
-.share-option.facebook i{ color:#1877f2; }
-.share-option.tiktok i{ color:#111111; }
-.share-option.instagram i{ color:#d62976; }
-
-/* =====================================
-   VIDE
-===================================== */
-
-.empty-catalogue{
-    grid-column:1 / -1;
-    padding:65px 20px;
-    border:1px dashed #cbd5e1;
-    border-radius:24px;
-    background:white;
-    color:var(--card-muted);
-    text-align:center;
+.share-option i {
+    width: 20px;
+    font-size: 16px;
+    text-align: center;
 }
 
-.empty-catalogue i{
-    display:block;
-    margin-bottom:15px;
-    color:#aab7c7;
-    font-size:52px;
+.share-option.whatsapp i { color: #20b45b; }
+.share-option.facebook i { color: #1877f2; }
+.share-option.tiktok i { color: #111; }
+.share-option.instagram i { color: #d62976; }
+
+/* =========================================
+   CATALOGUE VIDE
+========================================= */
+
+.empty-catalogue {
+    grid-column: 1 / -1;
+    padding: 75px 20px;
+    border: 1px dashed #d9caba;
+    border-radius: 22px;
+    background: var(--g-cream);
+    color: var(--g-muted);
+    text-align: center;
 }
 
-/* =====================================
+.empty-catalogue i {
+    display: block;
+    margin-bottom: 18px;
+    color: var(--g-gold);
+    font-size: 50px;
+}
+
+.empty-catalogue h3 {
+    color: var(--g-burgundy);
+    font-family: Georgia, serif;
+}
+
+/* =========================================
    POPUP CONNEXION
-===================================== */
+========================================= */
 
-.popup-overlay{
-    position:fixed;
-    inset:0;
-    z-index:9999;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-    background:rgba(7,22,47,0.72);
-    opacity:0;
-    visibility:hidden;
-    backdrop-filter:blur(5px);
-    transition:all .25s ease;
+.popup-overlay {
+    position: fixed;
+    z-index: 99999;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(35,10,12,.76);
+    opacity: 0;
+    visibility: hidden;
+    backdrop-filter: blur(7px);
+    transition: .3s ease;
 }
 
-.popup-overlay.active{
-    opacity:1;
-    visibility:visible;
+.popup-overlay.active {
+    opacity: 1;
+    visibility: visible;
 }
 
-.popup-box{
-    position:relative;
-    width:100%;
-    max-width:420px;
-    padding:32px;
-    border:1px solid rgba(255,255,255,0.60);
-    border-radius:24px;
-    background:white;
-    text-align:center;
-    box-shadow:0 30px 90px rgba(0,0,0,0.28);
+.popup-box {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px 30px;
+    border: 1px solid rgba(234,216,183,.6);
+    border-radius: 23px;
+    background: #fffdfa;
+    text-align: center;
+    box-shadow: 0 30px 90px rgba(0,0,0,.3);
+    transform: translateY(20px) scale(.97);
+    transition: .3s ease;
 }
 
-.popup-icon{
-    width:65px;
-    height:65px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    margin:0 auto 17px;
-    border-radius:19px;
-    background:var(--card-light);
-    color:var(--card-blue);
-    font-size:26px;
+.popup-overlay.active .popup-box {
+    transform: translateY(0) scale(1);
 }
 
-.popup-box h3{
-    color:var(--card-navy);
-    font-size:22px;
-    font-weight:800;
+.popup-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    border-radius: 19px;
+    background: #f5ead9;
+    color: var(--g-burgundy);
+    font-size: 25px;
 }
 
-.popup-box p{
-    color:var(--card-muted);
-    font-size:14px;
+.popup-box h3 {
+    color: var(--g-burgundy);
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 600;
 }
 
-.popup-login{
-    display:block;
-    padding:12px;
-    border-radius:12px;
-    background:var(--card-blue);
-    color:white;
-    font-weight:800;
-    text-decoration:none;
+.popup-box p {
+    margin: 12px 0 22px;
+    color: var(--g-muted);
+    font-size: 13px;
+    line-height: 1.8;
 }
 
-.popup-login:hover{
-    background:var(--card-navy);
-    color:white;
+.popup-login {
+    display: block;
+    padding: 13px;
+    border-radius: 11px;
+    background: var(--g-burgundy);
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .25s ease;
 }
 
-.popup-cancel{
-    width:100%;
-    margin-top:9px;
-    padding:10px;
-    border:none;
-    border-radius:12px;
-    background:#f1f4f8;
-    color:var(--card-muted);
-    font-weight:700;
+.popup-login:hover {
+    background: var(--g-wine);
+    color: white;
 }
 
-/* =====================================
-   RESPONSIVE
-===================================== */
-
-@media(max-width:1199px){
-    .promo-showcase-grid{
-        grid-template-columns:1fr;
-    }
-
-    .promo-video-wrap{
-        min-height:460px;
-    }
-
-    .product-grid{
-        grid-template-columns:repeat(3,minmax(0,1fr));
-    }
+.popup-cancel {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    border: 1px solid var(--g-border);
+    border-radius: 11px;
+    background: #f7f3ee;
+    color: var(--g-muted);
+    font-size: 12px;
+    font-weight: 800;
 }
 
-@media(max-width:767px){
-    .catalogue-hero{
-        padding:30px 24px;
-        border-radius:22px;
+/* =========================================
+   RESPONSIVE TABLETTE
+========================================= */
+
+@media (max-width: 1199px) {
+    .product-grid {
+        grid-template-columns: repeat(3, minmax(0,1fr));
     }
 
-    .promo-showcase{
-        padding:14px;
-        border-radius:22px;
+    .promo-showcase-grid {
+        grid-template-columns: 1fr;
     }
 
-    .promo-copy h2{
-        font-size:28px;
-    }
-
-    .promo-copy p{
-        font-size:14px;
-    }
-
-    .promo-points{
-        grid-template-columns:1fr;
-    }
-
-    .promo-video-wrap{
-        min-height:390px;
-    }
-
-    .promo-media-bottom h3{
-        font-size:17px;
-    }
-
-    .promo-sound-toggle{
-        top:66px;
-        left:12px;
-        min-height:38px;
-        padding:9px 12px;
-        font-size:11px;
-    }
-
-    .catalogue-heading{
-        align-items:flex-start;
-        flex-direction:column;
-        gap:10px;
-    }
-
-    .product-grid{
-        grid-template-columns:repeat(2,minmax(0,1fr));
-        gap:12px;
-    }
-
-    .product-card{
-        border-radius:17px;
-    }
-
-    .product-content{
-        padding:13px;
-    }
-
-    .product-name{
-        min-height:40px;
-        font-size:13px;
-    }
-
-    .product-description{
-        display:none;
-    }
-
-    .price-current{
-        font-size:16px;
-    }
-
-    .favorite-button{
-        top:9px;
-        right:9px;
-        min-width:38px;
-        height:38px;
-    }
-
-    .product-badges{
-        top:9px;
-        left:9px;
-    }
-
-    .badge-quality{
-        display:none;
-    }
-
-    .product-actions{
-        grid-template-columns:1fr 42px;
-    }
-
-    .cart-button{
-        min-height:42px;
-        padding:8px;
-        font-size:10px;
-    }
-
-    .share-toggle{
-        width:42px;
-        height:42px;
+    .promo-media-card,
+    .promo-video-wrap,
+    .promo-video {
+        min-height: 430px;
     }
 }
 
-@media(max-width:390px){
-    .product-grid{
-        grid-template-columns:1fr;
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+
+    .catalogue-hero {
+        min-height: 260px;
+        padding: 35px 24px;
+        border-radius: 22px;
     }
 
-    .promo-actions,
-    .promo-share-bar{
-        flex-direction:column;
+    .catalogue-hero h1 {
+        font-size: 34px;
+    }
+
+    .catalogue-hero p {
+        font-size: 13px;
+        line-height: 1.8;
+    }
+
+    .hero-decoration {
+        right: -30px;
+        top: auto;
+        bottom: 10px;
+        width: 90px;
+        height: 90px;
+        font-size: 30px;
+        opacity: .5;
+    }
+
+    .catalogue-hero::after {
+        right: -15px;
+        font-size: 220px;
+    }
+
+    .promo-showcase {
+        padding: 12px;
+        border-radius: 19px;
+    }
+
+    .promo-copy {
+        padding: 10px 5px;
+    }
+
+    .promo-copy h2 {
+        font-size: 29px;
+    }
+
+    .promo-copy p {
+        font-size: 13px;
+    }
+
+    .promo-media-card,
+    .promo-video-wrap,
+    .promo-video {
+        min-height: 350px;
+    }
+
+    .promo-floating-tag {
+        padding: 8px 10px;
+        font-size: 9px;
+    }
+
+    .promo-sound-toggle {
+        top: 58px;
+        left: 12px;
+        min-height: 36px;
+        padding: 8px 11px;
+        font-size: 10px;
+    }
+
+    .promo-media-bottom {
+        padding: 15px;
+    }
+
+    .promo-media-bottom h3 {
+        font-size: 17px;
+    }
+
+    .promo-share-btn {
+        padding: 9px 10px;
+        font-size: 10px;
+    }
+
+    .catalogue-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        margin-top: 30px;
+        gap: 12px;
+    }
+
+    .catalogue-heading h2 {
+        font-size: 27px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 12px;
+    }
+
+    .product-card {
+        border-radius: 15px;
+    }
+
+    .product-content {
+        padding: 11px;
+    }
+
+    .product-kicker {
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+
+    .product-name {
+        min-height: 39px;
+        font-size: 12px;
+    }
+
+    .product-description {
+        display: none;
+    }
+
+    .price-current {
+        font-size: 16px;
+    }
+
+    .price-old {
+        font-size: 10px;
+    }
+
+    .price-row {
+        gap: 5px;
+    }
+
+    .stock-status {
+        font-size: 9px;
+        margin-bottom: 10px;
+    }
+
+    .product-actions {
+        grid-template-columns: minmax(0,1fr) 36px;
+        gap: 6px;
+    }
+
+    .cart-button {
+        min-height: 39px;
+        padding: 7px 5px;
+        gap: 5px;
+        font-size: 9px;
+    }
+
+    .share-toggle {
+        width: 36px;
+        height: 39px;
+    }
+
+    .favorite-button {
+        top: 8px;
+        right: 8px;
+        min-width: 34px;
+        height: 34px;
+        padding: 0 7px;
+        font-size: 10px;
+    }
+
+    .product-badges {
+        top: 8px;
+        left: 8px;
+    }
+
+    .badge-promo,
+    .badge-quality {
+        padding: 5px 7px;
+        font-size: 8px;
+    }
+
+    .badge-quality {
+        display: none;
+    }
+
+    .popup-box {
+        padding: 28px 22px;
+    }
+}
+
+@media (max-width: 380px) {
+    .product-grid {
+        grid-template-columns: repeat(2, minmax(0,1fr));
+        gap: 9px;
+    }
+
+    .product-content {
+        padding: 9px;
+    }
+
+    .product-kicker {
+        font-size: 7px;
+    }
+
+    .product-name {
+        font-size: 11px;
+    }
+
+    .cart-button {
+        font-size: 8px;
+    }
+}
+
+/* Accessibilité : réduction des animations */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .gafou-reveal {
+        opacity: 1;
+        transform: none;
     }
 }
 </style>
 
-<!-- PRÉSENTATION -->
+
+<!-- =====================================
+     PRÉSENTATION PRINCIPALE
+===================================== -->
 
 <section class="catalogue-hero">
-    <div class="hero-eyebrow">
-        <i class="fa-solid fa-gem"></i>
-        Sélection GafouShop
+
+    <div class="hero-content">
+
+        <div class="hero-eyebrow">
+            <i class="fa-solid fa-gem"></i>
+            Sélection GafouShop
+        </div>
+
+        <h1>
+            L'élégance du choix,
+            la qualité au quotidien.
+        </h1>
+
+        <p>
+            Découvrez notre sélection de produits de mode,
+            beauté et bien-être. Une expérience shopping
+            élégante, simple et pensée pour votre satisfaction.
+        </p>
+
     </div>
 
-    <h1>
-        Des produits choisis pour leur qualité
-    </h1>
+    <div class="hero-decoration">
+        <i class="fa-solid fa-crown"></i>
+    </div>
 
-    <p>
-        Mode, beauté et bien-être : découvrez une sélection
-        sérieuse, élégante et pensée pour votre satisfaction.
-    </p>
 </section>
 
-<!-- VIDÉOS PUBLICITAIRES AJOUTÉES PAR L’ADMIN -->
+
+<!-- =====================================
+     PUBLICITÉS VIDÉO ADMIN
+===================================== -->
 
 {% if publicites %}
 
     {% for publicite in publicites %}
 
-    <section class="promo-showcase">
+    <section class="promo-showcase gafou-reveal">
 
         <div class="promo-showcase-grid">
 
@@ -1112,15 +1309,15 @@ Nos produits | GafouShop
                 <div class="promo-actions">
 
                     {% if publicite.lien %}
-                        <a
-                            href="{{ publicite.lien }}"
-                            class="promo-action-main"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                        >
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                            Découvrir
-                        </a>
+                    <a
+                        href="{{ publicite.lien }}"
+                        class="promo-action-main"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        Découvrir
+                    </a>
                     {% endif %}
 
                 </div>
@@ -1220,15 +1417,15 @@ Nos produits | GafouShop
                     </div>
 
                     <div class="promo-media-bottom">
-                        <h3>
-                            {{ publicite.titre }}
-                        </h3>
+
+                        <h3>{{ publicite.titre }}</h3>
 
                         {% if publicite.description %}
                             <p>
                                 {{ publicite.description|truncatechars:110 }}
                             </p>
                         {% endif %}
+
                     </div>
 
                 </div>
@@ -1243,34 +1440,45 @@ Nos produits | GafouShop
 
 {% endif %}
 
-<!-- TITRE -->
+
+<!-- =====================================
+     TITRE COLLECTION
+===================================== -->
 
 <div class="catalogue-heading" id="collection-produits">
 
     <div>
-        <h2>
-            Notre collection
-        </h2>
+
+        <span class="heading-eyebrow">
+            L'univers GafouShop
+        </span>
+
+        <h2>Notre collection</h2>
 
         <p>
             Découvrez les produits disponibles dans notre boutique.
         </p>
+
     </div>
 
     <span class="result-count">
+        <i class="fa-solid fa-bag-shopping"></i>
         {{ products|length }}
         produit{{ products|length|pluralize }}
     </span>
 
 </div>
 
-<!-- GRILLE PRODUITS -->
+
+<!-- =====================================
+     GRILLE DES PRODUITS
+===================================== -->
 
 <div class="product-grid">
 
     {% for p in products %}
 
-    <article class="product-card">
+    <article class="product-card gafou-reveal">
 
         <div class="product-media">
 
@@ -1278,18 +1486,20 @@ Nos produits | GafouShop
 
                 {% if p.prix_promo and p.prix_promo < p.prix %}
                     <span class="badge-promo">
-                        <i class="fa-solid fa-bolt me-1"></i>
+                        <i class="fa-solid fa-bolt"></i>
                         Promotion
                     </span>
                 {% endif %}
 
                 <span class="badge-quality">
+                    <i class="fa-solid fa-award"></i>
                     Qualité sélectionnée
                 </span>
 
             </div>
 
             {% if user.is_authenticated %}
+
                 <a
                     href="{% url 'add_favori' p.id %}"
                     class="favorite-button"
@@ -1298,7 +1508,9 @@ Nos produits | GafouShop
                     <i class="fa-solid fa-heart"></i>
                     <span>{{ p.favoris.count }}</span>
                 </a>
+
             {% else %}
+
                 <button
                     type="button"
                     class="favorite-button login-required"
@@ -1309,6 +1521,7 @@ Nos produits | GafouShop
                     <i class="fa-solid fa-heart"></i>
                     <span>{{ p.favoris.count }}</span>
                 </button>
+
             {% endif %}
 
             <a
@@ -1372,6 +1585,9 @@ Nos produits | GafouShop
 
         </div>
 
+
+        <!-- CONTENU PRODUIT -->
+
         <div class="product-content">
 
             <div class="product-kicker">
@@ -1380,18 +1596,24 @@ Nos produits | GafouShop
             </div>
 
             <h3 class="product-name">
+
                 <a href="{% url 'product_detail' p.id %}">
                     {{ p.nom }}
                 </a>
+
             </h3>
 
             <div class="product-description">
                 {{ p.description|truncatechars:95 }}
             </div>
 
+
+            <!-- PRIX -->
+
             <div class="price-row">
 
                 {% if p.prix_promo and p.prix_promo < p.prix %}
+
                     <span class="price-current promo">
                         {{ p.prix_promo|floatformat:2 }} €
                     </span>
@@ -1399,32 +1621,49 @@ Nos produits | GafouShop
                     <span class="price-old">
                         {{ p.prix|floatformat:2 }} €
                     </span>
+
                 {% else %}
+
                     <span class="price-current">
                         {{ p.prix|floatformat:2 }} €
                     </span>
+
                 {% endif %}
 
             </div>
 
+
+            <!-- STOCK -->
+
             {% if p.stock > 0 %}
+
                 <div class="stock-status">
+
                     En stock
+
                     {% if p.stock <= 5 %}
                         — plus que {{ p.stock }}
                     {% endif %}
+
                 </div>
+
             {% else %}
+
                 <div class="stock-status out">
                     Rupture de stock
                 </div>
+
             {% endif %}
+
+
+            <!-- ACTIONS -->
 
             <div class="product-actions">
 
                 {% if p.stock > 0 %}
 
                     {% if user.is_authenticated %}
+
                         <a
                             href="{% url 'add_to_cart' p.id %}"
                             class="cart-button"
@@ -1432,7 +1671,9 @@ Nos produits | GafouShop
                             <i class="fa-solid fa-bag-shopping"></i>
                             Ajouter au panier
                         </a>
+
                     {% else %}
+
                         <button
                             type="button"
                             class="cart-button login-required"
@@ -1442,6 +1683,7 @@ Nos produits | GafouShop
                             <i class="fa-solid fa-lock"></i>
                             Se connecter pour acheter
                         </button>
+
                     {% endif %}
 
                 {% else %}
@@ -1455,6 +1697,9 @@ Nos produits | GafouShop
                     </a>
 
                 {% endif %}
+
+
+                <!-- PARTAGE -->
 
                 <div class="dropdown">
 
@@ -1527,19 +1772,26 @@ Nos produits | GafouShop
     {% empty %}
 
     <div class="empty-catalogue">
+
         <i class="fa-solid fa-box-open"></i>
+
         <h3>Aucun produit disponible</h3>
+
         <p>
             De nouveaux produits seront bientôt ajoutés
             à la boutique.
         </p>
+
     </div>
 
     {% endfor %}
 
 </div>
 
-<!-- POPUP CONNEXION -->
+
+<!-- =====================================
+     POPUP CONNEXION
+===================================== -->
 
 <div
     id="loginPopup"
@@ -1548,6 +1800,7 @@ Nos produits | GafouShop
     aria-modal="true"
     aria-labelledby="loginTitle"
 >
+
     <div class="popup-box">
 
         <div class="popup-icon">
@@ -1568,7 +1821,7 @@ Nos produits | GafouShop
             href="{% url 'login' %}"
             class="popup-login"
         >
-            <i class="fa-solid fa-arrow-right-to-bracket me-2"></i>
+            <i class="fa-solid fa-arrow-right-to-bracket"></i>
             Se connecter
         </a>
 
@@ -1581,19 +1834,67 @@ Nos produits | GafouShop
         </button>
 
     </div>
+
 </div>
 
+
 <script>
-/* =====================================
-   CARROUSEL DES MÉDIAS
-===================================== */
+/* =========================================
+   ANIMATIONS AU DÉFILEMENT
+========================================= */
+
+(function(){
+
+    const elements = document.querySelectorAll(".gafou-reveal");
+
+    if ("IntersectionObserver" in window) {
+
+        const observer = new IntersectionObserver(
+            function(entries){
+
+                entries.forEach(function(entry){
+
+                    if(entry.isIntersecting){
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.08,
+                rootMargin: "0px 0px 35px 0px"
+            }
+        );
+
+        elements.forEach(function(element){
+            observer.observe(element);
+        });
+
+    } else {
+
+        elements.forEach(function(element){
+            element.classList.add("visible");
+        });
+
+    }
+
+})();
+
+
+/* =========================================
+   CARROUSEL DES MÉDIAS PRODUITS
+========================================= */
 
 document
     .querySelectorAll(".product-slider")
     .forEach(function(slider){
 
-        const slides =
-            slider.querySelectorAll(".product-slide");
+        const slides = slider.querySelectorAll(".product-slide");
 
         if(slides.length <= 1){
             return;
@@ -1607,6 +1908,7 @@ document
 
             if(slides[index].tagName === "VIDEO"){
                 slides[index].pause();
+                slides[index].currentTime = 0;
             }
 
             index = (index + 1) % slides.length;
@@ -1614,125 +1916,143 @@ document
             slides[index].classList.add("active");
 
             if(slides[index].tagName === "VIDEO"){
+
                 slides[index].play().catch(function(){});
+
             }
 
-        },3000);
+        }, 3500);
 
     });
 
-/* =====================================
+
+/* =========================================
    POPUP CONNEXION
-===================================== */
+========================================= */
 
-const loginPopup =
-    document.getElementById("loginPopup");
+const loginPopup = document.getElementById("loginPopup");
 
-const loginLink =
-    document.getElementById("loginLink");
+const loginLink = document.getElementById("loginLink");
 
-const loginText =
-    document.getElementById("loginText");
+const loginText = document.getElementById("loginText");
+
 
 document
     .querySelectorAll(".login-required")
     .forEach(function(button){
 
-        button.addEventListener(
-            "click",
-            function(){
+        button.addEventListener("click", function(){
 
-                const productId =
-                    this.dataset.id;
+            const productId = this.dataset.id;
 
-                const action =
-                    this.dataset.action;
+            const action = this.dataset.action;
 
-                if(action === "favori"){
-                    loginText.textContent =
-                        "Connectez-vous pour enregistrer ce produit dans vos favoris.";
-                }else{
-                    loginText.textContent =
-                        "Connectez-vous pour ajouter ce produit à votre panier.";
-                }
+            if(action === "favori"){
 
-                if(action === "panier"){
-                    loginLink.href =
-                        "/login/?next=/add-to-cart/" +
-                        productId +
-                        "/";
-                }else{
-                    loginLink.href =
-                        "/login/?next=/";
-                }
+                loginText.textContent =
+                    "Connectez-vous pour enregistrer ce produit dans vos favoris.";
 
-                loginPopup.classList.add("active");
+            } else {
+
+                loginText.textContent =
+                    "Connectez-vous pour ajouter ce produit à votre panier.";
+
             }
-        );
+
+            if(action === "panier"){
+
+                loginLink.href =
+                    "/login/?next=/add-to-cart/" +
+                    productId +
+                    "/";
+
+            } else {
+
+                loginLink.href = "/login/?next=/";
+
+            }
+
+            loginPopup.classList.add("active");
+
+        });
 
     });
 
+
 function closeLoginPopup(){
+
     loginPopup.classList.remove("active");
+
 }
+
 
 document
     .getElementById("closeLoginPopup")
     .addEventListener("click", closeLoginPopup);
 
-loginPopup.addEventListener(
-    "click",
-    function(event){
-        if(event.target === loginPopup){
-            closeLoginPopup();
-        }
-    }
-);
 
-document.addEventListener(
-    "keydown",
-    function(event){
-        if(event.key === "Escape"){
-            closeLoginPopup();
-        }
-    }
-);
+loginPopup.addEventListener("click", function(event){
 
-/* =====================================
-   COPIER TEXTE
-===================================== */
+    if(event.target === loginPopup){
+        closeLoginPopup();
+    }
+
+});
+
+
+document.addEventListener("keydown", function(event){
+
+    if(event.key === "Escape"){
+        closeLoginPopup();
+    }
+
+});
+
+
+/* =========================================
+   COPIER UN TEXTE
+========================================= */
 
 async function copyShareText(text){
 
     if(navigator.clipboard && window.isSecureContext){
+
         await navigator.clipboard.writeText(text);
+
         return;
+
     }
 
-    const textArea =
-        document.createElement("textarea");
+    const textArea = document.createElement("textarea");
 
     textArea.value = text;
+
     textArea.style.position = "fixed";
     textArea.style.opacity = "0";
 
     document.body.appendChild(textArea);
+
     textArea.select();
+
     document.execCommand("copy");
+
     textArea.remove();
+
 }
 
-/* =====================================
+
+/* =========================================
    PARTAGE GÉNÉRAL
-===================================== */
+========================================= */
 
 async function shareContent(platform, title, url, textPrefix){
 
-    const cleanTitle =
-        title || "GafouShop";
+    const cleanTitle = title || "GafouShop";
 
-    const finalUrl =
-        new URL(url, window.location.origin).href;
+    const finalUrl = new URL(
+        url,
+        window.location.origin
+    ).href;
 
     const message =
         (textPrefix || "Découvrez ") +
@@ -1740,7 +2060,9 @@ async function shareContent(platform, title, url, textPrefix){
         " sur GafouShop : " +
         finalUrl;
 
+
     if(platform === "whatsapp"){
+
         const whatsappUrl =
             "https://wa.me/?text=" +
             encodeURIComponent(message);
@@ -1750,10 +2072,14 @@ async function shareContent(platform, title, url, textPrefix){
             "_blank",
             "noopener,noreferrer"
         );
+
         return;
+
     }
 
+
     if(platform === "facebook"){
+
         const facebookUrl =
             "https://www.facebook.com/sharer/sharer.php?u=" +
             encodeURIComponent(finalUrl);
@@ -1763,18 +2089,28 @@ async function shareContent(platform, title, url, textPrefix){
             "_blank",
             "noopener,noreferrer"
         );
+
         return;
+
     }
+
 
     try{
 
         if(navigator.share){
+
             await navigator.share({
-                title:cleanTitle,
-                text:message,
-                url:finalUrl
+
+                title: cleanTitle,
+
+                text: message,
+
+                url: finalUrl
+
             });
-        }else{
+
+        } else {
+
             await copyShareText(message);
 
             const socialName =
@@ -1787,91 +2123,89 @@ async function shareContent(platform, title, url, textPrefix){
                 socialName +
                 " et collez-le dans votre publication."
             );
+
         }
 
-    }catch(error){
+    } catch(error){
 
         if(error.name !== "AbortError"){
+
             await copyShareText(message);
+
             alert("Le lien a été copié.");
+
         }
 
     }
+
 }
 
-/* =====================================
+
+/* =========================================
    PARTAGER UN PRODUIT
-===================================== */
+========================================= */
 
 document
     .querySelectorAll(".share-product")
     .forEach(function(button){
 
-        button.addEventListener(
-            "click",
-            async function(){
+        button.addEventListener("click", async function(){
 
-                const platform =
-                    this.dataset.platform;
+            const platform = this.dataset.platform;
 
-                const title =
-                    this.dataset.title;
+            const title = this.dataset.title;
 
-                const productUrl =
-                    this.dataset.url;
+            const productUrl = this.dataset.url;
 
-                await shareContent(
-                    platform,
-                    title,
-                    productUrl,
-                    "Découvrez "
-                );
+            await shareContent(
+                platform,
+                title,
+                productUrl,
+                "Découvrez "
+            );
 
-            }
-        );
+        });
 
     });
 
-/* =====================================
-   PARTAGER LES PUBLICITÉS VIDÉO
-===================================== */
+
+/* =========================================
+   PARTAGER LES PUBLICITÉS
+========================================= */
 
 document
     .querySelectorAll(".share-promo")
     .forEach(function(button){
 
-        button.addEventListener(
-            "click",
-            async function(){
+        button.addEventListener("click", async function(){
 
-                const platform =
-                    this.dataset.platform;
+            const platform = this.dataset.platform;
 
-                const title =
-                    this.dataset.title || "GafouShop";
+            const title = this.dataset.title || "GafouShop";
 
-                const url =
-                    this.dataset.url || window.location.href;
+            const url = this.dataset.url || window.location.href;
 
-                await shareContent(
-                    platform,
-                    title,
-                    url,
-                    "Découvrez "
-                );
+            await shareContent(
+                platform,
+                title,
+                url,
+                "Découvrez "
+            );
 
-            }
-        );
+        });
 
     });
 
-/* =====================================
-   LECTURE AUTOMATIQUE + SON DES VIDÉOS ADMIN
-===================================== */
+
+/* =========================================
+   VIDÉOS PUBLICITAIRES ADMIN
+========================================= */
 
 const adminPromoVideos =
     document.querySelectorAll(".admin-promo-video");
 
+
+/* ÉTAT DU BOUTON SON */
 
 function setSoundButtonState(button, soundEnabled){
 
@@ -1879,48 +2213,47 @@ function setSoundButtonState(button, soundEnabled){
         return;
     }
 
-    const icon =
-        button.querySelector("i");
+    const icon = button.querySelector("i");
 
-    const label =
-        button.querySelector("span");
+    const label = button.querySelector("span");
+
 
     if(soundEnabled){
 
         button.classList.add("sound-on");
+
         button.setAttribute("aria-pressed", "true");
+
         button.setAttribute(
             "aria-label",
             "Couper le son de la vidéo"
         );
 
         if(icon){
-            icon.className =
-                "fa-solid fa-volume-xmark";
+            icon.className = "fa-solid fa-volume-xmark";
         }
 
         if(label){
-            label.textContent =
-                "Couper le son";
+            label.textContent = "Couper le son";
         }
 
-    }else{
+    } else {
 
         button.classList.remove("sound-on");
+
         button.setAttribute("aria-pressed", "false");
+
         button.setAttribute(
             "aria-label",
             "Activer le son de la vidéo"
         );
 
         if(icon){
-            icon.className =
-                "fa-solid fa-volume-high";
+            icon.className = "fa-solid fa-volume-high";
         }
 
         if(label){
-            label.textContent =
-                "Activer le son";
+            label.textContent = "Activer le son";
         }
 
     }
@@ -1928,130 +2261,103 @@ function setSoundButtonState(button, soundEnabled){
 }
 
 
-/* DÉMARRAGE AUTOMATIQUE SANS SON */
+/* LECTURE AUTOMATIQUE SANS SON */
+
 adminPromoVideos.forEach(function(video){
 
     video.muted = true;
+
     video.volume = 1;
 
-    video
-        .play()
-        .catch(function(){});
+    video.play().catch(function(){});
 
 });
 
 
-/* BOUTON ACTIVER / COUPER LE SON */
+/* ACTIVATION ET DÉSACTIVATION DU SON */
+
 document
     .querySelectorAll(".promo-sound-toggle")
     .forEach(function(button){
 
-        button.addEventListener(
-            "click",
-            function(){
-
-                const wrapper =
-                    this.closest(".promo-video-wrap");
-
-                if(!wrapper){
-                    return;
-                }
-
-                const video =
-                    wrapper.querySelector(
-                        ".admin-promo-video"
-                    );
-
-                if(!video){
-                    return;
-                }
-
-                const willEnableSound =
-                    video.muted;
-
-                /*
-                 * Une seule publicité peut avoir
-                 * le son actif à la fois.
-                 */
-                adminPromoVideos.forEach(
-                    function(otherVideo){
-
-                        if(otherVideo !== video){
-
-                            otherVideo.muted = true;
-
-                            const otherWrapper =
-                                otherVideo.closest(
-                                    ".promo-video-wrap"
-                                );
-
-                            const otherButton =
-                                otherWrapper
-                                ? otherWrapper.querySelector(
-                                    ".promo-sound-toggle"
-                                )
-                                : null;
-
-                            setSoundButtonState(
-                                otherButton,
-                                false
-                            );
-
-                        }
-
-                    }
-                );
-
-                video.muted =
-                    !willEnableSound;
-
-                video.volume = 1;
-
-                video
-                    .play()
-                    .catch(function(){});
-
-                setSoundButtonState(
-                    this,
-                    willEnableSound
-                );
-
-            }
-        );
-
-    });
-
-
-/*
- * Si le client utilise directement
- * les contrôles natifs de la vidéo,
- * le bouton reste synchronisé.
- */
-adminPromoVideos.forEach(function(video){
-
-    video.addEventListener(
-        "volumechange",
-        function(){
+        button.addEventListener("click", function(){
 
             const wrapper =
                 this.closest(".promo-video-wrap");
 
-            const button =
-                wrapper
-                ? wrapper.querySelector(
-                    ".promo-sound-toggle"
-                )
-                : null;
+            if(!wrapper){
+                return;
+            }
 
-            setSoundButtonState(
-                button,
-                !this.muted && this.volume > 0
-            );
+            const video =
+                wrapper.querySelector(".admin-promo-video");
 
-        }
-    );
+            if(!video){
+                return;
+            }
+
+            const willEnableSound = video.muted;
+
+
+            /* Une seule publicité avec son actif */
+
+            adminPromoVideos.forEach(function(otherVideo){
+
+                if(otherVideo !== video){
+
+                    otherVideo.muted = true;
+
+                    const otherWrapper =
+                        otherVideo.closest(".promo-video-wrap");
+
+                    const otherButton =
+                        otherWrapper
+                        ? otherWrapper.querySelector(".promo-sound-toggle")
+                        : null;
+
+                    setSoundButtonState(otherButton, false);
+
+                }
+
+            });
+
+
+            video.muted = !willEnableSound;
+
+            video.volume = 1;
+
+            video.play().catch(function(){});
+
+            setSoundButtonState(this, willEnableSound);
+
+        });
+
+    });
+
+
+/* SYNCHRONISATION DES CONTRÔLES NATIFS */
+
+adminPromoVideos.forEach(function(video){
+
+    video.addEventListener("volumechange", function(){
+
+        const wrapper =
+            this.closest(".promo-video-wrap");
+
+        const button =
+            wrapper
+            ? wrapper.querySelector(".promo-sound-toggle")
+            : null;
+
+        setSoundButtonState(
+            button,
+            !this.muted && this.volume > 0
+        );
+
+    });
 
 });
+
 </script>
 
 {% endblock %}

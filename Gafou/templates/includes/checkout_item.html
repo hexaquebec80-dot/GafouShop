@@ -1,0 +1,86 @@
+
+{% load static %}
+
+<div class="order-item">
+
+    <!-- IMAGE DU PRODUIT -->
+
+    <div class="product-image-wrapper">
+
+        {% if produit.image %}
+
+            <img
+                src="{{ produit.image.url }}"
+                class="product-image"
+                alt="{{ produit.nom }}"
+                loading="lazy"
+                onerror="this.hidden=true; this.nextElementSibling.hidden=false;"
+            >
+
+            <i class="bi bi-image image-placeholder" hidden></i>
+
+        {% else %}
+
+            <i class="bi bi-image image-placeholder"></i>
+
+        {% endif %}
+
+        <span class="quantity-badge">
+            {{ item.quantity }}
+        </span>
+
+    </div>
+
+    <!-- INFORMATIONS DU PRODUIT -->
+
+    <div class="product-info">
+
+        <span class="product-category">
+            {{ categorie }}
+        </span>
+
+        <strong class="product-name">
+            {{ produit.nom }}
+        </strong>
+
+        <span class="product-quantity">
+            Quantité : {{ item.quantity }}
+        </span>
+
+        <!-- PRIX DU PRODUIT -->
+
+        <div class="product-price">
+
+            {% if produit.prix_promo and produit.prix_promo > 0 %}
+
+                <span class="old-price">
+                    {{ produit.prix|floatformat:2 }} €
+                </span>
+
+                <span class="promo-price">
+                    {{ produit.prix_promo|floatformat:2 }} €
+                </span>
+
+                <span class="promo-label">
+                    PROMO
+                </span>
+
+            {% else %}
+
+                <span class="normal-price">
+                    {{ produit.prix|floatformat:2 }} €
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        <!-- TOTAL DU PRODUIT -->
+
+        <div class="item-total">
+            Total : {{ item.total_price|floatformat:2 }} €
+        </div>
+
+    </div>
+
+</div>

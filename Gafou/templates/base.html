@@ -1,1433 +1,1147 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="GafouShop Paris, votre boutique de mode, beauté et bien-être.">
+    <meta name="theme-color" content="#361010">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}GafouShop | Paris{% endblock %}</title>
 
-<meta
-    name="description"
-    content="GafouShop, boutique de confiance pour la mode, la beauté et le bien-être."
->
+    <link rel="icon" href="{% static 'images/logoGafou.jpeg' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-<title>
-    {% block title %}
-        GafouShop | Boutique en ligne
-    {% endblock %}
-</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<!-- GOOGLE FONTS -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
-    rel="stylesheet"
->
-
-<!-- BOOTSTRAP -->
-<link
-    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
-    rel="stylesheet"
->
-
-<!-- FONT AWESOME -->
-<link
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    rel="stylesheet"
->
-
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
 
 <style>
 
-/* =========================================================
-   VARIABLES
-========================================================= */
+/* =========================================
+   IDENTITÉ VISUELLE GAFOUSHOP PARIS
+========================================= */
 
-:root{
-    --navy:#07162f;
-    --navy-soft:#10274b;
-    --blue:#0866d9;
-    --blue-dark:#0553b4;
-    --blue-light:#eaf3ff;
-    --gold:#d6a747;
-    --ink:#13213a;
-    --muted:#68758a;
-    --background:#f5f7fb;
-    --border:#e5eaf1;
-    --success:#14835f;
-    --danger:#e43d4f;
-    --white:#ffffff;
+:root {
+    --wine: #361010;
+    --wine-dark: #260909;
+    --wine-light: #68292d;
+    --gold: #c5a16a;
+    --gold-light: #ead8ba;
+    --cream: #fbf7f1;
+    --ivory: #fffdf9;
+    --ink: #352725;
+    --muted: #89766e;
+    --border: #e9dfd5;
+    --white: #ffffff;
+    --success: #198754;
+    --danger: #b52d40;
+    --shadow: 0 15px 45px rgba(54,16,16,.10);
 
-    --shadow:
-        0 18px 45px rgba(7,22,47,.09);
+    --navy: var(--wine);
+    --navy-soft: var(--wine-light);
+    --blue: var(--wine);
+    --blue-dark: var(--wine-dark);
+    --blue-light: var(--cream);
+    --background: var(--ivory);
+
+    --bs-primary: #361010;
+    --bs-primary-rgb: 54,16,16;
 }
 
-
-/* =========================================================
-   GLOBAL
-========================================================= */
-
-*{
-    box-sizing:border-box;
+* {
+    box-sizing: border-box;
 }
 
-html{
-    scroll-behavior:smooth;
+html {
+    scroll-behavior: smooth;
 }
 
-body{
-    margin:0;
-    color:var(--ink);
-    background:var(--background);
-    font-family:"DM Sans",sans-serif;
-    -webkit-font-smoothing:antialiased;
+body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: "DM Sans", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-a{
-    transition:all .25s ease;
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: .25s ease;
 }
 
-
-/* =========================================================
-   TOPBAR
-========================================================= */
-
-.topbar{
-    background:var(--navy);
-    color:#d9e3f1;
-    font-size:13px;
+button, input, textarea {
+    font-family: inherit;
 }
 
-.topbar-inner{
-    min-height:38px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:20px;
+button {
+    cursor: pointer;
 }
 
-.topbar-items{
-    display:flex;
-    align-items:center;
-    gap:22px;
+img {
+    max-width: 100%;
 }
 
-.topbar i{
-    color:var(--gold);
-    margin-right:7px;
+::selection {
+    background: var(--wine);
+    color: white;
 }
 
-
-/* =========================================================
-   HEADER
-========================================================= */
-
-.site-header{
-    position:sticky;
-    top:0;
-    z-index:1030;
-
-    background:rgba(255,255,255,.96);
-    border-bottom:1px solid var(--border);
-
-    backdrop-filter:blur(16px);
-    -webkit-backdrop-filter:blur(16px);
-
-    transition:.25s ease;
+.btn-primary {
+    --bs-btn-bg: var(--wine);
+    --bs-btn-border-color: var(--wine);
+    --bs-btn-hover-bg: var(--wine-light);
+    --bs-btn-hover-border-color: var(--wine-light);
+    --bs-btn-active-bg: var(--wine-dark);
+    --bs-btn-active-border-color: var(--wine-dark);
 }
 
-.site-header.scrolled{
-    box-shadow:
-        0 12px 35px rgba(7,22,47,.11);
+/* =========================================
+   BARRE SUPÉRIEURE
+========================================= */
+
+.topbar {
+    background: var(--wine-dark);
+    color: var(--gold-light);
+    font-size: 11px;
+    letter-spacing: .4px;
 }
 
-.navbar{
-    min-height:84px;
-    padding:10px 0;
+.topbar-inner {
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
 }
 
+.topbar-items {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
 
-/* =========================================================
+.topbar i {
+    margin-right: 7px;
+    color: var(--gold);
+}
+
+.topbar a:hover {
+    color: white;
+}
+
+/* =========================================
+   HEADER PRINCIPAL
+========================================= */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background: var(--ivory);
+    border-bottom: 1px solid var(--border);
+    transition: .3s ease;
+}
+
+.site-header.scrolled {
+    box-shadow: var(--shadow);
+}
+
+.header-main {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 25px;
+    min-height: 112px;
+    padding: 14px 0;
+}
+
+/* =========================================
    LOGO
-========================================================= */
+========================================= */
 
-.brand{
-    display:flex;
-    align-items:center;
-    gap:12px;
-
-    flex-shrink:0;
-
-    color:var(--navy);
-    text-decoration:none;
+.brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    color: var(--wine);
 }
 
-.brand img{
-    width:58px;
-    height:58px;
-
-    object-fit:contain;
-
-    padding:5px;
-
-    border:1px solid var(--border);
-    border-radius:16px;
-
-    background:white;
-
-    box-shadow:
-        0 8px 22px rgba(7,22,47,.08);
+.brand img {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
+    border-radius: 3px;
 }
 
-.brand-name{
-    display:block;
-
-    font-family:"Playfair Display",serif;
-    font-size:25px;
-    font-weight:800;
-    line-height:1;
+.brand-name {
+    display: block;
+    font-family: "Cormorant Garamond", serif;
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    line-height: 1;
+    white-space: nowrap;
 }
 
-.brand-tagline{
-    display:block;
-
-    margin-top:5px;
-
-    color:var(--muted);
-
-    font-size:10px;
-    font-weight:700;
-
-    letter-spacing:1.15px;
-    text-transform:uppercase;
+.brand-tagline {
+    display: block;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 9px;
+    text-align: center;
+    letter-spacing: 3px;
+    text-transform: uppercase;
 }
 
-
-/* =========================================================
-   CATÉGORIES
-========================================================= */
-
-.category-button{
-    height:48px;
-
-    padding:0 18px;
-
-    border:none;
-    border-radius:13px;
-
-    background:var(--navy);
-    color:white;
-
-    font-size:14px;
-    font-weight:700;
-}
-
-.category-button:hover,
-.category-button:focus{
-    background:var(--navy-soft);
-    color:white;
-}
-
-.mega-menu{
-    width:650px;
-
-    margin-top:14px !important;
-    padding:24px;
-
-    border:1px solid var(--border);
-    border-radius:20px;
-
-    box-shadow:var(--shadow);
-}
-
-.mega-title{
-    display:flex;
-    align-items:center;
-    gap:9px;
-
-    margin-bottom:13px;
-
-    color:var(--navy);
-
-    font-size:14px;
-    font-weight:800;
-}
-
-.mega-title i{
-    color:var(--blue);
-}
-
-.mega-link{
-    display:block;
-
-    margin:7px 0;
-
-    color:var(--muted);
-
-    font-size:14px;
-    text-decoration:none;
-}
-
-.mega-link:hover{
-    color:var(--blue);
-    transform:translateX(4px);
-}
-
-
-/* =========================================================
+/* =========================================
    RECHERCHE
-========================================================= */
+========================================= */
 
-.search-form{
-    position:relative;
-
-    display:flex;
-    flex:1;
-
-    max-width:560px;
+.search-form {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
 }
 
-.search-form input{
-    width:100%;
-    height:50px;
-
-    padding:0 58px 0 18px;
-
-    border:1px solid var(--border);
-    border-radius:14px;
-
-    background:#f8fafc;
-    color:var(--ink);
-
-    outline:none;
-
-    transition:.25s ease;
+.search-form input {
+    width: 100%;
+    height: 46px;
+    padding: 0 45px 0 15px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 12px;
+    outline: none;
+    transition: .25s ease;
 }
 
-.search-form input:focus{
-    border-color:var(--blue);
-    background:white;
-
-    box-shadow:
-        0 0 0 4px rgba(8,102,217,.10);
+.search-form input:focus {
+    border-color: var(--gold);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(197,161,106,.12);
 }
 
-.search-form button{
-    position:absolute;
-
-    top:5px;
-    right:5px;
-
-    width:40px;
-    height:40px;
-
-    border:none;
-    border-radius:11px;
-
-    background:var(--blue);
-    color:white;
-
-    transition:.25s ease;
+.search-form button {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 3px;
+    background: var(--wine);
+    color: white;
 }
 
-.search-form button:hover{
-    background:var(--navy);
-    transform:scale(1.04);
+.search-form button:hover {
+    background: var(--wine-light);
 }
 
+/* =========================================
+   COMPTE ET PANIER
+========================================= */
 
-/* =========================================================
-   COMPTE / PANIER
-========================================================= */
-
-.header-actions{
-    display:flex;
-    align-items:center;
-    gap:9px;
-
-    margin-left:auto;
+.header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 18px;
 }
 
-.header-action{
-    position:relative;
-
-    width:47px;
-    height:47px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    border:1px solid var(--border);
-    border-radius:14px;
-
-    background:white;
-    color:var(--navy);
-
-    text-decoration:none;
-    font-size:18px;
+.header-action {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 50px;
+    min-height: 48px;
+    color: var(--wine);
+    border: none;
+    background: transparent;
 }
 
-.header-action:hover{
-    border-color:#bcd3f2;
-
-    background:var(--blue-light);
-    color:var(--blue);
-
-    transform:translateY(-2px);
+.header-action i {
+    font-size: 21px;
 }
 
-.cart-count{
-    position:absolute;
-
-    top:-7px;
-    right:-7px;
-
-    min-width:22px;
-    height:22px;
-
-    padding:0 5px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    border:2px solid white;
-    border-radius:999px;
-
-    background:var(--danger);
-    color:white;
-
-    font-size:10px;
-    font-weight:800;
+.header-action small {
+    font-size: 10px;
+    font-weight: 600;
 }
 
-.account-menu{
-    min-width:225px;
-
-    margin-top:12px !important;
-    padding:10px;
-
-    border:1px solid var(--border);
-    border-radius:16px;
-
-    box-shadow:var(--shadow);
+.header-action:hover {
+    color: #96703e;
+    transform: translateY(-2px);
 }
 
-.account-menu .dropdown-item{
-    padding:10px 12px;
-    border-radius:10px;
-    font-size:14px;
+.cart-count {
+    position: absolute;
+    top: -4px;
+    right: 0;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border: 2px solid var(--ivory);
+    border-radius: 50px;
+    background: var(--wine);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.account-menu .dropdown-item:hover{
-    background:var(--blue-light);
-    color:var(--blue);
+.account-menu {
+    min-width: 240px;
+    padding: 10px;
+    margin-top: 12px !important;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: var(--shadow);
 }
 
-
-/* =========================================================
-   ENGAGEMENTS
-========================================================= */
-
-.trust-row{
-    background:white;
-    border-bottom:1px solid var(--border);
+.account-menu .dropdown-item {
+    padding: 12px;
+    border-radius: 5px;
+    color: var(--wine);
+    font-size: 13px;
 }
 
-.trust-grid{
-    min-height:54px;
-
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-
-    align-items:center;
+.account-menu .dropdown-item:hover {
+    background: var(--cream);
 }
 
-.trust-item{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:9px;
+/* =========================================
+   NAVIGATION
+========================================= */
 
-    border-right:1px solid var(--border);
-
-    color:var(--muted);
-
-    font-size:12px;
-    font-weight:600;
+.navigation {
+    border-top: 1px solid var(--border);
+    background: var(--ivory);
 }
 
-.trust-item:last-child{
-    border-right:none;
+.navigation-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 35px;
+    min-height: 52px;
 }
 
-.trust-item i{
-    color:var(--success);
+.nav-link-custom {
+    position: relative;
+    padding: 17px 0;
+    color: var(--wine);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 
+.nav-link-custom::after {
+    content: "";
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: .3s ease;
+}
 
-/* =========================================================
+.nav-link-custom:hover::after {
+    width: 100%;
+}
+
+.nav-link-custom:hover {
+    color: #96703e;
+}
+
+.category-button {
+    border: none;
+    background: transparent;
+    color: var(--wine);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 17px 0;
+}
+
+.mega-menu {
+    width: 640px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    background: var(--ivory);
+}
+
+.mega-title {
+    margin-bottom: 14px;
+    color: var(--wine);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.mega-title i {
+    color: var(--gold);
+    font-size: 16px;
+    margin-right: 6px;
+}
+
+.mega-link {
+    display: block;
+    padding: 7px 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.mega-link:hover {
+    color: var(--wine);
+    transform: translateX(4px);
+}
+
+/* =========================================
+   MENU MOBILE
+========================================= */
+
+.mobile-menu-button {
+    display: none;
+    background: transparent;
+    border: none;
+    color: var(--wine);
+    font-size: 23px;
+}
+
+.mobile-search {
+    display: none;
+}
+
+.offcanvas {
+    background: var(--ivory);
+    color: var(--wine);
+    --bs-offcanvas-width: 330px;
+}
+
+.mobile-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px 8px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.mobile-nav-link i {
+    width: 22px;
+    color: #96703e;
+}
+
+/* =========================================
+   BANDEAU ENGAGEMENTS
+========================================= */
+
+.trust-row {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    min-height: 62px;
+    align-items: center;
+}
+
+.trust-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    padding: 12px;
+    border-right: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.trust-item:last-child {
+    border-right: none;
+}
+
+.trust-item i {
+    color: #96703e;
+    font-size: 17px;
+}
+
+/* =========================================
    MESSAGES DJANGO
-========================================================= */
+========================================= */
 
-.message-alert{
-    border:none;
-    border-radius:14px;
-
-    box-shadow:
-        0 10px 30px rgba(20,131,95,.12);
+.message-alert {
+    border-radius: 6px;
+    font-size: 14px;
+    box-shadow: 0 8px 25px rgba(54,16,16,.05);
 }
 
+/* =========================================
+   CONTENU PRINCIPAL
+========================================= */
 
-/* =========================================================
-   CONTENU
-========================================================= */
-
-.main-content{
-    min-height:56vh;
-    padding-top:34px;
-    padding-bottom:30px;
+.main-content {
+    flex: 1;
+    min-height: 55vh;
+    padding-top: 35px;
+    padding-bottom: 35px;
 }
 
-
-/* =========================================================
+/* =========================================
    FOOTER
-========================================================= */
+========================================= */
 
-.footer{
-    position:relative;
-
-    margin-top:60px;
-    padding:68px 0 0;
-
-    overflow:hidden;
-
-    background:var(--navy);
-    color:#c7d2e3;
+.footer {
+    margin-top: 45px;
+    background: var(--wine);
+    color: #e0cec5;
 }
 
-.footer::before{
-    content:"";
-
-    position:absolute;
-
-    top:-220px;
-    right:-120px;
-
-    width:500px;
-    height:500px;
-
-    border-radius:50%;
-
-    background:rgba(8,102,217,.19);
+.footer-top {
+    padding: 65px 0 45px;
 }
 
-.footer-content{
-    position:relative;
-    z-index:1;
+.footer-brand-card {
+    height: 100%;
+    padding: 25px;
+    border: 1px solid rgba(234,216,186,.2);
+    border-radius: 6px;
+    background: rgba(255,255,255,.025);
 }
 
-.footer-brand-card{
-    height:100%;
-
-    padding:26px;
-
-    border:1px solid rgba(255,255,255,.10);
-    border-radius:22px;
-
-    background:rgba(255,255,255,.045);
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
 }
 
-.footer-logo{
-    display:flex;
-    align-items:center;
-    gap:12px;
-
-    margin-bottom:17px;
+.footer-logo img {
+    width: 85px;
+    height: 85px;
+    object-fit: contain;
 }
 
-.footer-logo img{
-    width:54px;
-    height:54px;
-
-    object-fit:contain;
-
-    padding:5px;
-
-    border-radius:14px;
-
-    background:white;
+.footer-logo strong {
+    display: block;
+    color: var(--cream);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    font-weight: 600;
 }
 
-.footer-logo strong{
-    color:white;
-
-    font-family:"Playfair Display",serif;
-    font-size:24px;
-    font-weight:800;
+.footer-logo small {
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: 4px;
 }
 
-.footer p{
-    font-size:14px;
-    line-height:1.75;
+.footer p {
+    color: #d5c2b8;
+    font-size: 13px;
+    line-height: 1.9;
 }
 
-.footer-title{
-    margin-bottom:19px;
-
-    color:white;
-
-    font-size:15px;
-    font-weight:800;
+.footer-title {
+    margin-bottom: 23px;
+    color: var(--gold-light);
+    font-family: "Cormorant Garamond", serif;
+    font-size: 25px;
+    font-weight: 600;
 }
 
-.footer-link{
-    display:block;
-
-    margin-bottom:11px;
-
-    color:#aebbd0;
-
-    font-size:14px;
-    text-decoration:none;
+.footer-link {
+    display: block;
+    margin-bottom: 13px;
+    color: #d5c2b8;
+    font-size: 13px;
 }
 
-.footer-link:hover{
-    color:white;
-    transform:translateX(4px);
+.footer-link:hover {
+    color: white;
+    transform: translateX(4px);
 }
 
-.contact-line{
-    display:flex;
-    gap:11px;
-
-    margin-bottom:15px;
-
-    font-size:14px;
+.contact-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 17px;
+    font-size: 13px;
+    color: #d5c2b8;
+    overflow-wrap: anywhere;
 }
 
-.contact-line i{
-    width:20px;
-
-    margin-top:4px;
-
-    color:var(--gold);
+.contact-line i {
+    width: 20px;
+    margin-top: 3px;
+    color: var(--gold);
 }
 
-.payment-list{
-    display:flex;
-    gap:9px;
-
-    margin-top:20px;
+.payment-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
 }
 
-.payment-list i{
-    width:47px;
-    height:34px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    border-radius:8px;
-
-    background:white;
-    color:var(--navy);
-
-    font-size:25px;
+.payment-list i {
+    width: 49px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    background: var(--cream);
+    color: var(--wine);
+    font-size: 25px;
 }
 
-.developer-bar{
-    position:relative;
-    z-index:1;
-
-    margin-top:45px;
-    padding:20px 0;
-
-    border-top:1px solid rgba(255,255,255,.10);
-
-    color:#93a3bc;
-
-    font-size:13px;
+.footer-social {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
 }
 
-.developer-bar a{
-    color:#dbeafe;
-    font-weight:700;
-    text-decoration:none;
+.footer-social a {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(234,216,186,.3);
+    border-radius: 50%;
+    color: var(--gold-light);
 }
 
-
-/* =========================================================
-   DIAM IA - BOUTON
-========================================================= */
-
-.diam-ai-label{
-    position:fixed;
-
-    right:103px;
-    bottom:37px;
-
-    z-index:1094;
-
-    padding:10px 14px;
-
-    border:1px solid rgba(7,22,47,.08);
-    border-radius:14px;
-
-    background:white;
-
-    color:var(--navy);
-
-    box-shadow:
-        0 12px 30px rgba(7,22,47,.13);
-
-    font-size:12px;
-    font-weight:800;
+.footer-social a:hover {
+    background: var(--gold-light);
+    color: var(--wine);
 }
 
-.diam-ai-label span{
-    display:block;
-
-    margin-top:2px;
-
-    color:var(--muted);
-
-    font-size:9px;
-    font-weight:600;
+.developer-bar {
+    padding: 23px 0;
+    border-top: 1px solid rgba(234,216,186,.15);
+    background: var(--wine-dark);
+    color: #c8b2a7;
+    font-size: 12px;
 }
 
-
-.diam-ai-launcher{
-    position:fixed;
-
-    right:25px;
-    bottom:25px;
-
-    z-index:1095;
-
-    width:66px;
-    height:66px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    border:none;
-    border-radius:22px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #07162f,
-            #0866d9
-        );
-
-    color:white;
-
-    cursor:pointer;
-
-    box-shadow:
-        0 18px 48px rgba(7,22,47,.32);
-
-    transition:.25s ease;
+.developer-bar a {
+    color: var(--gold-light);
+    font-weight: 700;
 }
 
-.diam-ai-launcher:hover{
-    transform:
-        translateY(-4px)
-        scale(1.04);
+/* =========================================
+   DIAM IA - BOUTON FLOTTANT
+========================================= */
+
+.diam-ai-launcher {
+    position: fixed;
+    right: 24px;
+    bottom: 25px;
+    z-index: 1095;
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    background: var(--wine);
+    color: var(--gold-light);
+    box-shadow: 0 12px 35px rgba(54,16,16,.3);
+    transition: .25s ease;
 }
 
-.diam-ai-launcher i{
-    font-size:27px;
+.diam-ai-launcher:hover {
+    transform: translateY(-4px);
+    background: var(--wine-light);
 }
 
-.diam-ai-launcher::before{
-    content:"";
-
-    position:absolute;
-    inset:-5px;
-
-    border:1px solid rgba(8,102,217,.35);
-    border-radius:26px;
-
-    animation:diamPulse 2.3s infinite;
+.diam-ai-launcher i {
+    font-size: 26px;
 }
 
-@keyframes diamPulse{
-
-    0%{
-        opacity:.8;
-        transform:scale(.95);
-    }
-
-    100%{
-        opacity:0;
-        transform:scale(1.25);
-    }
-
+.diam-online-badge {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 15px;
+    height: 15px;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: #24bd79;
 }
 
-.diam-online-badge{
-    position:absolute;
-
-    top:-2px;
-    right:-2px;
-
-    width:16px;
-    height:16px;
-
-    border:3px solid white;
-    border-radius:50%;
-
-    background:#23d28c;
+.diam-ai-label {
+    position: fixed;
+    right: 100px;
+    bottom: 34px;
+    z-index: 1094;
+    padding: 10px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    color: var(--wine);
+    box-shadow: var(--shadow);
+    font-size: 12px;
+    font-weight: 700;
 }
 
+.diam-ai-label span {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 400;
+}
 
-/* =========================================================
+/* =========================================
    DIAM IA - FENÊTRE
-========================================================= */
+========================================= */
 
-.diam-ai-panel{
-    position:fixed;
-
-    right:24px;
-    bottom:105px;
-
-    z-index:1096;
-
-    width:min(410px,calc(100vw - 32px));
-    height:min(650px,calc(100vh - 135px));
-
-    display:none;
-    flex-direction:column;
-
-    overflow:hidden;
-
-    border:1px solid rgba(7,22,47,.10);
-    border-radius:27px;
-
-    background:white;
-
-    box-shadow:
-        0 30px 85px rgba(7,22,47,.27);
+.diam-ai-panel {
+    position: fixed;
+    right: 24px;
+    bottom: 105px;
+    z-index: 1096;
+    width: min(410px, calc(100vw - 32px));
+    height: min(620px, calc(100dvh - 130px));
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 25px 75px rgba(54,16,16,.25);
 }
 
-.diam-ai-panel.is-open{
-    display:flex;
-
-    animation:
-        diamOpen .25s ease-out;
+.diam-ai-panel.is-open {
+    display: flex;
+    animation: diamOpen .25s ease-out;
 }
 
-@keyframes diamOpen{
+@keyframes diamOpen {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
 
-    from{
-        opacity:0;
-        transform:
-            translateY(20px)
-            scale(.96);
+.diam-ai-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--wine-dark), var(--wine-light));
+    color: white;
+}
+
+.diam-ai-avatar {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold-light);
+    font-size: 21px;
+}
+
+.diam-ai-heading {
+    flex: 1;
+}
+
+.diam-ai-heading strong {
+    display: block;
+    font-size: 17px;
+}
+
+.diam-ai-heading small {
+    color: var(--gold-light);
+    font-size: 10px;
+}
+
+.diam-ai-close {
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255,255,255,.1);
+    color: white;
+}
+
+.diam-powered {
+    padding: 9px;
+    background: var(--cream);
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+    font-size: 10px;
+}
+
+.diam-powered strong {
+    color: var(--wine);
+}
+
+.diam-ai-messages {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 18px;
+    background: var(--cream);
+}
+
+.diam-message {
+    max-width: 88%;
+    margin-bottom: 14px;
+    padding: 12px 15px;
+    border-radius: 14px;
+    font-size: 13px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.diam-message.bot {
+    margin-right: auto;
+    background: white;
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 3px;
+}
+
+.diam-message.user {
+    margin-left: auto;
+    background: var(--wine);
+    color: white;
+    border-bottom-right-radius: 3px;
+}
+
+.diam-ai-suggestions {
+    display: flex;
+    gap: 7px;
+    padding: 10px;
+    overflow-x: auto;
+    background: var(--cream);
+    scrollbar-width: none;
+}
+
+.diam-suggestion {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    background: white;
+    color: var(--wine);
+    font-size: 11px;
+}
+
+.diam-suggestion:hover {
+    border-color: var(--gold);
+}
+
+.diam-ai-compose {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid var(--border);
+    background: white;
+}
+
+.diam-ai-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 45px;
+    max-height: 110px;
+    padding: 12px;
+    resize: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--cream);
+    font-size: 13px;
+    outline: none;
+}
+
+.diam-ai-input:focus {
+    border-color: var(--gold);
+}
+
+.diam-ai-send {
+    width: 45px;
+    height: 45px;
+    flex: 0 0 45px;
+    border: none;
+    border-radius: 8px;
+    background: var(--wine);
+    color: white;
+}
+
+.diam-ai-send:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.diam-ai-note {
+    padding: 0 12px 10px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 9px;
+}
+
+.diam-ai-typing {
+    display: flex;
+    gap: 5px;
+}
+
+.diam-ai-typing span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: diamTyping 1s infinite alternate;
+}
+
+.diam-ai-typing span:nth-child(2) {
+    animation-delay: .2s;
+}
+
+.diam-ai-typing span:nth-child(3) {
+    animation-delay: .4s;
+}
+
+@keyframes diamTyping {
+    from {
+        opacity: .3;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(-4px);
+    }
+}
+
+/* =========================================
+   TABLETTE ET MOBILE
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .header-main {
+        grid-template-columns: 1fr auto 1fr;
+        min-height: 85px;
+        gap: 10px;
     }
 
-    to{
-        opacity:1;
-        transform:
-            translateY(0)
-            scale(1);
+    .desktop-search,
+    .navigation {
+        display: none;
     }
 
-}
-
-
-/* =========================================================
-   DIAM HEADER
-========================================================= */
-
-.diam-ai-header{
-    display:flex;
-    align-items:center;
-    gap:12px;
-
-    padding:17px 18px;
-
-    background:
-        radial-gradient(
-            circle at 90% 10%,
-            rgba(78,169,255,.45),
-            transparent 35%
-        ),
-        linear-gradient(
-            135deg,
-            #06132b,
-            #075bbd
-        );
-
-    color:white;
-}
-
-.diam-ai-avatar{
-    width:50px;
-    height:50px;
-
-    flex:0 0 50px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    border:1px solid rgba(255,255,255,.22);
-    border-radius:16px;
-
-    background:rgba(255,255,255,.13);
-
-    font-size:22px;
-}
-
-.diam-ai-avatar i{
-    animation:
-        diamRobot 3s ease-in-out infinite;
-}
-
-@keyframes diamRobot{
-
-    0%,
-    100%{
-        transform:translateY(0);
+    .mobile-menu-button {
+        display: block;
+        justify-self: start;
     }
 
-    50%{
-        transform:translateY(-3px);
+    .mobile-search {
+        display: block;
+        padding-bottom: 13px;
     }
 
+    .mobile-search .search-form {
+        max-width: 100%;
+    }
+
+    .brand img {
+        width: 60px;
+        height: 60px;
+    }
+
+    .brand-name {
+        font-size: 27px;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .header-action {
+        min-width: 35px;
+    }
+
+    .header-action small {
+        display: none;
+    }
+
+    .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .trust-item:nth-child(2) {
+        border-right: none;
+    }
+
+    .footer-top {
+        padding-top: 40px;
+    }
 }
 
-.diam-ai-heading{
-    min-width:0;
-    flex:1;
+@media (max-width: 575.98px) {
+
+    .topbar-inner {
+        justify-content: center;
+        min-height: 30px;
+    }
+
+    .topbar-items:first-child {
+        display: none;
+    }
+
+    .topbar-items {
+        gap: 0;
+        font-size: 10px;
+    }
+
+    .topbar-items span:last-child {
+        display: none;
+    }
+
+    .header-main {
+        min-height: 75px;
+    }
+
+    .brand {
+        gap: 7px;
+    }
+
+    .brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .brand-name {
+        font-size: 21px;
+        letter-spacing: 0;
+    }
+
+    .brand-tagline {
+        font-size: 7px;
+        letter-spacing: 2px;
+        margin-top: 4px;
+    }
+
+    .header-action i {
+        font-size: 18px;
+    }
+
+    .header-actions {
+        gap: 3px;
+    }
+
+    .header-action {
+        min-width: 29px;
+    }
+
+    .trust-item {
+        font-size: 10px;
+        gap: 7px;
+        padding: 10px 4px;
+    }
+
+    .trust-item i {
+        font-size: 14px;
+    }
+
+    .main-content {
+        padding-top: 20px;
+    }
+
+    .footer-brand-card {
+        padding: 20px;
+    }
+
+    .diam-ai-label {
+        display: none;
+    }
+
+    .diam-ai-launcher {
+        right: 15px;
+        bottom: 18px;
+        width: 57px;
+        height: 57px;
+    }
+
+    .diam-ai-panel {
+        left: 9px;
+        right: 9px;
+        bottom: 85px;
+        width: auto;
+        height: min(620px, calc(100dvh - 100px));
+    }
 }
 
-.diam-ai-heading strong{
-    display:block;
-
-    color:white;
-
-    font-size:17px;
-    font-weight:800;
-}
-
-.diam-ai-heading small{
-    display:flex;
-    align-items:center;
-    gap:7px;
-
-    margin-top:4px;
-
-    color:#dbeafe;
-
-    font-size:10px;
-}
-
-.diam-ai-online{
-    width:8px;
-    height:8px;
-
-    display:inline-block;
-
-    border-radius:50%;
-
-    background:#37e09e;
-
-    box-shadow:
-        0 0 0 4px rgba(55,224,158,.13);
-}
-
-.diam-ai-close{
-    width:38px;
-    height:38px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    border:none;
-    border-radius:12px;
-
-    background:rgba(255,255,255,.10);
-
-    color:white;
-
-    cursor:pointer;
-}
-
-.diam-ai-close:hover{
-    background:rgba(255,255,255,.20);
-}
-
-
-/* =========================================================
-   POWERED
-========================================================= */
-
-.diam-powered{
-    padding:8px 12px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:6px;
-
-    border-bottom:1px solid var(--border);
-
-    background:#f8fbff;
-
-    color:#75849a;
-
-    font-size:9px;
-}
-
-.diam-powered strong{
-    color:var(--blue);
-}
-
-
-/* =========================================================
-   MESSAGES IA
-========================================================= */
-
-.diam-ai-messages{
-    flex:1;
-
-    overflow-y:auto;
-
-    padding:18px;
-
-    background:
-        linear-gradient(
-            180deg,
-            #fbfdff,
-            #f4f8fd
-        );
-
-    scroll-behavior:smooth;
-}
-
-.diam-message{
-    max-width:84%;
-
-    margin-bottom:13px;
-
-    padding:11px 14px;
-
-    border-radius:17px;
-
-    font-size:13px;
-    line-height:1.55;
-
-    white-space:pre-wrap;
-    overflow-wrap:anywhere;
-}
-
-.diam-message.bot{
-    margin-right:auto;
-
-    border:1px solid var(--border);
-    border-bottom-left-radius:5px;
-
-    background:white;
-    color:var(--ink);
-
-    box-shadow:
-        0 6px 20px rgba(7,22,47,.05);
-}
-
-.diam-message.user{
-    margin-left:auto;
-
-    border-bottom-right-radius:5px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #0866d9,
-            #0556b7
-        );
-
-    color:white;
-}
-
-
-/* =========================================================
-   QUESTIONS RAPIDES
-========================================================= */
-
-.diam-ai-suggestions{
-    display:flex;
-    gap:7px;
-
-    overflow-x:auto;
-
-    padding:0 15px 11px;
-
-    background:#f4f8fd;
-
-    scrollbar-width:none;
-}
-
-.diam-ai-suggestions::-webkit-scrollbar{
-    display:none;
-}
-
-.diam-suggestion{
-    flex:0 0 auto;
-
-    padding:8px 11px;
-
-    border:1px solid #d0e1f6;
-    border-radius:999px;
-
-    background:white;
-    color:var(--navy);
-
-    font-size:10px;
-    font-weight:700;
-
-    cursor:pointer;
-}
-
-.diam-suggestion:hover{
-    border-color:var(--blue);
-    background:var(--blue-light);
-    color:var(--blue);
-}
-
-
-/* =========================================================
-   FORMULAIRE IA
-========================================================= */
-
-.diam-ai-compose{
-    padding:12px;
-
-    display:flex;
-    align-items:flex-end;
-    gap:9px;
-
-    border-top:1px solid var(--border);
-
-    background:white;
-}
-
-.diam-ai-input{
-    min-height:46px;
-    max-height:110px;
-
-    flex:1;
-
-    resize:none;
-    overflow-y:auto;
-
-    padding:12px 13px;
-
-    border:1px solid var(--border);
-    border-radius:15px;
-
-    background:#f8fafc;
-    color:var(--ink);
-
-    font-family:inherit;
-    font-size:13px;
-
-    outline:none;
-}
-
-.diam-ai-input:focus{
-    border-color:var(--blue);
-    background:white;
-
-    box-shadow:
-        0 0 0 4px rgba(8,102,217,.08);
-}
-
-.diam-ai-send{
-    width:46px;
-    height:46px;
-
-    flex:0 0 46px;
-
-    display:flex;
-    align-items:center;
-    justify-content:center;
-
-    border:none;
-    border-radius:14px;
-
-    background:
-        linear-gradient(
-            135deg,
-            #0866d9,
-            #064ba1
-        );
-
-    color:white;
-
-    cursor:pointer;
-}
-
-.diam-ai-send:disabled{
-    opacity:.5;
-    cursor:not-allowed;
-}
-
-.diam-ai-note{
-    padding:0 12px 10px;
-
-    background:white;
-
-    color:#98a3b2;
-
-    text-align:center;
-
-    font-size:8px;
-}
-
-
-/* =========================================================
-   ANIMATION ÉCRITURE
-========================================================= */
-
-.diam-ai-typing{
-    display:inline-flex;
-    align-items:center;
-    gap:4px;
-}
-
-.diam-ai-typing span{
-    width:6px;
-    height:6px;
-
-    border-radius:50%;
-
-    background:var(--blue);
-
-    animation:
-        diamTyping 1s infinite;
-}
-
-.diam-ai-typing span:nth-child(2){
-    animation-delay:.15s;
-}
-
-.diam-ai-typing span:nth-child(3){
-    animation-delay:.30s;
-}
-
-@keyframes diamTyping{
-
-    0%,
-    100%{
-        opacity:.3;
-        transform:translateY(0);
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
     }
-
-    50%{
-        opacity:1;
-        transform:translateY(-3px);
-    }
-
-}
-
-
-/* =========================================================
-   TABLETTE
-========================================================= */
-
-@media(max-width:991.98px){
-
-    .navbar{
-        min-height:74px;
-    }
-
-    .navbar-collapse{
-        padding:18px 0 10px;
-    }
-
-    .category-button{
-        width:100%;
-    }
-
-    .mega-menu{
-        width:100%;
-    }
-
-    .search-form{
-        max-width:none;
-        margin:12px 0;
-    }
-
-    .header-actions{
-        justify-content:center;
-        margin:4px 0;
-    }
-
-    .trust-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .trust-item{
-        min-height:45px;
-    }
-
-    .trust-item:nth-child(2){
-        border-right:none;
-    }
-
-}
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media(max-width:575.98px){
-
-    .topbar-inner{
-        justify-content:center;
-        text-align:center;
-    }
-
-    .topbar-items:first-child{
-        display:none;
-    }
-
-    .topbar-items span:last-child{
-        display:none;
-    }
-
-    .brand img{
-        width:48px;
-        height:48px;
-    }
-
-    .brand-name{
-        font-size:21px;
-    }
-
-    .brand-tagline{
-        display:none;
-    }
-
-    .trust-item{
-        padding:7px;
-
-        font-size:10px;
-        text-align:center;
-    }
-
-    .main-content{
-        padding-top:22px;
-    }
-
-    .footer{
-        padding-top:48px;
-    }
-
-    .diam-ai-label{
-        display:none;
-    }
-
-    .diam-ai-launcher{
-        right:15px;
-        bottom:18px;
-
-        width:59px;
-        height:59px;
-
-        border-radius:19px;
-    }
-
-    .diam-ai-launcher i{
-        font-size:24px;
-    }
-
-    .diam-ai-panel{
-        left:9px;
-        right:9px;
-        bottom:87px;
-
-        width:auto;
-
-        height:min(
-            670px,
-            calc(100vh - 100px)
-        );
-
-        border-radius:24px;
-    }
-
-    .diam-ai-header{
-        padding:14px;
-    }
-
-    .diam-ai-avatar{
-        width:46px;
-        height:46px;
-
-        flex:0 0 46px;
-    }
-
-    .diam-ai-heading strong{
-        font-size:15px;
-    }
-
-    .diam-ai-messages{
-        padding:14px;
-    }
-
-    .diam-message{
-        max-width:88%;
-        font-size:12px;
-    }
-
 }
 
 </style>
 
-
-{% block extra_css %}
-{% endblock %}
+{% block extra_css %}{% endblock %}
 
 </head>
 
-
 <body>
 
-
-<!-- =========================================================
+<!-- =========================================
      BARRE SUPÉRIEURE
-========================================================= -->
+========================================= -->
 
 <div class="topbar">
-
     <div class="container topbar-inner">
 
         <div class="topbar-items">
-
-            <span>
+            <a href="tel:+33608647654">
                 <i class="fa-solid fa-headset"></i>
                 Service client : +33 6 08 64 76 54
-            </span>
-
+            </a>
         </div>
 
-
         <div class="topbar-items">
-
             <span>
                 <i class="fa-solid fa-truck-fast"></i>
                 Livraison France et international
@@ -1435,448 +1149,442 @@ a{
 
             <span>
                 <i class="fa-solid fa-shield-halved"></i>
-                Paiement protégé
+                Paiement sécurisé
             </span>
+        </div>
+
+    </div>
+</div>
+
+<!-- =========================================
+     HEADER
+========================================= -->
+
+<header class="site-header" id="siteHeader">
+
+    <div class="container">
+
+        <div class="header-main">
+
+            <!-- RECHERCHE ORDINATEUR -->
+
+            <div class="desktop-search">
+
+                <form method="GET"
+                      action="{% url 'search' %}"
+                      class="search-form">
+
+                    <input type="search"
+                           name="q"
+                           value="{{ request.GET.q }}"
+                           placeholder="Rechercher un produit..."
+                           aria-label="Rechercher un produit">
+
+                    <button type="submit" aria-label="Rechercher">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- MENU MOBILE -->
+
+            <button class="mobile-menu-button"
+                    type="button"
+                    data-bs-toggle="offcanvas"
+                    data-bs-target="#mobileMenu"
+                    aria-controls="mobileMenu"
+                    aria-label="Ouvrir le menu">
+
+                <i class="fa-solid fa-bars-staggered"></i>
+
+            </button>
+
+            <!-- LOGO -->
+
+            <a href="/" class="brand" aria-label="Accueil GafouShop">
+
+                <img src="{% static 'images/logoGafou.jpeg' %}"
+                     alt="Logo officiel GafouShop Paris">
+
+                <span>
+                    <span class="brand-name">GafouShop</span>
+                    <span class="brand-tagline">Paris · France</span>
+                </span>
+
+            </a>
+
+            <!-- COMPTE ET PANIER -->
+
+            <div class="header-actions">
+
+                <div class="dropdown">
+
+                    <button class="header-action"
+                            type="button"
+                            data-bs-toggle="dropdown"
+                            aria-label="Mon compte"
+                            aria-expanded="false">
+
+                        <i class="fa-regular fa-user"></i>
+                        <small>Mon compte</small>
+
+                    </button>
+
+                    <div class="dropdown-menu dropdown-menu-end account-menu">
+
+                        {% if user.is_authenticated and not user.is_staff %}
+
+                            <div class="px-3 py-2">
+                                <small class="text-muted">Bienvenue</small>
+                                <div class="fw-bold">{{ user.username }}</div>
+                            </div>
+
+                            <hr class="dropdown-divider">
+
+                            <form method="POST" action="{% url 'logout' %}">
+                                {% csrf_token %}
+                                <button type="submit" class="dropdown-item">
+                                    <i class="fa-solid fa-arrow-right-from-bracket me-2"></i>
+                                    Déconnexion
+                                </button>
+                            </form>
+
+                        {% else %}
+
+                            <a href="{% url 'login' %}" class="dropdown-item">
+                                <i class="fa-solid fa-arrow-right-to-bracket me-2"></i>
+                                Se connecter
+                            </a>
+
+                            <a href="{% url 'register' %}" class="dropdown-item">
+                                <i class="fa-regular fa-address-card me-2"></i>
+                                Créer un compte
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                <a href="{% url 'cart' %}"
+                   class="header-action"
+                   aria-label="Mon panier">
+
+                    <i class="fa-solid fa-bag-shopping"></i>
+
+                    <span class="cart-count">
+                        {{ cart_count|default:0 }}
+                    </span>
+
+                    <small>Mon panier</small>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- RECHERCHE MOBILE -->
+
+        <div class="mobile-search">
+
+            <form method="GET"
+                  action="{% url 'search' %}"
+                  class="search-form">
+
+                <input type="search"
+                       name="q"
+                       value="{{ request.GET.q }}"
+                       placeholder="Que recherchez-vous ?"
+                       aria-label="Rechercher un produit">
+
+                <button type="submit" aria-label="Rechercher">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+            </form>
 
         </div>
 
     </div>
 
-</div>
+    <!-- NAVIGATION ORDINATEUR -->
 
+    <nav class="navigation" aria-label="Navigation principale">
 
-<!-- =========================================================
-     HEADER
-========================================================= -->
+        <div class="container navigation-inner">
 
-<header
-    id="siteHeader"
-    class="site-header"
->
+            <a href="/" class="nav-link-custom">Accueil</a>
 
-<nav class="navbar navbar-expand-lg">
+            <div class="dropdown">
 
-<div class="container">
+                <button class="category-button dropdown-toggle"
+                        type="button"
+                        data-bs-toggle="dropdown"
+                        aria-expanded="false">
 
+                    <i class="fa-solid fa-grip me-2"></i>
+                    Nos catégories
 
-<!-- LOGO -->
+                </button>
 
-<a
-    class="brand"
-    href="/"
-    aria-label="Accueil GafouShop"
->
+                <div class="dropdown-menu mega-menu">
 
-    <img
-        src="https://res.cloudinary.com/dutww5tsg/image/upload/Gafoulog_clxh5l.png"
-        alt="Logo GafouShop"
-    >
+                    <div class="row g-4">
 
-    <span>
+                        <div class="col-md-4">
 
-        <span class="brand-name">
-            GafouShop
-        </span>
+                            <div class="mega-title">
+                                <i class="fa-solid fa-shirt"></i>
+                                Mode
+                            </div>
 
-        <span class="brand-tagline">
-            Élégance · Qualité · Confiance
-        </span>
+                            <a href="{% url 'mode_type' 'homme' %}" class="mega-link">
+                                Mode hommes
+                            </a>
 
-    </span>
+                            <a href="{% url 'mode_type' 'femme' %}" class="mega-link">
+                                Mode femmes
+                            </a>
 
-</a>
+                            <a href="{% url 'mode_type' 'enfant' %}" class="mega-link">
+                                Mode enfants
+                            </a>
 
+                        </div>
 
-<!-- MENU MOBILE -->
+                        <div class="col-md-4">
 
-<button
-    class="navbar-toggler border-0 shadow-none"
-    type="button"
-    data-bs-toggle="collapse"
-    data-bs-target="#mainNavbar"
-    aria-label="Ouvrir le menu"
->
+                            <div class="mega-title">
+                                <i class="fa-solid fa-spa"></i>
+                                Beauté
+                            </div>
 
-    <i class="fa-solid fa-bars-staggered"></i>
+                            <a href="{% url 'beaute_type' 'cosmetique' %}" class="mega-link">
+                                Cosmétiques
+                            </a>
 
-</button>
+                            <a href="{% url 'beaute_type' 'soin' %}" class="mega-link">
+                                Soins et bien-être
+                            </a>
 
+                        </div>
 
-<div
-    class="collapse navbar-collapse gap-lg-3"
-    id="mainNavbar"
->
+                        <div class="col-md-4">
 
+                            <div class="mega-title">
+                                <i class="fa-solid fa-pump-soap"></i>
+                                Hygiène
+                            </div>
 
-<!-- =========================================================
-     CATÉGORIES
-========================================================= -->
+                            <a href="{% url 'hygiene_type' 'corps' %}" class="mega-link">
+                                Soins du corps
+                            </a>
 
-<div class="dropdown ms-lg-3">
+                            <a href="{% url 'hygiene_type' 'sante' %}" class="mega-link">
+                                Santé
+                            </a>
 
-<button
-    class="category-button dropdown-toggle"
-    type="button"
-    data-bs-toggle="dropdown"
->
+                        </div>
 
-    <i class="fa-solid fa-grip me-2"></i>
+                    </div>
 
-    Nos catégories
+                </div>
 
-</button>
+            </div>
 
+            <a href="{% url 'mode' %}" class="nav-link-custom">Mode</a>
 
-<div class="dropdown-menu mega-menu">
+            <a href="{% url 'beaute' %}" class="nav-link-custom">Beauté</a>
 
-<div class="row g-4">
+            <a href="{% url 'hygiene' %}" class="nav-link-custom">Hygiène</a>
 
+            <a href="#contact" class="nav-link-custom">Contact</a>
 
-<!-- MODE -->
+        </div>
 
-<div class="col-md-4">
-
-    <div class="mega-title">
-
-        <i class="fa-solid fa-shirt"></i>
-
-        Mode
-
-    </div>
-
-    <a
-        href="{% url 'mode_type' 'homme' %}"
-        class="mega-link"
-    >
-        Mode hommes
-    </a>
-
-    <a
-        href="{% url 'mode_type' 'femme' %}"
-        class="mega-link"
-    >
-        Mode femmes
-    </a>
-
-    <a
-        href="{% url 'mode_type' 'enfant' %}"
-        class="mega-link"
-    >
-        Mode enfants
-    </a>
-
-</div>
-
-
-<!-- BEAUTÉ -->
-
-<div class="col-md-4">
-
-    <div class="mega-title">
-
-        <i class="fa-solid fa-spa"></i>
-
-        Beauté & bien-être
-
-    </div>
-
-    <a
-        href="{% url 'beaute_type' 'cosmetique' %}"
-        class="mega-link"
-    >
-        Cosmétiques
-    </a>
-
-    <a
-        href="{% url 'beaute_type' 'soin' %}"
-        class="mega-link"
-    >
-        Soins
-    </a>
-
-</div>
-
-
-<!-- HYGIÈNE -->
-
-<div class="col-md-4">
-
-    <div class="mega-title">
-
-        <i class="fa-solid fa-pump-soap"></i>
-
-        Hygiène
-
-    </div>
-
-    <a
-        href="{% url 'hygiene_type' 'corps' %}"
-        class="mega-link"
-    >
-        Soins du corps
-    </a>
-
-    <a
-        href="{% url 'hygiene_type' 'sante' %}"
-        class="mega-link"
-    >
-        Santé
-    </a>
-
-</div>
-
-
-</div>
-
-</div>
-
-</div>
-
-
-<!-- =========================================================
-     RECHERCHE
-========================================================= -->
-
-<form
-    method="GET"
-    action="{% url 'search' %}"
-    class="search-form"
->
-
-    <input
-        type="search"
-        name="q"
-        value="{{ request.GET.q }}"
-        placeholder="Rechercher un produit, une marque..."
-        aria-label="Rechercher"
-    >
-
-    <button
-        type="submit"
-        aria-label="Lancer la recherche"
-    >
-
-        <i class="fa-solid fa-magnifying-glass"></i>
-
-    </button>
-
-</form>
-
-
-<!-- =========================================================
-     COMPTE + PANIER
-========================================================= -->
-
-<div class="header-actions">
-
-
-<!-- COMPTE -->
-
-<div class="dropdown">
-
-<a
-    class="header-action"
-    href="#"
-    role="button"
-    data-bs-toggle="dropdown"
-    aria-label="Mon compte"
->
-
-    <i class="fa-regular fa-user"></i>
-
-</a>
-
-
-<div
-    class="dropdown-menu dropdown-menu-end account-menu"
->
-
-{% if user.is_authenticated and not user.is_staff %}
-
-<div class="px-3 py-2">
-
-    <small class="text-muted">
-        Connecté en tant que
-    </small>
-
-    <div class="fw-bold">
-        {{ user.username }}
-    </div>
-
-</div>
-
-
-<a
-    class="dropdown-item"
-    href="#"
->
-
-    <i class="fa-regular fa-user me-2"></i>
-
-    Mon compte
-
-</a>
-
-
-<a
-    class="dropdown-item"
-    href="{% url 'logout' %}"
->
-
-    <i class="fa-solid fa-arrow-right-from-bracket me-2"></i>
-
-    Déconnexion
-
-</a>
-
-
-{% else %}
-
-
-<a
-    class="dropdown-item"
-    href="{% url 'login' %}"
->
-
-    <i class="fa-solid fa-arrow-right-to-bracket me-2"></i>
-
-    Se connecter
-
-</a>
-
-
-<a
-    class="dropdown-item"
-    href="{% url 'register' %}"
->
-
-    <i class="fa-regular fa-address-card me-2"></i>
-
-    Créer un compte
-
-</a>
-
-
-{% endif %}
-
-</div>
-
-</div>
-
-
-<!-- PANIER -->
-
-<a
-    href="{% url 'cart' %}"
-    class="header-action"
-    aria-label="Voir mon panier"
->
-
-    <i class="fa-solid fa-bag-shopping"></i>
-
-    <span class="cart-count">
-
-        {{ cart_count|default:0 }}
-
-    </span>
-
-</a>
-
-
-</div>
-
-
-</div>
-
-</div>
-
-</nav>
+    </nav>
 
 </header>
 
+<!-- =========================================
+     MENU MOBILE OFFCANVAS
+========================================= -->
 
-<!-- =========================================================
-     ENGAGEMENTS
-========================================================= -->
+<div class="offcanvas offcanvas-start"
+     tabindex="-1"
+     id="mobileMenu"
+     aria-labelledby="mobileMenuTitle">
 
-<section
-    class="trust-row"
-    aria-label="Nos engagements"
->
+    <div class="offcanvas-header border-bottom">
 
-<div class="container trust-grid">
+        <a href="/" class="brand">
 
-<div class="trust-item">
+            <img src="{% static 'images/logoGafou.jpeg' %}" alt="GafouShop">
 
-    <i class="fa-solid fa-circle-check"></i>
+            <span>
+                <span class="brand-name" id="mobileMenuTitle">GafouShop</span>
+                <span class="brand-tagline">Paris</span>
+            </span>
 
-    Produits sélectionnés
+        </a>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="offcanvas"
+                aria-label="Fermer">
+        </button>
+
+    </div>
+
+    <div class="offcanvas-body">
+
+        <a href="/" class="mobile-nav-link">
+            <i class="fa-solid fa-house"></i>
+            Accueil
+        </a>
+
+        <a href="{% url 'mode' %}" class="mobile-nav-link">
+            <i class="fa-solid fa-shirt"></i>
+            Mode
+        </a>
+
+        <div class="ps-4 py-2">
+            <a href="{% url 'mode_type' 'homme' %}" class="mega-link">Hommes</a>
+            <a href="{% url 'mode_type' 'femme' %}" class="mega-link">Femmes</a>
+            <a href="{% url 'mode_type' 'enfant' %}" class="mega-link">Enfants</a>
+        </div>
+
+        <a href="{% url 'beaute' %}" class="mobile-nav-link">
+            <i class="fa-solid fa-spa"></i>
+            Beauté et bien-être
+        </a>
+
+        <div class="ps-4 py-2">
+            <a href="{% url 'beaute_type' 'cosmetique' %}" class="mega-link">Cosmétiques</a>
+            <a href="{% url 'beaute_type' 'soin' %}" class="mega-link">Soins</a>
+        </div>
+
+        <a href="{% url 'hygiene' %}" class="mobile-nav-link">
+            <i class="fa-solid fa-pump-soap"></i>
+            Hygiène
+        </a>
+
+        <div class="ps-4 py-2">
+            <a href="{% url 'hygiene_type' 'corps' %}" class="mega-link">Soins du corps</a>
+            <a href="{% url 'hygiene_type' 'sante' %}" class="mega-link">Santé</a>
+        </div>
+
+        <a href="{% url 'cart' %}" class="mobile-nav-link">
+            <i class="fa-solid fa-bag-shopping"></i>
+            Mon panier ({{ cart_count|default:0 }})
+        </a>
+
+        {% if user.is_authenticated and not user.is_staff %}
+
+            <div class="mobile-nav-link">
+                <i class="fa-regular fa-user"></i>
+                {{ user.username }}
+            </div>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="mobile-nav-link w-100 bg-transparent border-0 text-start">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                    Déconnexion
+                </button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'login' %}" class="mobile-nav-link">
+                <i class="fa-regular fa-user"></i>
+                Connexion
+            </a>
+
+            <a href="{% url 'register' %}" class="mobile-nav-link">
+                <i class="fa-solid fa-user-plus"></i>
+                Créer un compte
+            </a>
+
+        {% endif %}
+
+        <a href="mailto:gafoushop84@gmail.com" class="mobile-nav-link">
+            <i class="fa-solid fa-headset"></i>
+            Assistance
+        </a>
+
+    </div>
 
 </div>
 
+<!-- =========================================
+     NOS ENGAGEMENTS
+========================================= -->
 
-<div class="trust-item">
+<section class="trust-row" aria-label="Nos engagements">
 
-    <i class="fa-solid fa-lock"></i>
+    <div class="container trust-grid">
 
-    Paiement sécurisé
+        <div class="trust-item">
+            <i class="fa-solid fa-award"></i>
+            Produits sélectionnés
+        </div>
 
-</div>
+        <div class="trust-item">
+            <i class="fa-solid fa-lock"></i>
+            Paiement sécurisé
+        </div>
 
+        <div class="trust-item">
+            <i class="fa-solid fa-box"></i>
+            Emballage soigné
+        </div>
 
-<div class="trust-item">
+        <div class="trust-item">
+            <i class="fa-solid fa-headset"></i>
+            Assistance client
+        </div>
 
-    <i class="fa-solid fa-box"></i>
-
-    Emballage soigné
-
-</div>
-
-
-<div class="trust-item">
-
-    <i class="fa-solid fa-comments"></i>
-
-    Service client réactif
-
-</div>
-
-</div>
+    </div>
 
 </section>
 
-
-<!-- =========================================================
+<!-- =========================================
      MESSAGES DJANGO
-========================================================= -->
+========================================= -->
 
 {% if messages %}
 
 <div class="container mt-3">
 
-{% for message in messages %}
+    {% for message in messages %}
 
-<div
-    class="alert alert-success message-alert text-center"
-    role="alert"
->
+        <div class="alert {% if message.tags == 'error' %}alert-danger{% elif message.tags == 'warning' %}alert-warning{% elif message.tags == 'success' %}alert-success{% else %}alert-info{% endif %} alert-dismissible fade show message-alert"
+             role="alert">
 
-    <i class="fa-solid fa-circle-check me-2"></i>
+            {{ message }}
 
-    {{ message }}
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Fermer">
+            </button>
 
-</div>
+        </div>
 
-{% endfor %}
+    {% endfor %}
 
 </div>
 
 {% endif %}
 
-
-<!-- =========================================================
-     CONTENU DES AUTRES PAGES
-========================================================= -->
+<!-- =========================================
+     CONTENU DES PAGES
+========================================= -->
 
 <main class="container main-content">
 
@@ -1885,266 +1593,218 @@ a{
 
 </main>
 
-
-<!-- =========================================================
+<!-- =========================================
      FOOTER
-========================================================= -->
+========================================= -->
 
 <footer class="footer">
 
-<div class="container footer-content">
+    <div class="container footer-top">
 
-<div class="row g-4 g-lg-5">
+        <div class="row g-4 g-lg-5">
 
+            <!-- PRÉSENTATION -->
 
-<!-- PRÉSENTATION -->
+            <div class="col-lg-4">
 
-<div class="col-lg-4">
+                <div class="footer-brand-card">
 
-<div class="footer-brand-card">
+                    <div class="footer-logo">
 
-<div class="footer-logo">
+                        <img src="{% static 'images/logoGafou.jpeg' %}"
+                             alt="GafouShop Paris"
+                             loading="lazy">
 
-    <img
-        src="https://res.cloudinary.com/dutww5tsg/image/upload/Gafoulog_clxh5l.png"
-        alt="GafouShop"
-    >
+                        <div>
+                            <strong>GafouShop</strong>
+                            <small>PARIS</small>
+                        </div>
 
-    <strong>
-        GafouShop
-    </strong>
+                    </div>
 
-</div>
+                    <p>
+                        Découvrez un univers où l'élégance rencontre
+                        la qualité. GafouShop vous propose une sélection
+                        de produits de mode, de beauté et de bien-être.
+                    </p>
 
+                    <p>
+                        Votre satisfaction est au cœur de nos engagements.
+                    </p>
 
-<p>
+                    <div class="payment-list" aria-label="Paiement par carte bancaire">
 
-    Une boutique sérieuse dédiée à la mode,
-    la beauté et au bien-être.
+                        <i class="fa-brands fa-cc-visa" title="Visa"></i>
+                        <i class="fa-brands fa-cc-mastercard" title="Mastercard"></i>
+                        <i class="fa-brands fa-stripe" title="Stripe"></i>
 
-    Nos produits sont sélectionnés avec soin
-    pour vous offrir qualité, confiance
-    et satisfaction.
+                    </div>
 
-</p>
+                </div>
 
+            </div>
 
-<div
-    class="payment-list"
-    aria-label="Moyens de paiement"
->
+            <!-- BOUTIQUE -->
 
-    <i class="fa-brands fa-cc-visa"></i>
+            <div class="col-6 col-lg-2">
 
-    <i class="fa-brands fa-cc-mastercard"></i>
+                <h5 class="footer-title">Boutique</h5>
 
-    <i class="fa-brands fa-paypal"></i>
+                <a href="/" class="footer-link">Accueil</a>
 
-</div>
+                <a href="{% url 'mode' %}" class="footer-link">Mode</a>
 
-</div>
+                <a href="{% url 'beaute' %}" class="footer-link">Beauté</a>
 
-</div>
+                <a href="{% url 'hygiene' %}" class="footer-link">Hygiène</a>
 
+                <a href="{% url 'cart' %}" class="footer-link">Mon panier</a>
 
-<!-- BOUTIQUE -->
+            </div>
 
-<div class="col-6 col-lg-2">
+            <!-- INFORMATIONS -->
 
-<h5 class="footer-title">
-    Boutique
-</h5>
+            <div class="col-6 col-lg-2">
 
-<a
-    class="footer-link"
-    href="{% url 'mode' %}"
->
-    Mode
-</a>
+                <h5 class="footer-title">Informations</h5>
 
-<a
-    class="footer-link"
-    href="{% url 'beaute' %}"
->
-    Beauté
-</a>
+                <a href="{% url 'login' %}" class="footer-link">Mon compte</a>
 
-<a
-    class="footer-link"
-    href="{% url 'hygiene' %}"
->
-    Hygiène
-</a>
+                <a href="{% url 'register' %}" class="footer-link">Inscription</a>
 
-<a
-    class="footer-link"
-    href="/"
->
-    Nouveautés
-</a>
+                <a href="#contact" class="footer-link">Livraison</a>
 
-</div>
+                <a href="#contact" class="footer-link">Retours</a>
 
+                <a href="#contact" class="footer-link">Service client</a>
 
-<!-- INFORMATIONS -->
+            </div>
 
-<div class="col-6 col-lg-2">
+            <!-- CONTACT -->
 
-<h5 class="footer-title">
-    Informations
-</h5>
+            <div class="col-lg-4" id="contact">
 
-<a
-    class="footer-link"
-    href="#"
->
-    À propos
-</a>
+                <h5 class="footer-title">Contact et assistance</h5>
 
-<a
-    class="footer-link"
-    href="#"
->
-    Livraison
-</a>
+                <div class="contact-line">
 
-<a
-    class="footer-link"
-    href="#"
->
-    Retours
-</a>
+                    <i class="fa-solid fa-envelope"></i>
 
-<a
-    class="footer-link"
-    href="#"
->
-    Conditions de vente
-</a>
+                    <a href="mailto:gafoushop84@gmail.com">
+                        gafoushop84@gmail.com
+                    </a>
 
-</div>
+                </div>
 
+                <div class="contact-line">
 
-<!-- CONTACT -->
+                    <i class="fa-solid fa-phone"></i>
 
-<div class="col-lg-4">
+                    <a href="tel:+33608647654">
+                        +33 6 08 64 76 54
+                    </a>
 
-<h5 class="footer-title">
-    Contact et assistance
-</h5>
+                </div>
 
+                <div class="contact-line">
 
-<div class="contact-line">
+                    <i class="fa-solid fa-location-dot"></i>
 
-    <i class="fa-solid fa-envelope"></i>
+                    <span>Paris, France</span>
 
-    <span>
-        gafoushop84@gmail.com
-    </span>
+                </div>
 
-</div>
+                <div class="contact-line">
 
+                    <i class="fa-solid fa-truck-fast"></i>
 
-<div class="contact-line">
+                    <span>Livraison France et international</span>
 
-    <i class="fa-solid fa-phone"></i>
+                </div>
 
-    <span>
-        +33 6 08 64 76 54
-    </span>
+                <div class="contact-line">
 
-</div>
+                    <i class="fa-regular fa-clock"></i>
 
+                    <span>Assistance du lundi au samedi</span>
 
-<div class="contact-line">
+                </div>
 
-    <i class="fa-solid fa-location-dot"></i>
+                <div class="footer-social">
 
-    <span>
-        France · Livraison internationale
-    </span>
+                    <a href="mailto:gafoushop84@gmail.com"
+                       aria-label="Nous contacter par e-mail">
 
-</div>
+                        <i class="fa-regular fa-envelope"></i>
 
+                    </a>
 
-<div class="contact-line">
+                    <a href="tel:+33608647654"
+                       aria-label="Nous appeler">
 
-    <i class="fa-solid fa-clock"></i>
+                        <i class="fa-solid fa-phone"></i>
 
-    <span>
-        Assistance du lundi au samedi
-    </span>
+                    </a>
 
-</div>
+                </div>
 
-</div>
+            </div>
 
-</div>
+        </div>
 
+    </div>
 
-<!-- COPYRIGHT -->
+    <!-- COPYRIGHT -->
 
-<div
-    class="developer-bar d-flex flex-column flex-md-row justify-content-between align-items-center gap-2"
->
+    <div class="developer-bar">
 
-<span>
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 text-center">
 
-    © 2026 GafouShop.
-    Tous droits réservés.
+            <span>
+                © {% now "Y" %} GafouShop Paris.
+                Tous droits réservés.
+            </span>
 
-</span>
+            <span>
 
+                <i class="fa-solid fa-code me-1"></i>
 
-<span>
+                Conception et développement par
 
-    Conception professionnelle par
+                <a href="https://hexaquebec.com"
+                   target="_blank"
+                   rel="noopener noreferrer">
 
-    <a
-        href="https://hexaquebec.com"
-        target="_blank"
-        rel="noopener"
-    >
+                    HexaQuébec
 
-        HexaQuébec
+                </a>
 
-    </a>
+            </span>
 
-</span>
+        </div>
 
-</div>
-
-</div>
+    </div>
 
 </footer>
 
+<!-- =========================================
+     DIAM IA - BOUTON
+========================================= -->
 
-<!-- =========================================================
-     DIAM IA
-========================================================= -->
-
-
-<div
-    class="diam-ai-label"
-    id="diamAiLabel"
->
+<div class="diam-ai-label" id="diamAiLabel">
 
     Diam IA
 
-    <span>
-        Assistant intelligent
-    </span>
+    <span>Votre assistant intelligent</span>
 
 </div>
 
-
-<button
-    type="button"
-    class="diam-ai-launcher"
-    id="diamAiLauncher"
-    aria-label="Ouvrir Diam IA"
-    aria-expanded="false"
->
+<button type="button"
+        class="diam-ai-launcher"
+        id="diamAiLauncher"
+        aria-label="Ouvrir Diam IA"
+        aria-controls="diamAiPanel"
+        aria-expanded="false">
 
     <i class="fa-solid fa-robot"></i>
 
@@ -2152,902 +1812,514 @@ a{
 
 </button>
 
+<!-- =========================================
+     DIAM IA - FENÊTRE
+========================================= -->
 
-<!-- =========================================================
-     FENÊTRE DIAM IA
-========================================================= -->
+<section class="diam-ai-panel"
+         id="diamAiPanel"
+         aria-label="Assistant Diam IA"
+         aria-hidden="true">
 
-<section
-    class="diam-ai-panel"
-    id="diamAiPanel"
-    aria-hidden="true"
->
+    <div class="diam-ai-header">
 
+        <div class="diam-ai-avatar">
 
-<!-- HEADER IA -->
+            <i class="fa-solid fa-robot"></i>
 
-<div class="diam-ai-header">
+        </div>
 
-<div class="diam-ai-avatar">
+        <div class="diam-ai-heading">
 
-    <i class="fa-solid fa-robot"></i>
+            <strong>Diam IA</strong>
 
-</div>
+            <small>Assistant intelligent GafouShop</small>
 
+        </div>
 
-<div class="diam-ai-heading">
+        <button type="button"
+                class="diam-ai-close"
+                id="diamAiClose"
+                aria-label="Fermer Diam IA">
 
-<strong>
+            <i class="fa-solid fa-xmark"></i>
 
-    Diam IA
+        </button>
 
-</strong>
+    </div>
 
+    <div class="diam-powered">
 
-<small>
+        <i class="fa-solid fa-microchip me-1"></i>
 
-    <span class="diam-ai-online"></span>
+        Intelligence artificielle intégrée par
 
-    Assistant GafouShop · IA disponible
+        <strong>HexaQuébec</strong>
 
-</small>
+    </div>
 
-</div>
+    <!-- MESSAGES -->
 
+    <div class="diam-ai-messages"
+         id="diamAiMessages"
+         aria-live="polite">
 
-<button
-    type="button"
-    class="diam-ai-close"
-    id="diamAiClose"
-    aria-label="Fermer Diam IA"
->
+        <div class="diam-message bot">Bonjour et bienvenue chez GafouShop Paris !
 
-    <i class="fa-solid fa-xmark"></i>
+Je suis Diam IA, votre assistant intelligent.
 
-</button>
+Je peux vous accompagner dans vos recherches de produits et répondre à vos questions concernant la mode, la beauté, les commandes, les paiements et la livraison.
 
-</div>
+Comment puis-je vous aider aujourd'hui ?</div>
 
+    </div>
 
-<!-- HEXAQUÉBEC -->
+    <!-- QUESTIONS RAPIDES -->
 
-<div class="diam-powered">
+    <div class="diam-ai-suggestions" id="diamAiSuggestions">
 
-    <i class="fa-solid fa-microchip"></i>
+        <button type="button"
+                class="diam-suggestion"
+                data-question="Quels produits me conseillez-vous ?">
 
-    Intelligence artificielle intégrée par
+            ✨ Conseils produits
 
-    <strong>
-        HexaQuébec
-    </strong>
+        </button>
 
-</div>
+        <button type="button"
+                class="diam-suggestion"
+                data-question="Comment fonctionne la livraison ?">
 
+            🚚 Livraison
 
-<!-- =========================================================
-     MESSAGES
-========================================================= -->
+        </button>
 
-<div
-    class="diam-ai-messages"
-    id="diamAiMessages"
-    aria-live="polite"
->
+        <button type="button"
+                class="diam-suggestion"
+                data-question="Quels moyens de paiement acceptez-vous ?">
 
-<div class="diam-message bot">Bonjour 👋
+            💳 Paiement
 
-Je suis Diam IA, l'assistant intelligent de GafouShop.
+        </button>
 
-Je peux répondre à vos questions concernant les produits, la mode, la beauté, l'hygiène, les commandes, les paiements et la livraison.
+        <button type="button"
+                class="diam-suggestion"
+                data-question="Comment contacter le service client ?">
 
-Comment puis-je vous aider ?</div>
+            🎧 Assistance
 
-</div>
+        </button>
 
+    </div>
 
-<!-- =========================================================
-     QUESTIONS RAPIDES
-========================================================= -->
+    <!-- FORMULAIRE IA -->
 
-<div
-    class="diam-ai-suggestions"
-    id="diamAiSuggestions"
->
+    <form class="diam-ai-compose" id="diamAiForm">
 
+        {% csrf_token %}
 
-<button
-    class="diam-suggestion"
-    type="button"
-    data-question="Quels produits me conseillez-vous ?"
->
+        <textarea class="diam-ai-input"
+                  id="diamAiInput"
+                  rows="1"
+                  maxlength="1500"
+                  placeholder="Posez votre question..."
+                  aria-label="Votre question"
+                  required></textarea>
 
-    ✨ Conseils produits
+        <button class="diam-ai-send"
+                id="diamAiSend"
+                type="submit"
+                aria-label="Envoyer">
 
-</button>
+            <i class="fa-solid fa-paper-plane"></i>
 
+        </button>
 
-<button
-    class="diam-suggestion"
-    type="button"
-    data-question="Comment fonctionne la livraison ?"
->
+    </form>
 
-    🚚 Livraison
+    <div class="diam-ai-note">
 
-</button>
+        Diam IA utilise l'intelligence artificielle.
+        Vérifiez les informations importantes auprès de GafouShop.
 
-
-<button
-    class="diam-suggestion"
-    type="button"
-    data-question="Quels moyens de paiement acceptez-vous ?"
->
-
-    💳 Paiement
-
-</button>
-
-
-<button
-    class="diam-suggestion"
-    type="button"
-    data-question="Comment contacter le service client ?"
->
-
-    🎧 Assistance
-
-</button>
-
-
-</div>
-
-
-<!-- =========================================================
-     FORMULAIRE DIAM IA
-========================================================= -->
-
-<form
-    class="diam-ai-compose"
-    id="diamAiForm"
->
-
-{% csrf_token %}
-
-
-<textarea
-    id="diamAiInput"
-    class="diam-ai-input"
-    rows="1"
-    maxlength="1500"
-    placeholder="Posez votre question à Diam IA..."
-    aria-label="Votre question"
-></textarea>
-
-
-<button
-    class="diam-ai-send"
-    id="diamAiSend"
-    type="submit"
-    aria-label="Envoyer"
->
-
-    <i class="fa-solid fa-paper-plane"></i>
-
-</button>
-
-</form>
-
-
-<div class="diam-ai-note">
-
-    Diam IA utilise l'intelligence artificielle.
-    Vérifiez les informations importantes auprès de GafouShop.
-
-</div>
+    </div>
 
 </section>
 
+<!-- =========================================
+     BOOTSTRAP JAVASCRIPT
+========================================= -->
 
-<!-- =========================================================
-     BOOTSTRAP
-========================================================= -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-<script
-    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-></script>
-
-
-<!-- =========================================================
+<!-- =========================================
      HEADER SCROLL
-========================================================= -->
+========================================= -->
 
 <script>
 
-const siteHeader =
-    document.getElementById("siteHeader");
+document.addEventListener("DOMContentLoaded", function () {
 
+    const header = document.getElementById("siteHeader");
 
-window.addEventListener(
-    "scroll",
-    function(){
+    function updateHeader() {
 
-        if(!siteHeader){
+        if (header) {
+            header.classList.toggle("scrolled", window.scrollY > 20);
+        }
+
+    }
+
+    window.addEventListener("scroll", updateHeader, {
+        passive: true
+    });
+
+    updateHeader();
+
+});
+
+</script>
+
+<!-- =========================================
+     DIAM IA JAVASCRIPT
+========================================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const launcher = document.getElementById("diamAiLauncher");
+    const panel = document.getElementById("diamAiPanel");
+    const closeBtn = document.getElementById("diamAiClose");
+    const label = document.getElementById("diamAiLabel");
+    const form = document.getElementById("diamAiForm");
+    const input = document.getElementById("diamAiInput");
+    const sendBtn = document.getElementById("diamAiSend");
+    const messages = document.getElementById("diamAiMessages");
+    const suggestions = document.getElementById("diamAiSuggestions");
+
+    const endpoint = "{% url 'diam_ia_chat' %}";
+
+    let isSending = false;
+
+    const conversationHistory = [];
+
+    /* =====================================
+       OUVRIR / FERMER
+    ===================================== */
+
+    function setOpen(open) {
+
+        panel.classList.toggle("is-open", open);
+
+        panel.setAttribute("aria-hidden", String(!open));
+
+        launcher.setAttribute("aria-expanded", String(open));
+
+        label.style.visibility = open ? "hidden" : "visible";
+
+        if (open) {
+
+            input.focus();
+
+            scrollBottom();
+
+        } else {
+
+            launcher.focus();
+
+        }
+
+    }
+
+    launcher.addEventListener("click", function () {
+
+        setOpen(!panel.classList.contains("is-open"));
+
+    });
+
+    closeBtn.addEventListener("click", function () {
+
+        setOpen(false);
+
+    });
+
+    /* =====================================
+       SCROLL MESSAGES
+    ===================================== */
+
+    function scrollBottom() {
+
+        messages.scrollTop = messages.scrollHeight;
+
+    }
+
+    /* =====================================
+       AJOUTER UN MESSAGE
+    ===================================== */
+
+    function appendMessage(text, role) {
+
+        const message = document.createElement("div");
+
+        message.className = "diam-message " + role;
+
+        message.textContent = text;
+
+        messages.appendChild(message);
+
+        scrollBottom();
+
+        return message;
+
+    }
+
+    /* =====================================
+       ANIMATION DE CHARGEMENT
+    ===================================== */
+
+    function showTyping() {
+
+        const typing = document.createElement("div");
+
+        typing.className = "diam-message bot";
+
+        typing.innerHTML = `
+            <div class="diam-ai-typing" aria-label="Diam IA prépare sa réponse">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        `;
+
+        messages.appendChild(typing);
+
+        scrollBottom();
+
+        return typing;
+
+    }
+
+    /* =====================================
+       TOKEN CSRF
+    ===================================== */
+
+    function getCSRFToken() {
+
+        const csrfInput = form.querySelector(
+            'input[name="csrfmiddlewaretoken"]'
+        );
+
+        return csrfInput ? csrfInput.value : "";
+
+    }
+
+    /* =====================================
+       ENVOYER UNE QUESTION
+    ===================================== */
+
+    async function askDiam(question) {
+
+        question = String(question || "").trim();
+
+        if (!question || isSending) {
             return;
         }
 
-        if(window.scrollY > 20){
-
-            siteHeader.classList.add(
-                "scrolled"
-            );
-
-        }else{
-
-            siteHeader.classList.remove(
-                "scrolled"
-            );
-
+        if (question.length > 1500) {
+            appendMessage("Votre question est trop longue.", "bot");
+            return;
         }
 
-    },
-    {
-        passive:true
-    }
-);
+        isSending = true;
 
-</script>
+        sendBtn.disabled = true;
 
+        appendMessage(question, "user");
 
-<!-- =========================================================
-     DIAM IA JAVASCRIPT
-========================================================= -->
+        input.value = "";
 
-<script>
+        input.style.height = "auto";
 
-document.addEventListener(
-    "DOMContentLoaded",
-    function(){
+        const typing = showTyping();
 
-        const launcher =
-            document.getElementById(
-                "diamAiLauncher"
-            );
+        try {
 
-        const label =
-            document.getElementById(
-                "diamAiLabel"
-            );
+            const response = await fetch(endpoint, {
 
-        const panel =
-            document.getElementById(
-                "diamAiPanel"
-            );
+                method: "POST",
 
-        const closeBtn =
-            document.getElementById(
-                "diamAiClose"
-            );
+                credentials: "same-origin",
 
-        const form =
-            document.getElementById(
-                "diamAiForm"
-            );
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRFToken": getCSRFToken()
+                },
 
-        const input =
-            document.getElementById(
-                "diamAiInput"
-            );
+                body: JSON.stringify({
+                    message: question,
+                    history: conversationHistory.slice(-10)
+                })
 
-        const sendBtn =
-            document.getElementById(
-                "diamAiSend"
-            );
-
-        const messages =
-            document.getElementById(
-                "diamAiMessages"
-            );
-
-        const suggestions =
-            document.getElementById(
-                "diamAiSuggestions"
-            );
-
-
-        /* =====================================================
-           ROUTE DJANGO
-        ===================================================== */
-
-        const DIAM_ENDPOINT =
-            "{% url 'diam_ia_chat' %}";
-
-
-        /* =====================================================
-           HISTORIQUE
-        ===================================================== */
-
-        const history = [];
-
-
-        /* =====================================================
-           OUVRIR / FERMER
-        ===================================================== */
-
-        function setOpen(open){
-
-            panel.classList.toggle(
-                "is-open",
-                open
-            );
-
-            panel.setAttribute(
-                "aria-hidden",
-                open ? "false" : "true"
-            );
-
-            launcher.setAttribute(
-                "aria-expanded",
-                open ? "true" : "false"
-            );
-
-
-            if(label){
-
-                label.style.display =
-                    open ? "none" : "";
-
-            }
-
-
-            if(open){
-
-                setTimeout(
-                    function(){
-
-                        input.focus();
-
-                    },
-                    150
-                );
-
-                scrollBottom();
-
-            }
-
-        }
-
-
-        /* =====================================================
-           SCROLL
-        ===================================================== */
-
-        function scrollBottom(){
-
-            messages.scrollTop =
-                messages.scrollHeight;
-
-        }
-
-
-        /* =====================================================
-           AJOUTER MESSAGE
-        ===================================================== */
-
-        function appendMessage(
-            text,
-            role
-        ){
-
-            const message =
-                document.createElement(
-                    "div"
-                );
-
-            message.className =
-                "diam-message " + role;
-
-            /*
-             * textContent évite qu'un utilisateur
-             * injecte du HTML dans le chat.
-             */
-
-            message.textContent =
-                text;
-
-            messages.appendChild(
-                message
-            );
-
-            scrollBottom();
-
-            return message;
-
-        }
-
-
-        /* =====================================================
-           DIAM ÉCRIT...
-        ===================================================== */
-
-        function addTyping(){
-
-            const message =
-                document.createElement(
-                    "div"
-                );
-
-            message.className =
-                "diam-message bot";
-
-            message.innerHTML = `
-                <span class="diam-ai-typing">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </span>
-            `;
-
-            messages.appendChild(
-                message
-            );
-
-            scrollBottom();
-
-            return message;
-
-        }
-
-
-        /* =====================================================
-           COOKIE CSRF
-        ===================================================== */
-
-        function getCookie(name){
-
-            let cookieValue =
-                null;
-
-            if(
-                document.cookie &&
-                document.cookie !== ""
-            ){
-
-                const cookies =
-                    document.cookie.split(
-                        ";"
-                    );
-
-                for(
-                    let i = 0;
-                    i < cookies.length;
-                    i++
-                ){
-
-                    const cookie =
-                        cookies[i].trim();
-
-                    if(
-                        cookie.startsWith(
-                            name + "="
-                        )
-                    ){
-
-                        cookieValue =
-                            decodeURIComponent(
-                                cookie.substring(
-                                    name.length + 1
-                                )
-                            );
-
-                        break;
-
-                    }
-
-                }
-
-            }
-
-            return cookieValue;
-
-        }
-
-
-        function getCsrfToken(){
-
-            const csrfInput =
-                form.querySelector(
-                    'input[name="csrfmiddlewaretoken"]'
-                );
-
-            if(
-                csrfInput &&
-                csrfInput.value
-            ){
-
-                return csrfInput.value;
-
-            }
-
-            return (
-                getCookie("csrftoken") || ""
-            );
-
-        }
-
-
-        /* =====================================================
-           ENVOI QUESTION À DJANGO
-           DJANGO APPELLE OPENAI
-        ===================================================== */
-
-        async function askDiam(question){
-
-            const clean =
-                String(
-                    question || ""
-                ).trim();
-
-
-            if(!clean){
-                return;
-            }
-
-
-            /* Message utilisateur */
-
-            appendMessage(
-                clean,
-                "user"
-            );
-
-
-            history.push({
-                role:"user",
-                content:clean
             });
 
+            if (!response.ok) {
 
-            /* Réinitialiser champ */
+                throw new Error("Erreur HTTP : " + response.status);
 
-            input.value = "";
+            }
 
-            input.style.height =
-                "auto";
+            const data = await response.json();
 
+            if (data.error) {
 
-            sendBtn.disabled =
-                true;
+                throw new Error("Erreur du service Diam IA");
 
+            }
 
-            /* Animation attente */
+            const answer =
+                data.reply ||
+                data.response ||
+                data.answer ||
+                data.message;
 
-            const typing =
-                addTyping();
+            if (typeof answer !== "string" || !answer.trim()) {
 
+                throw new Error("Réponse vide ou invalide");
 
-            try{
+            }
 
+            typing.remove();
 
-                const response =
-                    await fetch(
-                        DIAM_ENDPOINT,
-                        {
+            appendMessage(answer, "bot");
 
-                            method:"POST",
+            conversationHistory.push({
+                role: "user",
+                content: question
+            });
 
-                            credentials:
-                                "same-origin",
+            conversationHistory.push({
+                role: "assistant",
+                content: answer
+            });
 
-                            headers:{
+            if (conversationHistory.length > 20) {
 
-                                "Content-Type":
-                                    "application/json",
-
-                                "X-CSRFToken":
-                                    getCsrfToken()
-
-                            },
-
-                            body:
-                                JSON.stringify({
-
-                                    message:
-                                        clean,
-
-                                    history:
-                                        history.slice(-10),
-
-                                    page:{
-
-                                        title:
-                                            document.title,
-
-                                        url:
-                                            window.location.pathname
-
-                                    }
-
-                                })
-
-                        }
-                    );
-
-
-                let data = {};
-
-
-                try{
-
-                    data =
-                        await response.json();
-
-                }catch(error){
-
-                    data = {};
-
-                }
-
-
-                if(
-                    typing &&
-                    typing.isConnected
-                ){
-
-                    typing.remove();
-
-                }
-
-
-                if(!response.ok){
-
-                    throw new Error(
-                        data.error ||
-                        "Erreur serveur Diam IA."
-                    );
-
-                }
-
-
-                const answer =
-                    String(
-                        data.response ||
-                        data.answer ||
-                        data.message ||
-                        ""
-                    ).trim();
-
-
-                if(!answer){
-
-                    throw new Error(
-                        "Diam IA a retourné une réponse vide."
-                    );
-
-                }
-
-
-                /* Afficher vraie réponse OpenAI */
-
-                appendMessage(
-                    answer,
-                    "bot"
+                conversationHistory.splice(
+                    0,
+                    conversationHistory.length - 20
                 );
 
+            }
 
-                history.push({
+        } catch (error) {
 
-                    role:"assistant",
-                    content:answer
+            typing.remove();
 
-                });
+            appendMessage(
+                "Désolé, Diam IA est momentanément indisponible. Veuillez réessayer dans quelques instants ou contacter le service client GafouShop.",
+                "bot"
+            );
 
+            console.error("Diam IA :", error);
 
-                /* Limiter historique */
+        } finally {
 
-                if(history.length > 20){
+            isSending = false;
 
-                    history.splice(
-                        0,
-                        history.length - 20
-                    );
+            sendBtn.disabled = false;
 
-                }
-
-
-            }catch(error){
-
-
-                if(
-                    typing &&
-                    typing.isConnected
-                ){
-
-                    typing.remove();
-
-                }
-
-
-                console.error(
-                    "Diam IA :",
-                    error
-                );
-
-
-                appendMessage(
-
-                    "Désolé, Diam IA est momentanément indisponible. Veuillez réessayer dans quelques instants ou contacter le service client GafouShop.",
-
-                    "bot"
-
-                );
-
-
-            }finally{
-
-
-                sendBtn.disabled =
-                    false;
-
-
+            if (panel.classList.contains("is-open")) {
                 input.focus();
-
             }
 
         }
 
-
-        /* =====================================================
-           OUVRIR
-        ===================================================== */
-
-        launcher.addEventListener(
-            "click",
-            function(){
-
-                const open =
-                    panel.classList.contains(
-                        "is-open"
-                    );
-
-                setOpen(!open);
-
-            }
-        );
-
-
-        /* =====================================================
-           FERMER
-        ===================================================== */
-
-        closeBtn.addEventListener(
-            "click",
-            function(){
-
-                setOpen(false);
-
-            }
-        );
-
-
-        /* =====================================================
-           ENVOYER
-        ===================================================== */
-
-        form.addEventListener(
-            "submit",
-            function(event){
-
-                event.preventDefault();
-
-                askDiam(
-                    input.value
-                );
-
-            }
-        );
-
-
-        /* =====================================================
-           ENTER = ENVOYER
-           SHIFT + ENTER = RETOUR LIGNE
-        ===================================================== */
-
-        input.addEventListener(
-            "keydown",
-            function(event){
-
-                if(
-                    event.key === "Enter" &&
-                    !event.shiftKey
-                ){
-
-                    event.preventDefault();
-
-                    form.requestSubmit();
-
-                }
-
-            }
-        );
-
-
-        /* =====================================================
-           TEXTAREA AUTO
-        ===================================================== */
-
-        input.addEventListener(
-            "input",
-            function(){
-
-                this.style.height =
-                    "auto";
-
-                this.style.height =
-                    Math.min(
-                        this.scrollHeight,
-                        110
-                    ) + "px";
-
-            }
-        );
-
-
-        /* =====================================================
-           QUESTIONS RAPIDES
-        ===================================================== */
-
-        suggestions.addEventListener(
-            "click",
-            function(event){
-
-                const button =
-                    event.target.closest(
-                        "[data-question]"
-                    );
-
-                if(!button){
-                    return;
-                }
-
-                askDiam(
-                    button.dataset.question
-                );
-
-            }
-        );
-
-
-        /* =====================================================
-           ESCAPE
-        ===================================================== */
-
-        document.addEventListener(
-            "keydown",
-            function(event){
-
-                if(
-                    event.key === "Escape" &&
-                    panel.classList.contains(
-                        "is-open"
-                    )
-                ){
-
-                    setOpen(false);
-
-                }
-
-            }
-        );
-
     }
-);
+
+    /* =====================================
+       FORMULAIRE
+    ===================================== */
+
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        askDiam(input.value);
+
+    });
+
+    /* =====================================
+       QUESTIONS RAPIDES
+    ===================================== */
+
+    suggestions.addEventListener("click", function (event) {
+
+        const button = event.target.closest("[data-question]");
+
+        if (button) {
+
+            askDiam(button.dataset.question);
+
+        }
+
+    });
+
+    /* =====================================
+       TOUCHE ENTRÉE
+    ===================================== */
+
+    input.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Enter" &&
+            !event.shiftKey &&
+            !event.isComposing
+        ) {
+
+            event.preventDefault();
+
+            form.requestSubmit();
+
+        }
+
+    });
+
+    /* =====================================
+       REDIMENSIONNER TEXTAREA
+    ===================================== */
+
+    input.addEventListener("input", function () {
+
+        input.style.height = "auto";
+
+        input.style.height =
+            Math.min(input.scrollHeight, 110) + "px";
+
+    });
+
+    /* =====================================
+       FERMER AVEC ESCAPE
+    ===================================== */
+
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Escape" &&
+            panel.classList.contains("is-open")
+        ) {
+
+            setOpen(false);
+
+        }
+
+    });
+
+});
 
 </script>
 
-
-{% block extra_js %}
-{% endblock %}
-
+{% block extra_js %}{% endblock %}
 
 </body>
 </html>

@@ -1,354 +1,2785 @@
+
 {% load static %}
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Livraison & Paiement - GafouShop</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#361010">
 
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Livraison et paiement | GafouShop Paris</title>
+
+    <link rel="icon" href="{% static 'images/logoGafou.jpeg' %}">
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- BOOTSTRAP -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- BOOTSTRAP ICONS -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+          rel="stylesheet">
 
 <style>
-body{
-    background:#f4f6f9;
-    font-family:Arial,sans-serif;
+
+/* =========================================
+   IDENTITÉ VISUELLE GAFOUSHOP PARIS
+========================================= */
+
+:root {
+    --wine: #361010;
+    --wine-dark: #260909;
+    --wine-light: #68292d;
+    --gold: #c5a16a;
+    --gold-dark: #96703e;
+    --gold-light: #ead8ba;
+    --cream: #fbf7f1;
+    --ivory: #fffdf9;
+    --ink: #352725;
+    --muted: #89766e;
+    --border: #e9dfd5;
+    --white: #ffffff;
+    --danger: #b52d40;
+    --success: #166534;
 }
 
-.checkout-container{
-    max-width:1100px;
-    margin:40px auto;
+* {
+    box-sizing: border-box;
 }
 
-.checkout-card{
-    background:white;
-    border-radius:25px;
-    padding:35px;
-    box-shadow:0 5px 25px rgba(0,0,0,0.08);
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    background: var(--cream);
+    color: var(--ink);
+
+    font-family: "DM Sans", sans-serif;
+
+    -webkit-font-smoothing: antialiased;
 }
 
-.title{
-    font-size:32px;
-    font-weight:bold;
-    margin-bottom:10px;
+a {
+    text-decoration: none;
+    transition: .25s ease;
 }
 
-.subtitle{
-    color:#777;
-    margin-bottom:30px;
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+::selection {
+    background: var(--wine);
+    color: white;
+}
+
+/* =========================================
+   BARRE SUPÉRIEURE
+========================================= */
+
+.topbar {
+    padding: 11px 15px;
+
+    background: var(--wine-dark);
+    color: var(--gold-light);
+
+    text-align: center;
+
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.topbar i {
+    margin-right: 7px;
+    color: var(--gold);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.site-header {
+    background: var(--ivory);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+    min-height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+    padding: 12px 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--wine);
+}
+
+.brand:hover {
+    color: var(--wine);
+}
+
+.brand img {
+    width: 60px;
+    height: 60px;
+
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+.brand-name {
+    display: block;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.brand-tagline {
+    display: block;
+
+    margin-top: 7px;
+
+    color: var(--muted);
+
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.back-shop {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 12px 17px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    color: var(--wine);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.back-shop:hover {
+    background: var(--wine);
+    border-color: var(--wine);
+    color: white;
+}
+
+/* =========================================
+   CONTENEUR PRINCIPAL
+========================================= */
+
+.checkout-page {
+    flex: 1;
+
+    padding: 35px 20px 65px;
+
+    background:
+        radial-gradient(
+            circle at 5% 10%,
+            rgba(197,161,106,.12),
+            transparent 35%
+        ),
+        var(--cream);
+}
+
+.checkout-container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* =========================================
+   FIL D'ARIANE
+========================================= */
+
+.checkout-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 25px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.checkout-breadcrumb a {
+    color: var(--muted);
+}
+
+.checkout-breadcrumb a:hover {
+    color: var(--wine);
+}
+
+.checkout-breadcrumb i {
+    color: var(--gold-dark);
+    font-size: 10px;
+}
+
+.checkout-breadcrumb strong {
+    color: var(--wine);
+}
+
+/* =========================================
+   TITRE PRINCIPAL
+========================================= */
+
+.page-heading {
+    margin-bottom: 28px;
+}
+
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 10px;
+
+    color: var(--gold-dark);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.eyebrow::before {
+    content: "";
+
+    width: 30px;
+    height: 1px;
+
+    background: var(--gold);
+}
+
+.page-title {
+    margin: 0 0 10px;
+
+    color: var(--wine);
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 48px;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+.page-subtitle {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   ÉTAPES DE COMMANDE
+========================================= */
+
+.checkout-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 22px;
+    margin-bottom: 30px;
+
+    background: var(--ivory);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.checkout-step {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.step-number {
+    width: 36px;
+    height: 36px;
+
+    flex: 0 0 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    background: var(--cream);
+
+    font-size: 13px;
+}
+
+.checkout-step.completed {
+    color: var(--success);
+}
+
+.checkout-step.completed .step-number {
+    background: #edf8f1;
+    border-color: #cce7d6;
+    color: var(--success);
+}
+
+.checkout-step.active {
+    color: var(--wine);
+}
+
+.checkout-step.active .step-number {
+    background: var(--wine);
+    border-color: var(--wine);
+    color: white;
+}
+
+.step-line {
+    width: 85px;
+    height: 1px;
+
+    margin: 0 25px;
+
+    background: var(--border);
+}
+
+/* =========================================
+   MESSAGES DJANGO
+========================================= */
+
+.checkout-message {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 15px 18px;
+    margin-bottom: 20px;
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    background: var(--ivory);
+    color: var(--wine);
+
+    font-size: 13px;
+}
+
+.message-error {
+    background: #fff0f0;
+    border-color: #f0cccc;
+    color: var(--danger);
+}
+
+.message-success {
+    background: #edf8f1;
+    border-color: #cce7d6;
+    color: var(--success);
+}
+
+.message-warning {
+    background: #fff7e8;
+    border-color: var(--gold-light);
+    color: #94651e;
+}
+
+/* =========================================
+   STRUCTURE DE LA PAGE
+========================================= */
+
+.checkout-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 410px;
+    align-items: start;
+    gap: 28px;
+}
+
+.checkout-card {
+    min-width: 0;
+
+    padding: 30px;
+
+    background: var(--ivory);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    box-shadow: 0 12px 40px rgba(54,16,16,.045);
+}
+
+/* =========================================
+   SECTIONS DU FORMULAIRE
+========================================= */
+
+.form-section {
+    margin-bottom: 30px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-bottom: 25px;
+    padding-bottom: 18px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.section-icon {
+    width: 44px;
+    height: 44px;
+
+    flex: 0 0 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    background: var(--cream);
+    color: var(--gold-dark);
+
+    font-size: 20px;
+}
+
+.section-title {
+    margin: 0 0 4px;
+
+    color: var(--wine);
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.section-description {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   CHAMPS DU FORMULAIRE
+========================================= */
+
+.field-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    color: var(--ink);
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.required {
+    color: var(--danger);
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+
+    left: 15px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: var(--gold-dark);
+
+    font-size: 16px;
+
+    pointer-events: none;
 }
 
 .form-control,
-.form-select{
-    height:55px;
-    border-radius:14px;
+.form-select {
+    width: 100%;
+    min-height: 52px;
+
+    padding: 13px 15px;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    background-color: var(--cream);
+    color: var(--ink);
+
+    font-size: 13px;
+
+    transition: .25s ease;
 }
 
-textarea.form-control{
-    height:auto;
+.input-wrapper .form-control {
+    padding-left: 43px;
 }
 
-label{
-    font-weight:bold;
-    margin-bottom:8px;
+.form-select {
+    padding-right: 35px;
 }
 
-.section-title{
-    font-size:22px;
-    font-weight:bold;
-    margin-bottom:20px;
-    color:#0071dc;
+.form-control::placeholder {
+    color: #a5968e;
+    font-size: 12px;
 }
 
-.order-box{
-    background:#f8fafc;
-    padding:25px;
-    border-radius:20px;
+.form-control:hover,
+.form-select:hover {
+    border-color: #d5c1ac;
 }
 
-.order-item{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:15px;
-    gap:15px;
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--gold);
+
+    background-color: white;
+
+    box-shadow: 0 0 0 3px rgba(197,161,106,.15);
 }
 
-.product-info{
-    flex:1;
+textarea.form-control {
+    min-height: 115px;
+    resize: vertical;
 }
 
-.old-price{
-    text-decoration:line-through;
-    color:#999;
-    font-size:13px;
+.field-help {
+    display: block;
+
+    margin-top: 7px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    line-height: 1.6;
 }
 
-.new-price{
-    color:#0071dc;
-    font-weight:bold;
-    font-size:18px;
+/* =========================================
+   INFORMATION LIVRAISON
+========================================= */
+
+.delivery-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    padding: 16px;
+
+    background: var(--cream);
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
 }
 
-.summary{
-    margin-top:25px;
-    padding-top:20px;
-    border-top:1px solid #ddd;
+.delivery-notice > i {
+    color: var(--gold-dark);
+    font-size: 22px;
 }
 
-.summary h4{
-    font-size:22px;
-    margin-bottom:20px;
-    font-weight:bold;
+.delivery-notice strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--wine);
+    font-size: 12px;
 }
 
-.summary-line{
-    display:flex;
-    justify-content:space-between;
-    margin-bottom:12px;
-    font-size:16px;
+.delivery-notice p {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.8;
 }
 
-.summary-line.total{
-    font-size:22px;
-    font-weight:bold;
-    color:#0071dc;
-    margin-top:15px;
+/* =========================================
+   MODE DE PAIEMENT STRIPE
+========================================= */
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 18px;
+
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+
+    background: var(--cream);
 }
 
-.btn-confirm{
-    width:100%;
-    background:linear-gradient(135deg,#0071dc,#00bfff);
-    border:none;
-    color:white;
-    height:60px;
-    border-radius:16px;
-    font-size:18px;
-    font-weight:bold;
-    transition:0.3s;
+.payment-selected {
+    width: 20px;
+    height: 20px;
+
+    flex: 0 0 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--wine);
+    border-radius: 50%;
 }
 
-.btn-confirm:hover{
-    transform:translateY(-2px);
+.payment-selected::after {
+    content: "";
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 50%;
+
+    background: var(--wine);
 }
 
-.secure-box{
-    background:#e0f2fe;
-    color:#0369a1;
-    padding:15px;
-    border-radius:14px;
-    margin-top:20px;
-    font-size:14px;
+.payment-information {
+    flex: 1;
+    min-width: 0;
 }
 
-@media(max-width:768px){
-    .checkout-card{
-        padding:22px;
+.payment-information strong {
+    display: block;
+
+    color: var(--wine);
+
+    font-size: 13px;
+}
+
+.payment-information small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.stripe-logo {
+    color: #635bff;
+
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+/* =========================================
+   CARTES BANCAIRES
+========================================= */
+
+.payment-methods {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    margin-top: 17px;
+}
+
+.payment-card {
+    min-width: 65px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 10px;
+
+    background: white;
+
+    border: 1px solid var(--border);
+    border-radius: 5px;
+}
+
+.visa-logo {
+    color: #1a1f71;
+
+    font-family: Arial, sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    font-style: italic;
+}
+
+.mastercard-logo {
+    display: flex;
+    align-items: center;
+}
+
+.mastercard-logo span {
+    display: block;
+
+    width: 21px;
+    height: 21px;
+
+    border-radius: 50%;
+}
+
+.mastercard-logo span:first-child {
+    background: #eb001b;
+}
+
+.mastercard-logo span:last-child {
+    margin-left: -8px;
+
+    background: #f79e1b;
+    opacity: .9;
+}
+
+.amex-logo {
+    color: #0077b9;
+
+    font-size: 10px;
+    font-weight: 900;
+    line-height: 1.1;
+    text-align: center;
+}
+
+/* =========================================
+   INFORMATIONS DE SÉCURITÉ
+========================================= */
+
+.secure-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+
+    margin-top: 20px;
+    padding: 17px;
+
+    background: #edf8f1;
+
+    border: 1px solid #cce7d6;
+    border-radius: 7px;
+
+    color: var(--success);
+}
+
+.secure-box > i {
+    font-size: 23px;
+}
+
+.secure-box strong {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-size: 12px;
+}
+
+.secure-box p {
+    margin: 0;
+
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   BOUTON DE PAIEMENT
+========================================= */
+
+.btn-confirm {
+    width: 100%;
+    min-height: 58px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 16px 20px;
+    margin-top: 25px;
+
+    border: 1px solid var(--wine);
+    border-radius: 7px;
+
+    background: var(--wine);
+    color: white;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    box-shadow: 0 10px 25px rgba(54,16,16,.15);
+
+    transition: .25s ease;
+}
+
+.btn-confirm:hover:not(:disabled) {
+    background: var(--wine-light);
+    border-color: var(--wine-light);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 15px 35px rgba(54,16,16,.22);
+}
+
+.btn-confirm:disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.btn-confirm i {
+    font-size: 19px;
+}
+
+.payment-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    margin-top: 15px;
+
+    color: var(--muted);
+
+    text-align: center;
+
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.payment-note i {
+    color: var(--gold-dark);
+}
+
+/* =========================================
+   RÉCAPITULATIF DE COMMANDE
+========================================= */
+
+.order-sidebar {
+    position: sticky;
+    top: 25px;
+}
+
+.order-box {
+    overflow: hidden;
+
+    background: var(--ivory);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    box-shadow: 0 15px 45px rgba(54,16,16,.07);
+}
+
+.order-header {
+    padding: 25px;
+
+    background: var(--wine);
+    color: white;
+}
+
+.order-header-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 8px;
+
+    color: var(--gold-light);
+
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.order-header h2 {
+    margin: 0;
+
+    color: white;
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.order-body {
+    padding: 23px;
+}
+
+.order-count {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 15px;
+    padding-bottom: 14px;
+
+    border-bottom: 1px solid var(--border);
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.order-count strong {
+    color: var(--wine);
+}
+
+/* =========================================
+   PRODUITS DE LA COMMANDE
+========================================= */
+
+.order-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+
+    padding: 17px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.product-image-wrapper {
+    position: relative;
+
+    width: 75px;
+    height: 90px;
+
+    flex: 0 0 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    background: var(--cream);
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+
+    padding: 5px;
+
+    object-fit: contain;
+}
+
+.image-placeholder {
+    color: var(--gold-dark);
+    font-size: 25px;
+}
+
+.quantity-badge {
+    position: absolute;
+
+    top: -7px;
+    right: -7px;
+
+    min-width: 23px;
+    height: 23px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 0 5px;
+
+    border: 2px solid var(--ivory);
+    border-radius: 50px;
+
+    background: var(--wine);
+    color: white;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.product-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.product-category {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--gold-dark);
+
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.product-name {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--wine);
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    overflow-wrap: anywhere;
+}
+
+.product-quantity {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+.product-price {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.old-price {
+    color: var(--muted);
+
+    font-size: 11px;
+    text-decoration: line-through;
+}
+
+.promo-price {
+    color: var(--danger);
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.normal-price {
+    color: var(--wine);
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.promo-label {
+    padding: 3px 6px;
+
+    border: 1px solid #f0cccc;
+    border-radius: 3px;
+
+    background: #fff0f0;
+    color: var(--danger);
+
+    font-size: 8px;
+    font-weight: 700;
+}
+
+.item-total {
+    margin-top: 9px;
+
+    color: var(--wine);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* =========================================
+   TOTAL DE LA COMMANDE
+========================================= */
+
+.summary {
+    margin-top: 18px;
+}
+
+.summary-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid var(--border);
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.summary-line strong {
+    color: var(--wine);
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.summary-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 23px 0 10px;
+}
+
+.total-label {
+    color: var(--wine);
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.total-price {
+    color: var(--wine);
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 35px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.currency-label {
+    margin-bottom: 15px;
+
+    color: var(--muted);
+
+    text-align: right;
+    font-size: 10px;
+}
+
+/* =========================================
+   GARANTIES ET ASSISTANCE
+========================================= */
+
+.order-benefits {
+    padding: 20px 0 0;
+
+    border-top: 1px solid var(--border);
+}
+
+.order-benefit {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-bottom: 15px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+.order-benefit:last-child {
+    margin-bottom: 0;
+}
+
+.order-benefit i {
+    color: var(--gold-dark);
+    font-size: 18px;
+}
+
+.support-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    margin-top: 17px;
+    padding: 20px;
+
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    background: var(--ivory);
+}
+
+.support-icon {
+    width: 43px;
+    height: 43px;
+
+    flex: 0 0 43px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    background: var(--cream);
+    color: var(--gold-dark);
+
+    font-size: 21px;
+}
+
+.support-card strong {
+    display: block;
+
+    margin-bottom: 5px;
+
+    color: var(--wine);
+
+    font-size: 12px;
+}
+
+.support-card small {
+    display: block;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   PANIER VIDE
+========================================= */
+
+.empty-checkout {
+    max-width: 700px;
+
+    margin: 30px auto;
+    padding: 60px 25px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: var(--ivory);
+
+    text-align: center;
+}
+
+.empty-checkout > i {
+    color: var(--gold-dark);
+    font-size: 55px;
+}
+
+.empty-checkout h2 {
+    margin: 20px 0 12px;
+
+    color: var(--wine);
+
+    font-family: "Cormorant Garamond", serif;
+    font-size: 36px;
+}
+
+.empty-checkout p {
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.empty-checkout .btn-confirm {
+    max-width: 280px;
+    margin: 25px auto 0;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.site-footer {
+    padding: 25px 15px;
+
+    background: var(--wine-dark);
+    color: #d0bdb4;
+
+    font-size: 11px;
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.site-footer a {
+    color: var(--gold-light);
+    font-weight: 600;
+}
+
+.site-footer a:hover {
+    color: white;
+}
+
+/* =========================================
+   TABLETTE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .checkout-layout {
+        grid-template-columns: minmax(0, 1fr) 350px;
+        gap: 20px;
     }
 
-    .title{
-        font-size:26px;
+    .checkout-card {
+        padding: 23px;
     }
+
+    .order-body {
+        padding: 20px;
+    }
+
 }
+
+@media (max-width: 900px) {
+
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .order-sidebar {
+        position: static;
+    }
+
+    .step-line {
+        width: 45px;
+        margin: 0 15px;
+    }
+
+}
+
+/* =========================================
+   TÉLÉPHONE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .checkout-page {
+        padding: 20px 12px 35px;
+    }
+
+    .header-inner {
+        min-height: 70px;
+        padding: 10px 12px;
+    }
+
+    .brand img {
+        width: 45px;
+        height: 45px;
+    }
+
+    .brand-name {
+        font-size: 24px;
+    }
+
+    .brand-tagline {
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .back-shop {
+        padding: 10px;
+        font-size: 10px;
+    }
+
+    .page-title {
+        font-size: 36px;
+    }
+
+    .page-subtitle {
+        font-size: 12px;
+    }
+
+    .checkout-steps {
+        padding: 17px 8px;
+        margin-bottom: 20px;
+    }
+
+    .checkout-step {
+        flex-direction: column;
+        gap: 7px;
+
+        font-size: 10px;
+        text-align: center;
+    }
+
+    .step-number {
+        width: 31px;
+        height: 31px;
+
+        flex-basis: 31px;
+    }
+
+    .step-line {
+        flex: 1;
+
+        min-width: 12px;
+        max-width: 45px;
+
+        margin: 0 10px 15px;
+    }
+
+    .checkout-card {
+        padding: 18px 15px;
+        border-radius: 9px;
+    }
+
+    .section-title {
+        font-size: 24px;
+    }
+
+    .section-icon {
+        width: 38px;
+        height: 38px;
+
+        flex-basis: 38px;
+
+        font-size: 17px;
+    }
+
+    .form-control,
+    .form-select {
+        font-size: 16px;
+    }
+
+    .form-control::placeholder {
+        font-size: 12px;
+    }
+
+    .payment-option {
+        padding: 14px 10px;
+        gap: 9px;
+    }
+
+    .stripe-logo {
+        font-size: 22px;
+    }
+
+    .btn-confirm {
+        padding: 15px 10px;
+        font-size: 12px;
+    }
+
+    .order-header {
+        padding: 20px;
+    }
+
+    .order-body {
+        padding: 17px;
+    }
+
+    .total-price {
+        font-size: 31px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .back-shop span {
+        display: none;
+    }
+
+    .page-title {
+        font-size: 31px;
+    }
+
+    .checkout-card {
+        padding: 15px 12px;
+    }
+
+}
+
+/* =========================================
+   ACCESSIBILITÉ
+========================================= */
+
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--gold-dark);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+}
+
 </style>
 
 </head>
 
 <body>
 
-<div class="container checkout-container">
+<!-- =========================================
+     BARRE SUPÉRIEURE
+========================================= -->
 
-    <div class="checkout-card">
+<div class="topbar">
 
-        <div class="row g-4">
+    <i class="bi bi-shield-lock"></i>
 
-            <!-- FORMULAIRE -->
-            <div class="col-lg-7">
+    GAFOUSHOP PARIS — ESPACE DE COMMANDE
 
-                <h1 class="title">
-                    Livraison & Paiement
-                </h1>
+</div>
 
-                <p class="subtitle">
-                    Remplissez vos informations avant le paiement sécurisé Stripe.
-                </p>
+<!-- =========================================
+     HEADER
+========================================= -->
 
-                <form method="POST">
-                    {% csrf_token %}
+<header class="site-header">
 
-                    <div class="section-title">
-                        Informations client
-                    </div>
+    <div class="container header-inner">
 
-                    <div class="row">
+        <a href="{% url 'home' %}" class="brand">
 
-                        <div class="col-md-6 mb-4">
-                            <label>Prénom</label>
-                            <input type="text" name="prenom" class="form-control" required>
-                        </div>
+            <img src="{% static 'images/logoGafou.jpeg' %}"
+                 alt="Logo GafouShop Paris">
 
-                        <div class="col-md-6 mb-4">
-                            <label>Nom</label>
-                            <input type="text" name="nom" class="form-control" required>
-                        </div>
+            <span>
 
-                    </div>
+                <span class="brand-name">
+                    GafouShop
+                </span>
 
-                    <div class="mb-4">
-                        <label>Adresse courriel</label>
-                        <input type="email" name="email" class="form-control" required>
-                    </div>
+                <span class="brand-tagline">
+                    Paris · France
+                </span>
 
-                    <div class="row">
+            </span>
 
-                        <div class="col-md-4 mb-4">
-                            <label>Indicatif pays</label>
+        </a>
 
-                            <select name="indicatif" class="form-select" required>
-                                <option value="+1">🇨🇦 Canada (+1)</option>
-                                <option value="+1">🇺🇸 USA (+1)</option>
-                                <option value="+33">🇫🇷 France (+33)</option>
-                                <option value="+32">🇧🇪 Belgique (+32)</option>
-                                <option value="+41">🇨🇭 Suisse (+41)</option>
-                                <option value="+223">🇲🇱 Mali (+223)</option>
-                                <option value="+225">🇨🇮 Côte d’Ivoire (+225)</option>
-                                <option value="+224">🇬🇳 Guinée (+224)</option>
-                                <option value="+221">🇸🇳 Sénégal (+221)</option>
-                                <option value="+212">🇲🇦 Maroc (+212)</option>
-                                <option value="+213">🇩🇿 Algérie (+213)</option>
-                                <option value="+216">🇹🇳 Tunisie (+216)</option>
-                            </select>
-                        </div>
+        <a href="{% url 'home' %}" class="back-shop">
 
-                        <div class="col-md-8 mb-4">
-                            <label>Numéro de téléphone</label>
-                            <input type="text" name="telephone" class="form-control" required>
-                        </div>
+            <i class="bi bi-arrow-left"></i>
 
-                    </div>
+            <span>Retour à la boutique</span>
 
-                    <div class="mb-4">
-                        <label>Pays</label>
+        </a>
 
-                        <select name="pays" class="form-select" required>
-                            <option>Canada</option>
-                            <option>France</option>
-                            <option>Belgique</option>
-                            <option>Suisse</option>
-                            <option>États-Unis</option>
-                            <option>Mali</option>
-                            <option>Sénégal</option>
-                            <option>Guinée</option>
-                            <option>Côte d’Ivoire</option>
-                            <option>Maroc</option>
-                            <option>Algérie</option>
-                            <option>Tunisie</option>
-                        </select>
-                    </div>
+    </div>
 
-                    <div class="mb-4">
-                        <label>Adresse de livraison</label>
-                        <textarea name="adresse" class="form-control" rows="4" required></textarea>
-                    </div>
+</header>
 
-                    <div class="secure-box">
-                        🔒 Paiement 100% sécurisé avec Stripe.<br>
-                        💳 Visa, Mastercard et American Express acceptées.<br>
-                        📧 Un reçu sera envoyé automatiquement à votre adresse courriel après paiement.
-                    </div>
+<!-- =========================================
+     PAGE PRINCIPALE
+========================================= -->
 
-                    <br>
+<main class="checkout-page">
 
-                    <button type="submit" class="btn-confirm">
-                        💳 Confirmer la commande et payer avec Stripe
-                    </button>
+    <div class="checkout-container">
 
-                </form>
+        <!-- FIL D'ARIANE -->
+
+        <nav class="checkout-breadcrumb"
+             aria-label="Fil d'Ariane">
+
+            <a href="{% url 'home' %}">
+
+                <i class="bi bi-house-door"></i>
+
+                Accueil
+
+            </a>
+
+            <i class="bi bi-chevron-right"></i>
+
+            <strong>Livraison et paiement</strong>
+
+        </nav>
+
+        <!-- TITRE -->
+
+        <div class="page-heading">
+
+            <div class="eyebrow">
+                Finaliser votre commande
+            </div>
+
+            <h1 class="page-title">
+                Livraison & Paiement
+            </h1>
+
+            <p class="page-subtitle">
+
+                Renseignez vos coordonnées de livraison
+                avant de procéder au paiement de votre commande.
+
+            </p>
+
+        </div>
+
+        <!-- =================================
+             ÉTAPES
+        ================================== -->
+
+        <div class="checkout-steps">
+
+            <div class="checkout-step completed">
+
+                <span class="step-number">
+
+                    <i class="bi bi-check-lg"></i>
+
+                </span>
+
+                <span>Mon panier</span>
 
             </div>
 
-            <!-- RÉSUMÉ -->
-            <div class="col-lg-5">
+            <div class="step-line"></div>
 
-                <div class="order-box">
+            <div class="checkout-step active"
+                 aria-current="step">
 
-                    <div class="section-title">
-                        Résumé de commande
-                    </div>
+                <span class="step-number">02</span>
 
-                    {% for item in cart_items %}
+                <span>Livraison</span>
 
-                    <div class="order-item">
+            </div>
 
-                        <div class="product-info">
-                            <strong>{{ item.product.nom }}</strong>
-                            <br>
-                            Quantité : x{{ item.quantity }}
-                        </div>
+            <div class="step-line"></div>
 
-                        <div>
-                            {% if item.product.prix_promo %}
-                                <div class="old-price">
-                                    {{ item.product.prix|floatformat:2 }} CAD
-                                </div>
+            <div class="checkout-step">
 
-                                <div class="new-price">
-                                    {{ item.product.prix_promo|floatformat:2 }} CAD
-                                </div>
-                            {% else %}
-                                <div class="new-price">
-                                    {{ item.product.prix|floatformat:2 }} CAD
-                                </div>
-                            {% endif %}
-                        </div>
+                <span class="step-number">03</span>
 
-                    </div>
-
-                    {% empty %}
-
-                    <p>Aucun produit dans le panier.</p>
-
-                    {% endfor %}
-
-                    <div class="summary">
-
-                        <h4>📦 Résumé commande</h4>
-
-                        <div class="summary-line">
-                            <span>Produits</span>
-                            <span>{{ cart_items|length }}</span>
-                        </div>
-
-                        <div class="summary-line">
-                            <span>Sous-total</span>
-                            <span>{{ final_total|floatformat:2 }} CAD</span>
-                        </div>
-
-                        <div class="summary-line total">
-                            <span>Total</span>
-                            <span>{{ final_total|floatformat:2 }} CAD</span>
-                        </div>
-
-                    </div>
-
-                    <div class="secure-box mt-4">
-                        🔒 Paiement protégé par Stripe<br><br>
-                        ✔ Reçu Stripe envoyé automatiquement<br>
-                        ✔ Confirmation de commande immédiate<br>
-                        ✔ Traitement rapide de votre commande<br>
-                        ✔ Livraison à l'adresse indiquée
-                    </div>
-
-                </div>
+                <span>Paiement</span>
 
             </div>
 
         </div>
 
+        <!-- =================================
+             MESSAGES DJANGO
+        ================================== -->
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="checkout-message
+                    {% if 'error' in message.tags %}
+                        message-error
+                    {% elif 'success' in message.tags %}
+                        message-success
+                    {% elif 'warning' in message.tags %}
+                        message-warning
+                    {% endif %}"
+                    role="alert">
+
+                    <i class="bi bi-info-circle"></i>
+
+                    <span>{{ message }}</span>
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+        {% if error %}
+
+            <div class="checkout-message message-error"
+                 role="alert">
+
+                <i class="bi bi-exclamation-circle"></i>
+
+                <span>{{ error }}</span>
+
+            </div>
+
+        {% endif %}
+
+        {% if cart_items %}
+
+        <div class="checkout-layout">
+
+            <!-- =============================
+                 FORMULAIRE DE COMMANDE
+            ============================== -->
+
+            <section class="checkout-card">
+
+                <form method="POST" id="checkoutForm">
+
+                    {% csrf_token %}
+
+                    <!-- =====================
+                         INFORMATIONS CLIENT
+                    ====================== -->
+
+                    <div class="form-section">
+
+                        <div class="section-heading">
+
+                            <div class="section-icon">
+
+                                <i class="bi bi-person"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h2 class="section-title">
+
+                                    Informations personnelles
+
+                                </h2>
+
+                                <p class="section-description">
+
+                                    Renseignez les coordonnées
+                                    du destinataire de la commande.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="row">
+
+                            <!-- PRÉNOM -->
+
+                            <div class="col-md-6 field-group">
+
+                                <label for="prenom"
+                                       class="form-label">
+
+                                    Prénom
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="bi bi-person input-icon"></i>
+
+                                    <input
+                                        type="text"
+                                        id="prenom"
+                                        name="prenom"
+                                        class="form-control"
+                                        placeholder="Votre prénom"
+                                        value="{{ request.POST.prenom|default:request.user.first_name }}"
+                                        autocomplete="given-name"
+                                        maxlength="150"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+                            <!-- NOM -->
+
+                            <div class="col-md-6 field-group">
+
+                                <label for="nom"
+                                       class="form-label">
+
+                                    Nom
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="bi bi-person input-icon"></i>
+
+                                    <input
+                                        type="text"
+                                        id="nom"
+                                        name="nom"
+                                        class="form-control"
+                                        placeholder="Votre nom"
+                                        value="{{ request.POST.nom|default:request.user.last_name }}"
+                                        autocomplete="family-name"
+                                        maxlength="150"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- EMAIL -->
+
+                        <div class="field-group">
+
+                            <label for="email"
+                                   class="form-label">
+
+                                Adresse e-mail
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <div class="input-wrapper">
+
+                                <i class="bi bi-envelope input-icon"></i>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    class="form-control"
+                                    placeholder="exemple@email.com"
+                                    value="{{ request.POST.email|default:request.user.email }}"
+                                    autocomplete="email"
+                                    required
+                                >
+
+                            </div>
+
+                            <small class="field-help">
+
+                                Cette adresse sera utilisée
+                                pour les informations relatives
+                                à votre commande.
+
+                            </small>
+
+                        </div>
+
+                        <!-- TÉLÉPHONE -->
+
+                        <div class="row">
+
+                            <div class="col-sm-5 field-group">
+
+                                <label for="indicatif"
+                                       class="form-label">
+
+                                    Indicatif
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <select
+                                    name="indicatif"
+                                    id="indicatif"
+                                    class="form-select"
+                                    data-selected="{{ request.POST.indicatif|default:'+33' }}"
+                                    autocomplete="tel-country-code"
+                                    required
+                                >
+
+                                    <option value="+33">
+                                        🇫🇷 France (+33)
+                                    </option>
+
+                                    <option value="+32">
+                                        🇧🇪 Belgique (+32)
+                                    </option>
+
+                                    <option value="+41">
+                                        🇨🇭 Suisse (+41)
+                                    </option>
+
+                                    <option value="+1">
+                                        🇨🇦 Canada / USA (+1)
+                                    </option>
+
+                                    <option value="+223">
+                                        🇲🇱 Mali (+223)
+                                    </option>
+
+                                    <option value="+225">
+                                        🇨🇮 Côte d'Ivoire (+225)
+                                    </option>
+
+                                    <option value="+224">
+                                        🇬🇳 Guinée (+224)
+                                    </option>
+
+                                    <option value="+221">
+                                        🇸🇳 Sénégal (+221)
+                                    </option>
+
+                                    <option value="+212">
+                                        🇲🇦 Maroc (+212)
+                                    </option>
+
+                                    <option value="+213">
+                                        🇩🇿 Algérie (+213)
+                                    </option>
+
+                                    <option value="+216">
+                                        🇹🇳 Tunisie (+216)
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-sm-7 field-group">
+
+                                <label for="telephone"
+                                       class="form-label">
+
+                                    Numéro de téléphone
+                                    <span class="required">*</span>
+
+                                </label>
+
+                                <div class="input-wrapper">
+
+                                    <i class="bi bi-telephone input-icon"></i>
+
+                                    <input
+                                        type="tel"
+                                        id="telephone"
+                                        name="telephone"
+                                        class="form-control"
+                                        placeholder="6 12 34 56 78"
+                                        value="{{ request.POST.telephone|default:'' }}"
+                                        autocomplete="tel-national"
+                                        maxlength="30"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- =====================
+                         ADRESSE DE LIVRAISON
+                    ====================== -->
+
+                    <div class="form-section">
+
+                        <div class="section-heading">
+
+                            <div class="section-icon">
+
+                                <i class="bi bi-geo-alt"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h2 class="section-title">
+
+                                    Adresse de livraison
+
+                                </h2>
+
+                                <p class="section-description">
+
+                                    Indiquez l'adresse complète
+                                    de réception de votre commande.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <!-- PAYS -->
+
+                        <div class="field-group">
+
+                            <label for="pays"
+                                   class="form-label">
+
+                                Pays de livraison
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <select
+                                name="pays"
+                                id="pays"
+                                class="form-select"
+                                data-selected="{{ request.POST.pays|default:'France' }}"
+                                autocomplete="country-name"
+                                required
+                            >
+
+                                <option value="France">
+                                    🇫🇷 France
+                                </option>
+
+                                <option value="Belgique">
+                                    🇧🇪 Belgique
+                                </option>
+
+                                <option value="Suisse">
+                                    🇨🇭 Suisse
+                                </option>
+
+                                <option value="Canada">
+                                    🇨🇦 Canada
+                                </option>
+
+                                <option value="États-Unis">
+                                    🇺🇸 États-Unis
+                                </option>
+
+                                <option value="Mali">
+                                    🇲🇱 Mali
+                                </option>
+
+                                <option value="Sénégal">
+                                    🇸🇳 Sénégal
+                                </option>
+
+                                <option value="Guinée">
+                                    🇬🇳 Guinée
+                                </option>
+
+                                <option value="Côte d’Ivoire">
+                                    🇨🇮 Côte d'Ivoire
+                                </option>
+
+                                <option value="Maroc">
+                                    🇲🇦 Maroc
+                                </option>
+
+                                <option value="Algérie">
+                                    🇩🇿 Algérie
+                                </option>
+
+                                <option value="Tunisie">
+                                    🇹🇳 Tunisie
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <!-- ADRESSE -->
+
+                        <div class="field-group">
+
+                            <label for="adresse"
+                                   class="form-label">
+
+                                Adresse complète
+                                <span class="required">*</span>
+
+                            </label>
+
+                            <textarea
+                                name="adresse"
+                                id="adresse"
+                                class="form-control"
+                                rows="4"
+                                placeholder="Numéro et nom de rue, appartement, code postal, ville..."
+                                autocomplete="street-address"
+                                required
+                            >{{ request.POST.adresse|default:'' }}</textarea>
+
+                            <small class="field-help">
+
+                                Exemple : 25 rue de Paris,
+                                appartement 4, 75001 Paris.
+
+                            </small>
+
+                        </div>
+
+                        <div class="delivery-notice">
+
+                            <i class="bi bi-truck"></i>
+
+                            <div>
+
+                                <strong>
+
+                                    Informations de livraison
+
+                                </strong>
+
+                                <p>
+
+                                    Vérifiez attentivement votre
+                                    adresse et votre numéro de
+                                    téléphone avant de poursuivre.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- =====================
+                         MODE DE PAIEMENT
+                    ====================== -->
+
+                    <div class="form-section">
+
+                        <div class="section-heading">
+
+                            <div class="section-icon">
+
+                                <i class="bi bi-credit-card"></i>
+
+                            </div>
+
+                            <div>
+
+                                <h2 class="section-title">
+
+                                    Mode de paiement
+
+                                </h2>
+
+                                <p class="section-description">
+
+                                    Paiement en ligne en euros.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="payment-option">
+
+                            <div class="payment-selected"></div>
+
+                            <div class="payment-information">
+
+                                <strong>
+
+                                    Carte bancaire
+
+                                </strong>
+
+                                <small>
+
+                                    Paiement traité par Stripe.
+
+                                </small>
+
+                            </div>
+
+                            <span class="stripe-logo">
+
+                                stripe
+
+                            </span>
+
+                        </div>
+
+                        <!-- CARTES BANCAIRES -->
+
+                        <div class="payment-methods">
+
+                            <div class="payment-card"
+                                 aria-label="Visa">
+
+                                <span class="visa-logo">
+                                    VISA
+                                </span>
+
+                            </div>
+
+                            <div class="payment-card"
+                                 aria-label="Mastercard">
+
+                                <div class="mastercard-logo">
+
+                                    <span></span>
+                                    <span></span>
+
+                                </div>
+
+                            </div>
+
+                            <div class="payment-card"
+                                 aria-label="American Express">
+
+                                <span class="amex-logo">
+
+                                    AMERICAN<br>EXPRESS
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <!-- SÉCURITÉ -->
+
+                        <div class="secure-box">
+
+                            <i class="bi bi-shield-lock"></i>
+
+                            <div>
+
+                                <strong>
+
+                                    Protection de votre paiement
+
+                                </strong>
+
+                                <p>
+
+                                    Vous serez redirigé vers
+                                    l'interface de paiement Stripe
+                                    pour renseigner vos informations
+                                    bancaires.
+
+                                    GafouShop ne vous demande
+                                    aucune donnée de carte bancaire
+                                    sur cette page.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- BOUTON DE PAIEMENT -->
+
+                    <button
+                        type="submit"
+                        class="btn-confirm"
+                        id="confirmButton"
+                    >
+
+                        <i class="bi bi-lock"></i>
+
+                        <span>
+
+                            Payer {{ final_total|floatformat:2 }} €
+
+                        </span>
+
+                        <i class="bi bi-arrow-right ms-auto"></i>
+
+                    </button>
+
+                    <div class="payment-note">
+
+                        <i class="bi bi-shield-check"></i>
+
+                        Vous allez poursuivre votre paiement
+                        sur Stripe.
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- =============================
+                 RÉSUMÉ DE COMMANDE
+            ============================== -->
+
+            <aside class="order-sidebar">
+
+                <div class="order-box">
+
+                    <div class="order-header">
+
+                        <div class="order-header-label">
+
+                            <i class="bi bi-bag-check"></i>
+
+                            Votre sélection
+
+                        </div>
+
+                        <h2>
+
+                            Récapitulatif
+
+                        </h2>
+
+                    </div>
+
+                    <div class="order-body">
+
+                        <div class="order-count">
+
+                            <span>
+
+                                Articles sélectionnés
+
+                            </span>
+
+                            <strong>
+
+                                {{ cart_items|length }}
+                                référence{{ cart_items|length|pluralize }}
+
+                            </strong>
+
+                        </div>
+
+                        <!-- =================
+                             LISTE DES PRODUITS
+                        ================== -->
+
+                        {% for item in cart_items %}
+
+                            {% if item.product %}
+
+                                {% include "includes/checkout_item.html" with produit=item.product categorie="Collection GafouShop" %}
+
+                            {% elif item.mode %}
+
+                                {% include "includes/checkout_item.html" with produit=item.mode categorie="Mode et accessoires" %}
+
+                            {% elif item.beaute %}
+
+                                {% include "includes/checkout_item.html" with produit=item.beaute categorie="Beauté et soins" %}
+
+                            {% elif item.hygiene %}
+
+                                {% include "includes/checkout_item.html" with produit=item.hygiene categorie="Hygiène et bien-être" %}
+
+                            {% else %}
+
+                                <div class="order-item">
+
+                                    <span>Produit indisponible</span>
+
+                                </div>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                        <!-- =================
+                             TOTAL
+                        ================== -->
+
+                        <div class="summary">
+
+                            <div class="summary-line">
+
+                                <span>Références</span>
+
+                                <strong>
+
+                                    {{ cart_items|length }}
+
+                                </strong>
+
+                            </div>
+
+                            <div class="summary-line">
+
+                                <span>
+
+                                    Montant de la commande
+
+                                </span>
+
+                                <strong>
+
+                                    {{ final_total|floatformat:2 }} €
+
+                                </strong>
+
+                            </div>
+
+                            <div class="summary-total">
+
+                                <span class="total-label">
+
+                                    Total à payer
+
+                                </span>
+
+                                <span class="total-price">
+
+                                    {{ final_total|floatformat:2 }} €
+
+                                </span>
+
+                            </div>
+
+                            <div class="currency-label">
+
+                                Devise : EUR — Euro
+
+                            </div>
+
+                        </div>
+
+                        <!-- AVANTAGES -->
+
+                        <div class="order-benefits">
+
+                            <div class="order-benefit">
+
+                                <i class="bi bi-shield-check"></i>
+
+                                Paiement via Stripe
+
+                            </div>
+
+                            <div class="order-benefit">
+
+                                <i class="bi bi-envelope-check"></i>
+
+                                Informations de commande par e-mail
+
+                            </div>
+
+                            <div class="order-benefit">
+
+                                <i class="bi bi-truck"></i>
+
+                                Livraison à l'adresse renseignée
+
+                            </div>
+
+                            <div class="order-benefit">
+
+                                <i class="bi bi-headset"></i>
+
+                                Assistance client GafouShop
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ASSISTANCE -->
+
+                <div class="support-card">
+
+                    <div class="support-icon">
+
+                        <i class="bi bi-headset"></i>
+
+                    </div>
+
+                    <div>
+
+                        <strong>
+
+                            Besoin d'assistance ?
+
+                        </strong>
+
+                        <small>
+
+                            Notre service client est à votre
+                            écoute pour toute question concernant
+                            votre commande.
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+        {% else %}
+
+        <!-- =================================
+             PANIER VIDE
+        ================================== -->
+
+        <div class="empty-checkout">
+
+            <i class="bi bi-bag"></i>
+
+            <h2>
+
+                Votre panier est vide
+
+            </h2>
+
+            <p>
+
+                Ajoutez des produits à votre panier
+                avant de procéder au paiement.
+
+            </p>
+
+            <a href="{% url 'home' %}"
+               class="btn-confirm">
+
+                <i class="bi bi-bag-heart"></i>
+
+                Découvrir la boutique
+
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+        {% endif %}
+
     </div>
 
-</div>
+</main>
+
+<!-- =========================================
+     FOOTER
+========================================= -->
+
+<footer class="site-footer">
+
+    <div class="container footer-inner">
+
+        <span>
+
+            © {% now "Y" %} GafouShop Paris.
+            Tous droits réservés.
+
+        </span>
+
+        <span>
+
+            <i class="bi bi-shield-lock"></i>
+
+            Paiement via Stripe
+
+        </span>
+
+        <span>
+
+            Conception et développement par
+
+            <a href="https://hexaquebec.com"
+               target="_blank"
+               rel="noopener noreferrer">
+
+                HexaQuébec
+
+            </a>
+
+        </span>
+
+    </div>
+
+</footer>
+
+<!-- =========================================
+     JAVASCRIPT
+========================================= -->
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const countrySelect = document.getElementById("pays");
+
+    const phoneCode = document.getElementById("indicatif");
+
+    const checkoutForm = document.getElementById("checkoutForm");
+
+    const confirmButton = document.getElementById("confirmButton");
+
+    /* =====================================
+       RESTAURER LES VALEURS DU FORMULAIRE
+    ===================================== */
+
+    if (countrySelect) {
+
+        countrySelect.value =
+            countrySelect.dataset.selected || "France";
+
+        if (!countrySelect.value) {
+            countrySelect.value = "France";
+        }
+
+    }
+
+    if (phoneCode) {
+
+        phoneCode.value =
+            phoneCode.dataset.selected || "+33";
+
+        if (!phoneCode.value) {
+            phoneCode.value = "+33";
+        }
+
+    }
+
+    /* =====================================
+       INDICATIF AUTOMATIQUE
+    ===================================== */
+
+    const countryCodes = {
+
+        "France": "+33",
+        "Belgique": "+32",
+        "Suisse": "+41",
+        "Canada": "+1",
+        "États-Unis": "+1",
+        "Mali": "+223",
+        "Sénégal": "+221",
+        "Guinée": "+224",
+        "Côte d’Ivoire": "+225",
+        "Maroc": "+212",
+        "Algérie": "+213",
+        "Tunisie": "+216"
+
+    };
+
+    if (countrySelect && phoneCode) {
+
+        countrySelect.addEventListener("change", function () {
+
+            const selectedCountry = this.value;
+
+            if (countryCodes[selectedCountry]) {
+
+                phoneCode.value = countryCodes[selectedCountry];
+
+            }
+
+        });
+
+    }
+
+    /* =====================================
+       ANIMATION DU PAIEMENT
+    ===================================== */
+
+    if (checkoutForm && confirmButton) {
+
+        const originalContent = confirmButton.innerHTML;
+
+        let submitting = false;
+
+        checkoutForm.addEventListener("submit", function (event) {
+
+            if (submitting) {
+
+                event.preventDefault();
+
+                return;
+
+            }
+
+            if (!checkoutForm.checkValidity()) {
+
+                event.preventDefault();
+
+                checkoutForm.reportValidity();
+
+                return;
+
+            }
+
+            submitting = true;
+
+            confirmButton.disabled = true;
+
+            confirmButton.setAttribute("aria-busy", "true");
+
+            confirmButton.innerHTML = `
+                <span class="spinner-border spinner-border-sm"
+                      aria-hidden="true"></span>
+
+                <span>
+                    Préparation du paiement...
+                </span>
+            `;
+
+        });
+
+        /* RESTAURATION DU BOUTON */
+
+        window.addEventListener("pageshow", function () {
+
+            submitting = false;
+
+            confirmButton.disabled = false;
+
+            confirmButton.removeAttribute("aria-busy");
+
+            confirmButton.innerHTML = originalContent;
+
+        });
+
+    }
+
+});
+
+</script>
 
 </body>
+
 </html>

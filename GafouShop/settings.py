@@ -133,25 +133,24 @@ USE_TZ = True
 
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
-
+# STATIC FILES
 STATIC_URL = "/static/"
+
 STATIC_ROOT = BASE_DIR / "staticfiles"
 
 STATICFILES_DIRS = [
     BASE_DIR / "GafouShop" / "static",
 ]
 
+# Compatibilité avec django-cloudinary-storage
+STATICFILES_STORAGE = "django.contrib.staticfiles.storage.StaticFilesStorage"
 
 
-
-
-
-# CLOUDINARY - IMAGES PRODUITS
-
+# CLOUDINARY
 CLOUDINARY_STORAGE = {
-    "CLOUD_NAME": os.environ["CLOUDINARY_CLOUD_NAME"],
-    "API_KEY": os.environ["CLOUDINARY_API_KEY"],
-    "API_SECRET": os.environ["CLOUDINARY_API_SECRET"],
+    "CLOUD_NAME": os.environ.get("CLOUDINARY_CLOUD_NAME"),
+    "API_KEY": os.environ.get("CLOUDINARY_API_KEY"),
+    "API_SECRET": os.environ.get("CLOUDINARY_API_SECRET"),
 }
 
 cloudinary.config(
@@ -161,6 +160,7 @@ cloudinary.config(
     secure=True,
 )
 
+# STORAGE
 STORAGES = {
     "default": {
         "BACKEND": "cloudinary_storage.storage.MediaCloudinaryStorage",
